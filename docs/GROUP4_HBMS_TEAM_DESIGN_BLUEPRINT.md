@@ -85,3 +85,21 @@ The platform provides a unified, standalone operational solution to register bio
 7. Demonstrate an authenticated Java TCP socket notification channel from ward terminals to the central workshop.
 
 ### 3.2 Target Biomedical Equipment Categories
+The system models and manages four core clinical categories:
+1. **Mechanical Ventilators:** Life-support intensive care and anaesthesia ventilators (e.g. Hamilton-C6, Draeger Evita V800). *Criticality: Critical Care (Statutory 4-Hour Response Rule).*
+2. **Patient Monitors:** Multi-parameter vitals signs monitors (e.g. Mindray ePM 12M, Philips IntelliVue MX40). *Criticality: Critical Care / High.*
+3. **Infusion Pumps:** Volumetric syringe and drip infusion pumps (e.g. Alaris GH Plus, B. Braun Infusomat Space). *Criticality: General Care / Medium.*
+4. **X-Ray Units:** Mobile and stationary diagnostic radiographic systems (e.g. GE Optima XR220amx, Shimadzu MobileDaRt). *Criticality: Diagnostic / Routine.*
+
+### 3.3 Scope Boundaries
+- **In Scope:** Asset master data, ward locations, vendor SLAs, fault intake, priority queuing, automated 4-hour escalation, maintenance work orders, spare parts stock, cost ledger, HTML frameset portal, client-side ward floor plan image map, and Java TCP socket messaging.
+- **Out of Scope:** Direct physical control of medical hardware, real-time patient physiological signals, live SMS gateway payments, and external production web hosting.
+
+---
+
+## 4. Stakeholders, Actors and Main Use Cases
+
+```mermaid
+graph TD
+    subgraph Hospital Domain Actors
+        W[Ward Personnel / Clinical Nurses]
