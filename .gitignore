@@ -1,0 +1,23 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Build and IDE artifacts
+*.suo
+*.user
+*.vs/
+bin/
+obj/
+*.log
+
+# Course notes, quiz PDFs, and local reference bundles (kept locally only)
+ECE_2423_Combined_Notes.pdf
+KYU Lecture 10 - Advanced JAVA Tools.pdf
+CAT 2  - Group Work - ECE 2423 - Application Programming.pdf
+docs/references/
+Pics/Screenshot 2026-08-19 084737.png
