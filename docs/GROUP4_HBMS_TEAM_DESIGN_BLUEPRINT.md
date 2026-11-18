@@ -50,3 +50,21 @@ The platform provides a unified, standalone operational solution to register bio
 - **Unified Architectural Cohesion:** The platform operates as **one integrated system**, not disconnected demonstrations.
 - **Academic Distinction:** The implementation provides an academic prototype simulating realistic hospital engineering workflows without misrepresenting itself as certified clinical software.
 
+---
+
+## 2. System Architectural Modules & Engineering Deliverables
+
+| System Module | Engineering Specification | Technical Implementation & Deliverable |
+|---|---|---|
+| **Systems Analysis & Architecture** | Structured analysis specification | Requirements specification (SRS), system actors, domain scope, operational assumptions, and constraints. |
+| **Systems Analysis & Architecture** | Context diagram (Level-0 DFD) | System boundary and external information flows across clinical wards, workshop engineers, administration, and vendors. |
+| **Systems Analysis & Architecture** | Data Flow Diagram (DFD Level-1) | Decomposed functional processes (1.0 to 6.0), persistent data stores (D1 to D5), and labeled data flows. |
+| **Systems Analysis & Architecture** | 3-tier Client/Server deployment model | Presentation tier (desktop/web/socket client), application tier (logic/escalation/socket server), data tier (MS Access ACCDB). |
+| **Database Engineering & Automation** | Normalized MS Access relational database | 11 relational tables normalized from 1NF to 3NF, primary/foreign keys, referential integrity, and data dictionary. |
+| **Database Engineering & Automation** | Automated 4-hour critical care escalation engine | Queries, background monitoring timer, non-duplicating escalation log records, and audit notifications. |
+| **Visual Basic Desktop Application** | Visual Basic Windows Forms GUI | Multi-form VB.NET desktop application with responsive controls, data binding, and role-based login. |
+| **Visual Basic Desktop Application** | Custom modal dialog boxes | Urgent alert dialogs (`DlgCriticalAlert`), action confirmation (`DlgConfirmAction`), and defensive validation popups. |
+| **Visual Basic Desktop Application** | Logical data structures & priority queues | Custom structured types (`Structure EquipmentRecord`) and severity-based priority queue (Critical Care first). |
+| **Visual Basic Desktop Application** | Spare parts and repair costs tracking | Interactive forms connected to database calculating: $\text{Total Cost} = \text{Labor} + \text{Parts} + \text{Vendor Fees}$. |
+| **Web Executive Portal & Networking** | HTML multi-frame web portal | Classic `<frameset>` layout (`header.html`, `navigation.html`, `mainFrame`) with styled typography and tables. |
+| **Web Executive Portal & Networking** | Hospital ward floor plan map | Interactive client-side image map (`wards.html`) with clickable departmental hotspot regions. |
