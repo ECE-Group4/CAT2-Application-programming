@@ -68,3 +68,20 @@ The platform provides a unified, standalone operational solution to register bio
 | **Visual Basic Desktop Application** | Spare parts and repair costs tracking | Interactive forms connected to database calculating: $\text{Total Cost} = \text{Labor} + \text{Parts} + \text{Vendor Fees}$. |
 | **Web Executive Portal & Networking** | HTML multi-frame web portal | Classic `<frameset>` layout (`header.html`, `navigation.html`, `mainFrame`) with styled typography and tables. |
 | **Web Executive Portal & Networking** | Hospital ward floor plan map | Interactive client-side image map (`wards.html`) with clickable departmental hotspot regions. |
+| **Web Executive Portal & Networking** | Department-wise equipment uptime | Uptime calculation and status dashboard displaying operational availability percentages by ward. |
+| **Web Executive Portal & Networking** | Java client-server TCP alert prototype | Multi-threaded Java TCP socket server (`BiomedicalServer`) on port 5050/5055, ward sender (`WardAlertClient`), and structured ACKs. |
+
+---
+
+## 3. Project Goals, Scope and Boundaries
+
+### 3.1 Project Goals
+1. Maintain a centralized register of biomedical equipment and its ward locations.
+2. Record breakdown reports with immutable timestamps, clinical severity, and equipment references.
+3. Track contracted biomedical vendors and enforce response-time commitments.
+4. Automatically flag and escalate critical-care equipment breakdowns that exceed a 4-hour response deadline.
+5. Assign engineering work orders, log diagnostics, consume spare parts, and itemize total repair expenditures.
+6. Provide executive web views of departmental equipment availability and uptime.
+7. Demonstrate an authenticated Java TCP socket notification channel from ward terminals to the central workshop.
+
+### 3.2 Target Biomedical Equipment Categories
