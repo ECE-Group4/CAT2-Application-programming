@@ -363,3 +363,21 @@ $$\text{Severity} \in \{\text{'Critical'}\} \quad \text{AND} \quad \text{Respons
 - `FrmEquipment`: Full CRUD management for biomedical equipment.
 - `FrmBreakdown`: Incident intake with autofill and automatic 4-hour deadline calculation.
 - `FrmSLA`: Real-time SLA countdown timers color-coded by urgency (Green $>2\text{h}$, Amber $<2\text{h}$, Red Breached).
+- `FrmMaintenanceJobs`: Work order tracking from `Assigned` to `Completed`.
+- `FrmSpareParts`: Stock level monitoring and reorder warnings.
+- `FrmRepairCosts`: Financial ledger aggregating labor, parts, and vendor expenses.
+- `DlgCriticalAlert`: High-priority modal dialog for urgent breakdown notifications.
+
+### In-Memory Priority Queue Policy
+```vb
+Public Structure BreakdownQueueItem
+    Public BreakdownID As Integer
+    Public BreakdownRef As String
+    Public AssetCode As String
+    Public PriorityScore As Integer ' 1: Critical Care, 2: High, 3: Medium, 4: Low
+    Public ReportedAt As DateTime
+    Public ResponseDeadline As DateTime
+End Structure
+```
+Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $\rightarrow$ Priority 3 $\rightarrow$ Priority 4 $\rightarrow$ FIFO on `ReportedAt`.
+
