@@ -210,3 +210,21 @@ graph TD
     subgraph Tier 3: Data Persistence Layer
         DB["Microsoft Access Relational Database (HBMS.accdb)<br/>11 Normalized 3NF Tables | Stored Queries | Audit Logs"]:::dataTier
     end
+
+    UI1 -- "TCP Socket (ALERT / ACK)" --> BL1
+    UI2 -- "ADO.NET / OleDb Connection" --> BL2
+    UI3 -- "HTTP / Local Frame Stream" --> UI3
+    BL1 -- "Durable JSON Lines Inbox" --> DB
+    BL2 -- "Parameterized SQL CRUD" --> DB
+    BL3 -- "Automated Audit Appends" --> DB
+```
+
+### 7.2 System Context Diagram (Level-0 DFD)
+
+```mermaid
+graph TD
+    classDef entity fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef system fill:#0f766e,stroke:#14b8a6,stroke-width:3px,color:#ffffff,font-weight:bold;
+
+    W["Ward Personnel"]:::entity
+    E["Biomedical Engineers"]:::entity
