@@ -483,3 +483,21 @@ Group4_HBMS_Submission.zip
 ├── 02_Database/
 │   ├── HBMS.accdb (MS Access Database)
 │   └── schema.sql
+├── 03_VB_Application/
+│   └── HBMS.Desktop/ (Complete Visual Studio Solution & VB Source)
+├── 04_HTML_Portal/
+│   ├── index.html, header.html, navigation.html, wards.html, uptime.html
+│   └── css/, js/, images/
+├── 05_Java_Networking/
+│   ├── src/main/java/org/hbms/alerts/
+│   └── pom.xml
+└── README.md
+```
+
+---
+
+## 17. Confirmed Decisions for the Team
+
+1. **Development Environment:** Visual Studio 2022 / .NET 8 for Windows Forms; Java 17+ for networking; Microsoft Access Database Engine (ACE OLEDB 12.0).
+2. **Response Rule vs Resolution Rule:** The statutory 4-hour rule is strictly an **initial response deadline** (acknowledgment), not total repair resolution.
+3. **Database Single Source of Truth:** Microsoft Access is the master datastore. Java alerts are durably queued and formally imported to maintain relational integrity.
