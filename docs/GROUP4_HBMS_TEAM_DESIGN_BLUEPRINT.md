@@ -156,3 +156,21 @@ graph TD
 - **FR-14 (Java Network Alerts):** Transmit urgent breakdown packets over TCP/IP from ward terminals; server validates and writes to inbox before returning ACK.
 
 ---
+
+## 6. Proposed System Workflow & Breakdown Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Reported: Ward staff submits breakdown
+    Reported --> Acknowledged: Engineer / Vendor records ResponseAt
+    Reported --> ESCALATED: Exceeds 4 Hours without ResponseAt
+    ESCALATED --> Acknowledged: Critical emergency response acknowledged
+    Acknowledged --> Assigned: Work order dispatched to engineer
+    Assigned --> In_Progress: Diagnostics & disassembly commence
+    In_Progress --> Awaiting_Parts: Spare parts requisitioned from stock
+    Awaiting_Parts --> In_Progress: Parts issued and installed
+    In_Progress --> Completed: Repair finished, calibration verified
+    Completed --> Closed: Operational sign-off, asset restored to ward
+    Closed --> [*]
+```
+
