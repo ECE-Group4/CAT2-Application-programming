@@ -447,3 +447,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 | **T-06** | Defensive validation test on repair costs | Negative numbers or empty strings rejected with custom modal dialog | Verified in UI |
 
 ---
+
+## 15. Work Plan, Team Coordination and Review Gates
+
+### Workstream Allocations
+1. **Workstream 1 (Analysis & Architecture):** Requirements specification, context diagrams, DFD Level-1, 3-tier architecture.
+2. **Workstream 2 (Database & Automation):** Normalized schema, data dictionary, queries, and 4-hour escalation macros.
+3. **Workstream 3 (Visual Basic GUI):** Desktop Windows Forms, priority queue, inventory, and cost calculations.
+4. **Workstream 4 (Web Portal & Java Networking):** HTML frameset, ward image map, Java TCP server, and client.
+5. **Workstream 5 (Integration & Verification):** End-to-end testing, screenshot evidence, and test matrix completion.
+6. **Workstream 6 (Report & Submission):** Academic PDF report compilation, ZIP assembly, and submission.
+
+### Quality Review Gates
+- **Gate A:** Agreement on requirements, equipment categories, and 4-hour response rule.
+- **Gate B:** Consistency check across DFDs, ERD, and database schema.
+- **Gate C:** Standalone verification of Access database and Java socket server.
+- **Gate D:** End-to-end integration and test matrix pass.
+- **Gate E:** Final check of PDF report, cover page details, and submission ZIP package.
+
