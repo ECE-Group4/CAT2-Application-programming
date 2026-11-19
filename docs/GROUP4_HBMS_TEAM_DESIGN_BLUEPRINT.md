@@ -273,3 +273,21 @@ erDiagram
 
     Wards {
         int WardID PK
+        string WardName UK
+        string DepartmentName
+        string LocationDescription
+        boolean IsActive
+    }
+    Assets {
+        int AssetID PK
+        string AssetCode UK
+        string EquipmentName
+        string EquipmentCategory
+        int WardID FK
+        string Criticality
+        string AssetStatus
+    }
+    BreakdownLogs {
+        int BreakdownID PK
+        string BreakdownRef UK
+        int AssetID FK
