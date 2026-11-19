@@ -411,3 +411,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 
 ### Key Engineering Attributes:
 - Standard `java.net.ServerSocket` running on port 5050/5055 with an `ExecutorService` thread pool.
+- Appends accepted alert lines directly to a durable JSON Lines inbox (`alerts.jsonl`) before acknowledging.
+- Desktop application imports new inbox lines directly into `BreakdownLogs`.
+
+---
+
+## 13. Component Integration Plan
+
+```text
+[Ward Client] -- TCP Port 5055 --> [Java Socket Server]
+                                          |
+                                          v
+                                 [alerts.jsonl Inbox]
+                                          |
+                                          v (AlertInboxImporter)
+[HTML Portal] <-- Snapshot <-- [VB.NET Desktop Application] <--> [MS Access Database]
+```
+
+1. **Java Server $\leftrightarrow$ Inbox:** Validated TCP alerts are appended to `integration/inbox/alerts.jsonl`.
