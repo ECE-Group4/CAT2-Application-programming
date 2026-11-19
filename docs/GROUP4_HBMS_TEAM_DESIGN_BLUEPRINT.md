@@ -393,3 +393,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 
 ---
 
+## 12. Java TCP Client-Server Notification Prototype
+
+### Alert Protocol Specification
+- **Client Outgoing Alert:**
+  ```text
+  {"messageId":"<UUID>","assetCode":"EQ-VENT-001","ward":"ICU","severity":"CRITICAL","reportedAt":"<ISO-8601>","description":"<Text>"}
+  ```
+- **Server Acknowledgment (ACK):**
+  ```text
+  {"messageId":"<UUID>","status":"RECEIVED"}
+  ```
+- **Server Error (REJECTED):**
+  ```text
+  {"status":"REJECTED","reason":"<Reason>"}
+  ```
+
+### Key Engineering Attributes:
+- Standard `java.net.ServerSocket` running on port 5050/5055 with an `ExecutorService` thread pool.
