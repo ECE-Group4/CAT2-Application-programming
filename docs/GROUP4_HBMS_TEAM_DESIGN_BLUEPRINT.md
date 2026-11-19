@@ -138,3 +138,21 @@ graph TD
 
 ## 5. System Requirements Specification (SRS)
 
+### 5.1 Functional Requirements (FR)
+- **FR-01 (Asset Inventory):** Register biomedical equipment with unique `AssetCode`, `EquipmentName`, `EquipmentCategory`, `Manufacturer`, `Model`, `SerialNumber`, `WardID`, `Criticality`, `AssetStatus`, and `DateCommissioned`.
+- **FR-02 (Ward Master):** Maintain hospital clinical units (`WardID`, `WardCode`, `WardName`, `DepartmentName`, `LocationDescription`, `IsActive`).
+- **FR-03 (Vendor Register):** Record contracted medical equipment manufacturers and emergency support vendors.
+- **FR-04 (SLA Configuration):** Define response windows (`ResponseHours`) and resolution targets (`ResolutionHours`) per vendor and category.
+- **FR-05 (Breakdown Intake):** Log equipment breakdowns, generating unique `BreakdownRef` (e.g. `BRK-2026-001`), capturing `ReportedAt`, `Severity`, and symptom descriptions.
+- **FR-06 (Automated Response Deadline):** Automatically compute: $\text{ResponseDeadline} = \text{ReportedAt} + \text{ResponseHours}$ (4.0 hours for Critical Care).
+- **FR-07 (Automated 4-Hour Escalation):** Identify unattended critical breakdowns where $\text{ResponseAt IS NULL}$ and $\text{CurrentTime} > \text{ResponseDeadline}$. Create an audit entry in `EscalationLogs` exactly once.
+- **FR-08 (Priority Queuing):** Rank work orders dynamically: Priority 1 (Critical Care life-support) $\rightarrow$ Priority 2 (High) $\rightarrow$ Priority 3 (Medium) $\rightarrow$ Priority 4 (Low), with secondary FIFO tie-breaking on `ReportedAt`.
+- **FR-09 (Maintenance Execution):** Assign engineer, record diagnostic findings, labor hours, and technical completion.
+- **FR-10 (Spare Parts Stock Control):** Maintain parts catalog with quantities and unit costs; deduct stock atomically upon job allocation.
+- **FR-11 (Repair Cost Accounting):** Calculate: $\text{Total Cost} = (\text{Labor Hours} \times \text{Hourly Rate}) + \sum (\text{Qty} \times \text{Unit Cost}) + \text{Vendor Fees}$.
+- **FR-12 (Equipment Restoration):** Upon job verification, automatically restore `Assets.AssetStatus = 'Operational'`.
+- **FR-13 (Departmental Uptime):** Calculate operational availability:
+  $$\text{Uptime (\%)} = \left[ \frac{\text{Observation Hours} - \text{Total Downtime}}{\text{Observation Hours}} \right] \times 100$$
+- **FR-14 (Java Network Alerts):** Transmit urgent breakdown packets over TCP/IP from ward terminals; server validates and writes to inbox before returning ACK.
+
+---
