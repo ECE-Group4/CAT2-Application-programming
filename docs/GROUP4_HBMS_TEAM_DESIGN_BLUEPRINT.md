@@ -429,3 +429,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 ```
 
 1. **Java Server $\leftrightarrow$ Inbox:** Validated TCP alerts are appended to `integration/inbox/alerts.jsonl`.
+2. **Inbox $\leftrightarrow$ Desktop Application:** `AlertInboxImporter.vb` reads pending alerts, matches asset codes, creates `Breakdowns`, and logs `ImportedAlerts`.
+3. **Desktop $\leftrightarrow$ MS Access:** Parameterized OleDb commands execute queries and transactional stock deductions.
+4. **Desktop $\leftrightarrow$ HTML Portal:** Desktop app exports current departmental uptime snapshot to `portal/data/uptime.json`.
+
+---
+
+## 14. Testing, Demonstration and Evidence Matrix
+
+| Test ID | Verification Test Scenario | Expected Outcome | Pass Criteria |
+|---|---|---|---|
+| **T-01** | Register new biomedical asset in VB.NET form | Saved to `Assets` table with valid `WardID` | Verified in database |
+| **T-02** | Log critical care breakdown (Ventilator fault) | Response deadline computed: $\text{ReportedAt} + 4\text{h}$; placed in Priority 1 | Verified in queue |
+| **T-03** | Simulate 4-hour expiration without response | Automated macro inserts record into `EscalationLogs`; status $\rightarrow$ `ESCALATED` | Verified in escalation log |
+| **T-04** | Transmit alert from Java client to Java server | TCP packet received, written to inbox, and valid ACK returned | Verified in console & file |
+| **T-05** | Navigate HTML ward floor plan image map | Clicking ward hotspot opens corresponding departmental view | Verified in browser |
+| **T-06** | Defensive validation test on repair costs | Negative numbers or empty strings rejected with custom modal dialog | Verified in UI |
+
+---
