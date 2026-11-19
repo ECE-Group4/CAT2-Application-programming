@@ -465,3 +465,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 - **Gate D:** End-to-end integration and test matrix pass.
 - **Gate E:** Final check of PDF report, cover page details, and submission ZIP package.
 
+---
+
+## 16. Final Report and Submission Package
+
+### Required Submission Format
+- **Deadline:** Friday, 11 December 2026 via email to `swanjau@kyu.ac.ke`.
+- **Submission Artifacts:**
+  1. A single consolidated **PDF Report** with attached source code.
+  2. A single zipped archive: `Group4_HBMS_Submission.zip`.
+
+```text
+Group4_HBMS_Submission.zip
+├── 01_Documentation/
+│   ├── ECE2423_Group4_FinalReport.pdf
+│   └── System_Architecture_and_DFDs.pdf
+├── 02_Database/
+│   ├── HBMS.accdb (MS Access Database)
+│   └── schema.sql
