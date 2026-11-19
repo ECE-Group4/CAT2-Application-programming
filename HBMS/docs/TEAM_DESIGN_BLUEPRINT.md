@@ -35,3 +35,21 @@
 16. [Final Report and Submission Package](#16-final-report-and-submission-package)
 17. [Confirmed Decisions for the Team](#17-confirmed-decisions-for-the-team)
 18. [Course Notes Alignment and Design Principles](#18-course-notes-alignment-and-design-principles)
+19. [Team Working Agreement](#19-team-working-agreement)
+
+---
+
+## 1. Executive Summary
+
+This document establishes the comprehensive technical architecture, software engineering design, and implementation reference for the **County Referral Hospital Biomedical Equipment Maintenance & SLA System (HBMS)**.
+
+The platform provides a unified, standalone operational solution to register biomedical equipment assets, record clinical breakdown reports, prioritize engineering work orders, automate 4-hour vendor Service Level Agreement (SLA) response escalation, log repair activities and spare parts, calculate operational equipment downtime/uptime, and broadcast emergency network alerts across hospital wards.
+
+### Governing Objectives:
+- **Full Operational Scope:** The platform delivers complete end-to-end functionality across systems analysis, relational database storage, Windows desktop operations, Java TCP socket networking, and executive web dashboards.
+- **Unified Architectural Cohesion:** The platform operates as **one integrated system**, not disconnected demonstrations.
+- **Academic Distinction:** The implementation provides an academic prototype simulating realistic hospital engineering workflows without misrepresenting itself as certified clinical software.
+
+---
+
+## 2. System Architectural Modules & Engineering Deliverables
