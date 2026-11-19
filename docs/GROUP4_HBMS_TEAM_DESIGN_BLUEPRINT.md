@@ -228,3 +228,21 @@ graph TD
 
     W["Ward Personnel"]:::entity
     E["Biomedical Engineers"]:::entity
+    A["Hospital Administration"]:::entity
+    V["External Vendors"]:::entity
+
+    HBMS(("0.0<br/>Hospital Biomedical Equipment<br/>Maintenance & SLA System (HBMS)")):::system
+
+    W -- "Breakdown Reports & Symptoms" --> HBMS
+    HBMS -- "Incident Reference & Status" --> W
+    E -- "Diagnostics, Parts Used & Labor" --> HBMS
+    HBMS -- "Priority Work Orders & 4h Alerts" --> E
+    A -- "SLA Targets & Audit Queries" --> HBMS
+    HBMS -- "Department Uptime % & Costs" --> A
+    V -- "Response Timestamps & Invoices" --> HBMS
+    HBMS -- "Critical Dispatches & Breach Notices" --> V
+```
+
+### 7.3 Data Flow Diagram Level-1 (DFD Level-1)
+- **Process 1.0 (Asset Management):** Manages equipment and ward allocations $\rightarrow$ Store **D1 (Assets & Wards)**.
+- **Process 2.0 (Breakdown Reporting):** Intakes fault reports, generates `BRK-Ref` $\rightarrow$ Store **D3 (BreakdownLogs)**.
