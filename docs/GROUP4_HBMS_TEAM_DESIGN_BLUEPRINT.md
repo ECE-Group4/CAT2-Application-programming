@@ -309,3 +309,21 @@ erDiagram
         int PartID PK
         string PartCode UK
         string PartName
+        int QuantityAvailable
+        currency UnitCost
+    }
+    JobSpareParts {
+        int JobPartID PK
+        int JobID FK
+        int PartID FK
+        int QuantityUsed
+        currency UnitCostAtUse
+    }
+    RepairCosts {
+        int CostID PK
+        int JobID FK
+        string CostType
+        currency Amount
+    }
+    EscalationLogs {
+        int EscalationID PK
