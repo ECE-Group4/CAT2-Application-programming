@@ -120,3 +120,21 @@ graph TD
         UC9([Broadcast Java TCP Alert])
     end
 
+    W --> UC1
+    W --> UC3
+    W --> UC9
+    E --> UC1
+    E --> UC2
+    E --> UC4
+    E --> UC6
+    E --> UC7
+    A --> UC1
+    A --> UC7
+    A --> UC8
+    V --> UC5
+```
+
+---
+
+## 5. System Requirements Specification (SRS)
+
