@@ -381,3 +381,15 @@ End Structure
 ```
 Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $\rightarrow$ Priority 3 $\rightarrow$ Priority 4 $\rightarrow$ FIFO on `ReportedAt`.
 
+---
+
+## 11. HTML Executive Dashboard Design
+
+### Multi-Frame Layout Structure (`index.html`)
+- **Top Frame (`header.html`):** Hospital banner, branding, system status badge.
+- **Left Frame (`navigation.html`):** Sidebar navigation links targeting `mainFrame`.
+- **Main Frame (`mainFrame`):** Displays content pages (`overview.html`, `equipment.html`, `wards.html`, `sla.html`, `uptime.html`).
+- **Interactive Ward Map (`wards.html`):** Client-side `<map>` and `<area>` hotspots for ICU, Operating Theatre, Emergency, Radiology, and General Wards.
+
+---
+
