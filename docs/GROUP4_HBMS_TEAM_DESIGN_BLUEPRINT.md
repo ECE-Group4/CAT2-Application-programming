@@ -192,3 +192,21 @@ stateDiagram-v2
 ```mermaid
 graph TD
     classDef clientTier fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef appTier fill:#065f46,stroke:#10b981,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef dataTier fill:#4c1d95,stroke:#8b5cf6,stroke-width:2px,color:#ffffff,font-weight:bold;
+
+    subgraph Tier 1: Presentation Layer
+        UI1["Ward Client Terminal<br/>Java AlertClient & Reporting Form"]:::clientTier
+        UI2["Biomedical Workshop Workstation<br/>VB.NET Windows Forms Desktop"]:::clientTier
+        UI3["Executive Browser<br/>HTML Multi-Frame Uptime Portal"]:::clientTier
+    end
+
+    subgraph Tier 2: Application / Business Logic Layer
+        BL1["Java TCP Socket Server Daemon<br/>Port 5050/5055 | Thread Pool"]:::appTier
+        BL2["VB.NET Business Logic Engine<br/>Priority Queue | Cost Engine"]:::appTier
+        BL3["Automated 4-Hour Escalation Engine<br/>Background Timer | VBA Macros"]:::appTier
+    end
+
+    subgraph Tier 3: Data Persistence Layer
+        DB["Microsoft Access Relational Database (HBMS.accdb)<br/>11 Normalized 3NF Tables | Stored Queries | Audit Logs"]:::dataTier
+    end
