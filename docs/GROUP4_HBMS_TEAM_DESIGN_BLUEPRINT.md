@@ -519,3 +519,5 @@ The architecture directly applies the core principles established by **Dr. Steph
 
 1. **Shared Single Source of Truth:** Use this blueprint and the shared GitHub repository as the common reference.
 2. **Full Scope Delivery:** Every functional capability and module in the system specification must be built, tested, and demonstrated.
+3. **Evidence-Driven Completion:** A task is only complete when its test passes and screenshot evidence is saved.
+4. **Zero Live Clinical Risk:** Synthetic test data only.
