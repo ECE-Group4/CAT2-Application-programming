@@ -174,3 +174,21 @@ stateDiagram-v2
     Closed --> [*]
 ```
 
+### Complete Workflow Walkthrough:
+1. **Incident Intake:** Ward nurse logs failure on ward terminal or transmits Java TCP alert.
+2. **Triage & Queue:** System creates `BreakdownLogs` record, calculates 4-hour response deadline for critical devices, and inserts into Priority 1 queue.
+3. **Escalation Surveillance:** Background timer verifies response status. If 4 hours elapse without acknowledgment, an immutable audit event is logged into `EscalationLogs`.
+4. **Engineer Response:** Engineer acknowledges incident (`ResponseAt = Now()`), stopping the escalation countdown.
+5. **Repair & Parts:** Engineer logs diagnostics, issues spare parts from inventory (`JobSpareParts`), and logs labor hours.
+6. **Cost Accounting & Closure:** System aggregates labor, parts, and vendor expenses into `RepairCosts`, marks asset `Operational`, and closes the ticket.
+7. **Executive Reporting:** Executive portal updates ward uptime percentage and SLA performance metrics.
+
+---
+
+## 7. System Architecture and Data Flow
+
+### 7.1 Three-Tier Client/Server Architecture
+
+```mermaid
+graph TD
+    classDef clientTier fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
