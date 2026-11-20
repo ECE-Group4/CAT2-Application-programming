@@ -492,3 +492,32 @@ Group4_HBMS_Submission.zip
 │   ├── src/main/java/org/hbms/alerts/
 │   └── pom.xml
 └── README.md
+```
+
+---
+
+## 17. Confirmed Decisions for the Team
+
+1. **Development Environment:** Visual Studio 2022 / .NET 8 for Windows Forms; Java 17+ for networking; Microsoft Access Database Engine (ACE OLEDB 12.0).
+2. **Response Rule vs Resolution Rule:** The statutory 4-hour rule is strictly an **initial response deadline** (acknowledgment), not total repair resolution.
+3. **Database Single Source of Truth:** Microsoft Access is the master datastore. Java alerts are durably queued and formally imported to maintain relational integrity.
+4. **Synthetic Data Policy:** All patient and hospital records are strictly synthetic test fixtures.
+
+---
+
+## 18. Course Notes Alignment and Design Principles
+
+The architecture directly applies the core principles established by **Dr. Stephen Kahara Wanjau, PhD** in the ECE 2423 curriculum:
+- **Software Analysis & Design (Pages 88–113):** Modular decomposition, high cohesion, low coupling, structured DFDs, and 3-tier client/server separation.
+- **Relational Databases (Pages 114–192):** Relational algebra, primary/foreign key integrity, 1NF to 3NF normalization, and ADO.NET/OleDb database integration.
+- **Web Development (Pages 193–220):** Classic HTML `<frameset>` and `<frame>` structures, styled typography, tabular data presentation, and client-side `<map>`/`<area>` image maps.
+- **Java Network Programming (Pages 221–294):** Multi-threaded TCP client-server architecture using `java.net.ServerSocket` and `java.net.Socket`.
+
+---
+
+## 19. Team Working Agreement
+
+1. **Shared Single Source of Truth:** Use this blueprint and the shared GitHub repository as the common reference.
+2. **Full Scope Delivery:** Every functional capability and module in the system specification must be built, tested, and demonstrated.
+3. **Evidence-Driven Completion:** A task is only complete when its test passes and screenshot evidence is saved.
+4. **Zero Live Clinical Risk:** Synthetic test data only.
