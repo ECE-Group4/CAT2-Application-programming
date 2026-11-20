@@ -183,3 +183,22 @@ stateDiagram-v2
 6. **Cost Accounting & Closure:** System aggregates labor, parts, and vendor expenses into `RepairCosts`, marks asset `Operational`, and closes the ticket.
 7. **Executive Reporting:** Executive portal updates ward uptime percentage and SLA performance metrics.
 
+---
+
+## 7. System Architecture and Data Flow
+
+### 7.1 Three-Tier Client/Server Architecture
+
+```mermaid
+graph TD
+    classDef clientTier fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef appTier fill:#065f46,stroke:#10b981,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef dataTier fill:#4c1d95,stroke:#8b5cf6,stroke-width:2px,color:#ffffff,font-weight:bold;
+
+    subgraph Tier 1: Presentation Layer
+        UI1["Ward Client Terminal<br/>Java AlertClient & Reporting Form"]:::clientTier
+        UI2["Biomedical Workshop Workstation<br/>VB.NET Windows Forms Desktop"]:::clientTier
+        UI3["Executive Browser<br/>HTML Multi-Frame Uptime Portal"]:::clientTier
+    end
+
+    subgraph Tier 2: Application / Business Logic Layer
