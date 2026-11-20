@@ -202,3 +202,21 @@ graph TD
     end
 
     subgraph Tier 2: Application / Business Logic Layer
+        BL1["Java TCP Socket Server Daemon<br/>Port 5050/5055 | Thread Pool"]:::appTier
+        BL2["VB.NET Business Logic Engine<br/>Priority Queue | Cost Engine"]:::appTier
+        BL3["Automated 4-Hour Escalation Engine<br/>Background Timer | VBA Macros"]:::appTier
+    end
+
+    subgraph Tier 3: Data Persistence Layer
+        DB["Microsoft Access Relational Database (HBMS.accdb)<br/>11 Normalized 3NF Tables | Stored Queries | Audit Logs"]:::dataTier
+    end
+
+    UI1 -- "TCP Socket (ALERT / ACK)" --> BL1
+    UI2 -- "ADO.NET / OleDb Connection" --> BL2
+    UI3 -- "HTTP / Local Frame Stream" --> UI3
+    BL1 -- "Durable JSON Lines Inbox" --> DB
+    BL2 -- "Parameterized SQL CRUD" --> DB
+    BL3 -- "Automated Audit Appends" --> DB
+```
+
+### 7.2 System Context Diagram (Level-0 DFD)
