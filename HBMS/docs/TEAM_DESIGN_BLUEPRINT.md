@@ -220,3 +220,22 @@ graph TD
 ```
 
 ### 7.2 System Context Diagram (Level-0 DFD)
+
+```mermaid
+graph TD
+    classDef entity fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef system fill:#0f766e,stroke:#14b8a6,stroke-width:3px,color:#ffffff,font-weight:bold;
+
+    W["Ward Personnel"]:::entity
+    E["Biomedical Engineers"]:::entity
+    A["Hospital Administration"]:::entity
+    V["External Vendors"]:::entity
+
+    HBMS(("0.0<br/>Hospital Biomedical Equipment<br/>Maintenance & SLA System (HBMS)")):::system
+
+    W -- "Breakdown Reports & Symptoms" --> HBMS
+    HBMS -- "Incident Reference & Status" --> W
+    E -- "Diagnostics, Parts Used & Labor" --> HBMS
+    HBMS -- "Priority Work Orders & 4h Alerts" --> E
+    A -- "SLA Targets & Audit Queries" --> HBMS
+    HBMS -- "Department Uptime % & Costs" --> A
