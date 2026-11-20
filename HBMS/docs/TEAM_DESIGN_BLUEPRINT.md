@@ -165,3 +165,21 @@ stateDiagram-v2
     Reported --> Acknowledged: Engineer / Vendor records ResponseAt
     Reported --> ESCALATED: Exceeds 4 Hours without ResponseAt
     ESCALATED --> Acknowledged: Critical emergency response acknowledged
+    Acknowledged --> Assigned: Work order dispatched to engineer
+    Assigned --> In_Progress: Diagnostics & disassembly commence
+    In_Progress --> Awaiting_Parts: Spare parts requisitioned from stock
+    Awaiting_Parts --> In_Progress: Parts issued and installed
+    In_Progress --> Completed: Repair finished, calibration verified
+    Completed --> Closed: Operational sign-off, asset restored to ward
+    Closed --> [*]
+```
+
+### Complete Workflow Walkthrough:
+1. **Incident Intake:** Ward nurse logs failure on ward terminal or transmits Java TCP alert.
+2. **Triage & Queue:** System creates `BreakdownLogs` record, calculates 4-hour response deadline for critical devices, and inserts into Priority 1 queue.
+3. **Escalation Surveillance:** Background timer verifies response status. If 4 hours elapse without acknowledgment, an immutable audit event is logged into `EscalationLogs`.
+4. **Engineer Response:** Engineer acknowledges incident (`ResponseAt = Now()`), stopping the escalation countdown.
+5. **Repair & Parts:** Engineer logs diagnostics, issues spare parts from inventory (`JobSpareParts`), and logs labor hours.
+6. **Cost Accounting & Closure:** System aggregates labor, parts, and vendor expenses into `RepairCosts`, marks asset `Operational`, and closes the ticket.
+7. **Executive Reporting:** Executive portal updates ward uptime percentage and SLA performance metrics.
+
