@@ -40,3 +40,18 @@ To satisfy the requirements of the ECE 2423 CAT 2 brief, the system explicitly m
 
 ### 2.1 Product Perspective & System Context
 HBMS operates as a three-tier client-server solution designed for a municipal or county referral hospital campus. It interfaces:
+- **Presentation Layer:** Visual Basic .NET Desktop Client for Biomedical Workshop staff, Java CLI/GUI Alert Client for remote Ward Terminals, and an HTML/CSS Executive Portal for administrative oversight.
+- **Application / Logic Layer:** In-memory clinical priority queues (`PriorityQueueService.vb`), automated 4-hour SLA escalation engine (`HbmsService.RunEscalations()` & `modSLAEscalation.bas`), cost computation formulas, and a multi-threaded Java TCP Socket Server (`AlertReceiver.java`) listening on port `5055`.
+- **Data Persistence Layer:** Centralized Microsoft Access Relational Database (`HBMS.accdb`) maintaining normalized entity relations with referential integrity.
+
+### 2.2 System Actors & User Roles
+| Actor / User Role | Clinical / Operational Domain | System Permissions & Responsibilities |
+|---|---|---|
+| **Ward Personnel** (Nurses, Clinical Officers) | Clinical Wards (ICU, Theatre, Emergency, General Wards) | Submit breakdown reports, specify failure symptoms, dispatch urgent alerts via Java socket client, and track repair status. |
+| **Biomedical Engineers** | Central Biomedical Engineering Workshop | Triage work orders via Priority Queue, inspect assets, record diagnostic findings, consume spare parts, log labor hours, and verify repair closure. |
+| **Hospital Administrators** | Executive Administration & Quality Assurance | Audit vendor SLA compliance, analyze department-level equipment uptime/downtime percentages, and review maintenance expenditure reports. |
+| **External Vendors** | Equipment Manufacturers & Contracted Technicians | Receive automated dispatch notices, acknowledge service requests, perform contractual repairs, and supply invoices. |
+| **System Administrator** | IT & Biomedical Informatics | Maintain user credentials, role access levels, master ward data, and system lookup tables. |
+
+---
+
