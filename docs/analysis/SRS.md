@@ -55,3 +55,21 @@ HBMS operates as a three-tier client-server solution designed for a municipal or
 
 ---
 
+## 3. Functional Requirements (FR)
+
+The system satisfies the following functional requirements categorized by operational domain:
+
+### 3.1 Asset & Ward Location Management
+- **FR-01 (Asset Registration):** The system shall allow authorized biomedical staff to register new biomedical equipment assets, capturing `AssetCode` (unique), `EquipmentName`, `EquipmentCategory`, `Manufacturer`, `Model`, `SerialNumber` (unique), `Criticality` (Critical Care, General Care), `AssetStatus` (Operational, Malfunctioning, Under Repair, Decommissioned), and `DateCommissioned`.
+- **FR-02 (Ward Mapping):** The system shall maintain hospital ward and department metadata (`WardID`, `WardName`, `DepartmentName`, `LocationDescription`, `IsActive`) and enforce referential mapping between assets and their assigned ward locations.
+
+### 3.2 Vendor & SLA Contract Management
+- **FR-03 (Vendor Master Register):** The system shall store contracted biomedical vendor profiles including `VendorID`, `VendorName`, `ContactPerson`, `Phone`, `Email`, and physical address.
+- **FR-04 (SLA Configuration):** The system shall allow administrators to define Service Level Agreement terms (`VendorSLAs`) specifying maximum response time windows (`ResponseHours`) and maximum resolution targets (`ResolutionHours`) mapped to specific vendors and equipment categories.
+
+### 3.3 Breakdown Reporting & Clinical Triage
+- **FR-05 (Breakdown Intake):** The system shall allow ward staff and workshop intake officers to log equipment failure incidents, automatically generating a unique incident reference code (e.g., `BRK-2026-001`), capturing `AssetID`, `ReportedByUserID`, `ReportedAt` timestamp, `Severity` (Critical, High, Medium, Low), and symptom descriptions.
+- **FR-06 (Clinical Priority Queuing):** The system shall organize incoming work orders into an in-memory priority queue structure prioritizing life-support assets (Ventilators and ICU Monitors) ahead of routine general equipment, applying Secondary FIFO ordering based on `ReportedAt`.
+
+### 3.4 Automated 4-Hour SLA Escalation Engine
+- **FR-07 (Automated 4-Hour Escalation):** For all breakdown incidents involving Critical Care equipment (Ventilators / ICU Monitors) or flagged with `Severity = 'Critical'`, the system shall automatically set:
