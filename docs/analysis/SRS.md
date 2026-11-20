@@ -73,3 +73,21 @@ The system satisfies the following functional requirements categorized by operat
 
 ### 3.4 Automated 4-Hour SLA Escalation Engine
 - **FR-07 (Automated 4-Hour Escalation):** For all breakdown incidents involving Critical Care equipment (Ventilators / ICU Monitors) or flagged with `Severity = 'Critical'`, the system shall automatically set:
+  $$\text{ResponseDeadline} = \text{ReportedAt} + 4.0\text{ Hours}$$
+  If the vendor or internal engineer does not record an official acknowledgment timestamp (`ResponseAt IS NULL`) and system time exceeds `ResponseDeadline`:
+  1. The system shall insert an immutable audit record into `EscalationLogs`.
+  2. The system shall flag the incident status as `ESCALATED`.
+  3. The system shall dispatch an immediate alert notification to executive administration.
+  4. The system shall enforce non-duplication so an overdue incident is escalated exactly once.
+
+### 3.5 Maintenance Work Orders & Diagnostics
+- **FR-08 (Work Order Lifecycle Management):** The system shall track the maintenance job lifecycle through standardized states: `Assigned` $\rightarrow$ `In Progress` $\rightarrow$ `Awaiting Parts` $\rightarrow$ `Completed` $\rightarrow$ `Verified`.
+- **FR-09 (Diagnostic & Downtime Logging):** When an engineer completes a work order, the system shall record `StartedAt`, `CompletedAt`, diagnostic findings, corrective actions taken, and calculate total equipment downtime:
+  $$\text{Downtime (Hours)} = \frac{\text{CompletedAt} - \text{ReportedAt}}{60\text{ minutes}}$$
+  Upon verification, the system shall restore `Assets.AssetStatus = 'Operational'`.
+
+### 3.6 Spare Parts Inventory & Financial Accounting
+- **FR-10 (Spare Parts Stock Control):** The system shall maintain an inventory catalog (`SpareParts`) tracking `PartCode`, `PartName`, `QuantityAvailable`, `ReorderLevel`, and `UnitCost`. When parts are allocated to a repair job in `JobSpareParts`, the system shall automatically deduct stock quantities and prevent allocations exceeding available inventory.
+- **FR-11 (Maintenance Job Costing):** The system shall automatically compute total expenditure for every completed maintenance job using the standard cost formula:
+  $$\text{Total Job Cost} = \text{Labor Charges} + \sum (\text{Part Quantity Used} \times \text{Unit Cost}) + \text{External Vendor Fees}$$
+
