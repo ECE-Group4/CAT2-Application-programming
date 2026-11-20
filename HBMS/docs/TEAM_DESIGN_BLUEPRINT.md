@@ -456,3 +456,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 3. **Workstream 3 (Visual Basic GUI):** Desktop Windows Forms, priority queue, inventory, and cost calculations.
 4. **Workstream 4 (Web Portal & Java Networking):** HTML frameset, ward image map, Java TCP server, and client.
 5. **Workstream 5 (Integration & Verification):** End-to-end testing, screenshot evidence, and test matrix completion.
+6. **Workstream 6 (Report & Submission):** Academic PDF report compilation, ZIP assembly, and submission.
+
+### Quality Review Gates
+- **Gate A:** Agreement on requirements, equipment categories, and 4-hour response rule.
+- **Gate B:** Consistency check across DFDs, ERD, and database schema.
+- **Gate C:** Standalone verification of Access database and Java socket server.
+- **Gate D:** End-to-end integration and test matrix pass.
+- **Gate E:** Final check of PDF report, cover page details, and submission ZIP package.
+
+---
+
+## 16. Final Report and Submission Package
+
+### Required Submission Format
+- **Deadline:** Friday, 11 December 2026 via email to `swanjau@kyu.ac.ke`.
+- **Submission Artifacts:**
+  1. A single consolidated **PDF Report** with attached source code.
+  2. A single zipped archive: `Group4_HBMS_Submission.zip`.
