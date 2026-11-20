@@ -72,3 +72,21 @@ The platform provides a unified, standalone operational solution to register bio
 | **Web Executive Portal & Networking** | Java client-server TCP alert prototype | Multi-threaded Java TCP socket server (`BiomedicalServer`) on port 5050/5055, ward sender (`WardAlertClient`), and structured ACKs. |
 
 ---
+
+## 3. Project Goals, Scope and Boundaries
+
+### 3.1 Project Goals
+1. Maintain a centralized register of biomedical equipment and its ward locations.
+2. Record breakdown reports with immutable timestamps, clinical severity, and equipment references.
+3. Track contracted biomedical vendors and enforce response-time commitments.
+4. Automatically flag and escalate critical-care equipment breakdowns that exceed a 4-hour response deadline.
+5. Assign engineering work orders, log diagnostics, consume spare parts, and itemize total repair expenditures.
+6. Provide executive web views of departmental equipment availability and uptime.
+7. Demonstrate an authenticated Java TCP socket notification channel from ward terminals to the central workshop.
+
+### 3.2 Target Biomedical Equipment Categories
+The system models and manages four core clinical categories:
+1. **Mechanical Ventilators:** Life-support intensive care and anaesthesia ventilators (e.g. Hamilton-C6, Draeger Evita V800). *Criticality: Critical Care (Statutory 4-Hour Response Rule).*
+2. **Patient Monitors:** Multi-parameter vitals signs monitors (e.g. Mindray ePM 12M, Philips IntelliVue MX40). *Criticality: Critical Care / High.*
+3. **Infusion Pumps:** Volumetric syringe and drip infusion pumps (e.g. Alaris GH Plus, B. Braun Infusomat Space). *Criticality: General Care / Medium.*
+4. **X-Ray Units:** Mobile and stationary diagnostic radiographic systems (e.g. GE Optima XR220amx, Shimadzu MobileDaRt). *Criticality: Diagnostic / Routine.*
