@@ -109,3 +109,22 @@ graph TD
     end
 
     subgraph HBMS Platform Capabilities
+        UC1([Authenticate User & Role])
+        UC2([Register Biomedical Equipment])
+        UC3([Log Equipment Breakdown])
+        UC4([Enqueue Priority Work Order])
+        UC5([Monitor 4-Hour SLA Escalation])
+        UC6([Execute Repair & Deduct Parts])
+        UC7([Calculate Composite Job Cost])
+        UC8([View Department Uptime Dashboard])
+        UC9([Broadcast Java TCP Alert])
+    end
+
+    W --> UC1
+    W --> UC3
+    W --> UC9
+    E --> UC1
+    E --> UC2
+    E --> UC4
+    E --> UC6
+    E --> UC7
