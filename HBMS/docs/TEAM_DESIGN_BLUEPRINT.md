@@ -258,3 +258,21 @@ graph TD
 The database is structured in **Third Normal Form (3NF)** with 11 relational tables:
 
 ```mermaid
+erDiagram
+    Wards ||--o{ Assets : houses
+    Assets ||--o{ BreakdownLogs : experiences
+    Users ||--o{ BreakdownLogs : reports
+    Users ||--o{ MaintenanceJobs : executes
+    Vendors ||--o{ VendorSLAs : commits_to
+    VendorSLAs ||--o{ BreakdownLogs : governs
+    BreakdownLogs ||--|| MaintenanceJobs : spawns
+    BreakdownLogs ||--o{ EscalationLogs : triggers
+    MaintenanceJobs ||--o{ JobSpareParts : consumes
+    SpareParts ||--o{ JobSpareParts : allocates
+    MaintenanceJobs ||--o{ RepairCosts : incurs
+
+    Wards {
+        int WardID PK
+        string WardName UK
+        string DepartmentName
+        string LocationDescription
