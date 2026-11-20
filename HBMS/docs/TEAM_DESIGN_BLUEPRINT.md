@@ -146,3 +146,22 @@ graph TD
 - **FR-05 (Breakdown Intake):** Log equipment breakdowns, generating unique `BreakdownRef` (e.g. `BRK-2026-001`), capturing `ReportedAt`, `Severity`, and symptom descriptions.
 - **FR-06 (Automated Response Deadline):** Automatically compute: $\text{ResponseDeadline} = \text{ReportedAt} + \text{ResponseHours}$ (4.0 hours for Critical Care).
 - **FR-07 (Automated 4-Hour Escalation):** Identify unattended critical breakdowns where $\text{ResponseAt IS NULL}$ and $\text{CurrentTime} > \text{ResponseDeadline}$. Create an audit entry in `EscalationLogs` exactly once.
+- **FR-08 (Priority Queuing):** Rank work orders dynamically: Priority 1 (Critical Care life-support) $\rightarrow$ Priority 2 (High) $\rightarrow$ Priority 3 (Medium) $\rightarrow$ Priority 4 (Low), with secondary FIFO tie-breaking on `ReportedAt`.
+- **FR-09 (Maintenance Execution):** Assign engineer, record diagnostic findings, labor hours, and technical completion.
+- **FR-10 (Spare Parts Stock Control):** Maintain parts catalog with quantities and unit costs; deduct stock atomically upon job allocation.
+- **FR-11 (Repair Cost Accounting):** Calculate: $\text{Total Cost} = (\text{Labor Hours} \times \text{Hourly Rate}) + \sum (\text{Qty} \times \text{Unit Cost}) + \text{Vendor Fees}$.
+- **FR-12 (Equipment Restoration):** Upon job verification, automatically restore `Assets.AssetStatus = 'Operational'`.
+- **FR-13 (Departmental Uptime):** Calculate operational availability:
+  $$\text{Uptime (\%)} = \left[ \frac{\text{Observation Hours} - \text{Total Downtime}}{\text{Observation Hours}} \right] \times 100$$
+- **FR-14 (Java Network Alerts):** Transmit urgent breakdown packets over TCP/IP from ward terminals; server validates and writes to inbox before returning ACK.
+
+---
+
+## 6. Proposed System Workflow & Breakdown Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Reported: Ward staff submits breakdown
+    Reported --> Acknowledged: Engineer / Vendor records ResponseAt
+    Reported --> ESCALATED: Exceeds 4 Hours without ResponseAt
+    ESCALATED --> Acknowledged: Critical emergency response acknowledged
