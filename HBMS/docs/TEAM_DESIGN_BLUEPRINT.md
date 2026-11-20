@@ -312,3 +312,39 @@ erDiagram
         int QuantityAvailable
         currency UnitCost
     }
+    JobSpareParts {
+        int JobPartID PK
+        int JobID FK
+        int PartID FK
+        int QuantityUsed
+        currency UnitCostAtUse
+    }
+    RepairCosts {
+        int CostID PK
+        int JobID FK
+        string CostType
+        currency Amount
+    }
+    EscalationLogs {
+        int EscalationID PK
+        int BreakdownID FK
+        datetime EscalatedAt
+        string EscalationLevel
+        string Reason
+    }
+```
+
+### Normalization Highlights:
+- **1NF:** Atomic attributes in all columns; zero repeating groups; primary keys on all tables.
+- **2NF:** Elimination of partial dependencies; composite job-part relationships isolated into `JobSpareParts`.
+- **3NF:** Elimination of transitive dependencies; vendor profiles, ward locations, and SLAs separated from breakdown logs.
+
+---
+
+## 9. Four-Hour Critical Response Escalation Engine
+
+### Statutory Deadline Rule
+$$\text{ResponseDeadline} = \text{ReportedAt} + 4.0\text{ Hours}$$
+A breach is flagged when:
+$$\text{Severity} \in \{\text{'Critical'}\} \quad \text{AND} \quad \text{ResponseAt IS NULL} \quad \text{AND} \quad \text{CurrentTime} > \text{ResponseDeadline}$$
+
