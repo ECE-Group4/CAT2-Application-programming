@@ -474,3 +474,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 - **Submission Artifacts:**
   1. A single consolidated **PDF Report** with attached source code.
   2. A single zipped archive: `Group4_HBMS_Submission.zip`.
+
+```text
+Group4_HBMS_Submission.zip
+├── 01_Documentation/
+│   ├── ECE2423_Group4_FinalReport.pdf
+│   └── System_Architecture_and_DFDs.pdf
+├── 02_Database/
+│   ├── HBMS.accdb (MS Access Database)
+│   └── schema.sql
+├── 03_VB_Application/
+│   └── HBMS.Desktop/ (Complete Visual Studio Solution & VB Source)
+├── 04_HTML_Portal/
+│   ├── index.html, header.html, navigation.html, wards.html, uptime.html
+│   └── css/, js/, images/
+├── 05_Java_Networking/
+│   ├── src/main/java/org/hbms/alerts/
+│   └── pom.xml
+└── README.md
