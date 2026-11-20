@@ -239,3 +239,22 @@ graph TD
     HBMS -- "Priority Work Orders & 4h Alerts" --> E
     A -- "SLA Targets & Audit Queries" --> HBMS
     HBMS -- "Department Uptime % & Costs" --> A
+    V -- "Response Timestamps & Invoices" --> HBMS
+    HBMS -- "Critical Dispatches & Breach Notices" --> V
+```
+
+### 7.3 Data Flow Diagram Level-1 (DFD Level-1)
+- **Process 1.0 (Asset Management):** Manages equipment and ward allocations $\rightarrow$ Store **D1 (Assets & Wards)**.
+- **Process 2.0 (Breakdown Reporting):** Intakes fault reports, generates `BRK-Ref` $\rightarrow$ Store **D3 (BreakdownLogs)**.
+- **Process 3.0 (Priority Queuing & SLA Tracking):** Computes 4-hour response deadline, ranks work orders $\rightarrow$ Dispatches to Engineers.
+- **Process 4.0 (Maintenance Management):** Logs labor, deducts parts from **D4 (SpareParts)**, inserts into `JobSpareParts` and `RepairCosts`.
+- **Process 5.0 (Notification & Escalation):** Listens on TCP socket, detects 4-hour breaches $\rightarrow$ Writes to **D5 (EscalationLogs)**.
+- **Process 6.0 (Reporting & Analytics):** Computes department-level uptime % and aggregates maintenance expenditures.
+
+---
+
+## 8. Database Design — Microsoft Access
+
+The database is structured in **Third Normal Form (3NF)** with 11 relational tables:
+
+```mermaid
