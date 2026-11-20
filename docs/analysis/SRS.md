@@ -26,3 +26,17 @@ County Referral Hospitals manage high volumes of life-critical biomedical assets
 4. **Opaque Maintenance Costs & Inventory Leakage:** Spare parts consumption, engineering labor hours, and external contractor fees are untracked, preventing accurate equipment lifecycle cost accounting.
 
 HBMS provides an integrated, multi-tier software prototype that bridges ward clinical staff, biomedical workshop engineers, hospital executives, and external vendors into an automated, accountable maintenance workflow.
+
+### 1.3 Target Biomedical Equipment Categories
+To satisfy the requirements of the ECE 2423 CAT 2 brief, the system explicitly models and manages four core clinical equipment categories:
+1. **Ventilators:** Invasive and non-invasive mechanical life-support ventilators (e.g., Hamilton-C6, Draeger Evita V800, Puritan Bennett 980). *Criticality: Critical Care.*
+2. **Patient Monitors:** Multi-parameter vital signs monitors tracking ECG, SpO2, NIBP, and invasive pressures (e.g., Mindray ePM 12M, Philips IntelliVue MX40). *Criticality: Critical Care / High.*
+3. **Infusion Pumps:** Volumetric syringe and drip infusion pumps delivering continuous intravenous medication (e.g., Alaris GH Plus, B. Braun Infusomat Space). *Criticality: Medium.*
+4. **X-Ray Units:** Mobile and stationary diagnostic radiography imaging systems (e.g., GE Optima XR220amx, Shimadzu MobileDaRt Evolution). *Criticality: High / Routine Diagnostic.*
+
+---
+
+## 2. Overall System Description
+
+### 2.1 Product Perspective & System Context
+HBMS operates as a three-tier client-server solution designed for a municipal or county referral hospital campus. It interfaces:
