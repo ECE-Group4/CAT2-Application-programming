@@ -402,3 +402,39 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
   ```
 - **Server Acknowledgment (ACK):**
   ```text
+  {"messageId":"<UUID>","status":"RECEIVED"}
+  ```
+- **Server Error (REJECTED):**
+  ```text
+  {"status":"REJECTED","reason":"<Reason>"}
+  ```
+
+### Key Engineering Attributes:
+- Standard `java.net.ServerSocket` running on port 5050/5055 with an `ExecutorService` thread pool.
+- Appends accepted alert lines directly to a durable JSON Lines inbox (`alerts.jsonl`) before acknowledging.
+- Desktop application imports new inbox lines directly into `BreakdownLogs`.
+
+---
+
+## 13. Component Integration Plan
+
+```text
+[Ward Client] -- TCP Port 5055 --> [Java Socket Server]
+                                          |
+                                          v
+                                 [alerts.jsonl Inbox]
+                                          |
+                                          v (AlertInboxImporter)
+[HTML Portal] <-- Snapshot <-- [VB.NET Desktop Application] <--> [MS Access Database]
+```
+
+1. **Java Server $\leftrightarrow$ Inbox:** Validated TCP alerts are appended to `integration/inbox/alerts.jsonl`.
+2. **Inbox $\leftrightarrow$ Desktop Application:** `AlertInboxImporter.vb` reads pending alerts, matches asset codes, creates `Breakdowns`, and logs `ImportedAlerts`.
+3. **Desktop $\leftrightarrow$ MS Access:** Parameterized OleDb commands execute queries and transactional stock deductions.
+4. **Desktop $\leftrightarrow$ HTML Portal:** Desktop app exports current departmental uptime snapshot to `portal/data/uptime.json`.
+
+---
+
+## 14. Testing, Demonstration and Evidence Matrix
+
+| Test ID | Verification Test Scenario | Expected Outcome | Pass Criteria |
