@@ -348,3 +348,21 @@ $$\text{ResponseDeadline} = \text{ReportedAt} + 4.0\text{ Hours}$$
 A breach is flagged when:
 $$\text{Severity} \in \{\text{'Critical'}\} \quad \text{AND} \quad \text{ResponseAt IS NULL} \quad \text{AND} \quad \text{CurrentTime} > \text{ResponseDeadline}$$
 
+### Technical Automation Design
+1. **SQL Identification Query (`qry_OverdueCriticalCareBreakdowns`):** Selects critical records that have breached the 4-hour window and do not already exist in `EscalationLogs`.
+2. **Access Macro / VBA Handler (`mcr_CheckEscalations`):** Appends breach details to `EscalationLogs` and updates breakdown status to `ESCALATED`.
+3. **Desktop Poller Timer:** VB.NET background `Timer` (every 30–60 seconds) invokes the check, preventing duplicate escalations.
+
+---
+
+## 10. Visual Basic Desktop Application Design
+
+### Form Modules Architecture
+- `FrmLogin`: Role-based authentication (Engineer, Ward User, Administrator).
+- `FrmMainDashboard`: Executive KPI summary cards (Total Assets, Active Breakdowns, 4h Breaches).
+- `FrmEquipment`: Full CRUD management for biomedical equipment.
+- `FrmBreakdown`: Incident intake with autofill and automatic 4-hour deadline calculation.
+- `FrmSLA`: Real-time SLA countdown timers color-coded by urgency (Green $>2\text{h}$, Amber $<2\text{h}$, Red Breached).
+- `FrmMaintenanceJobs`: Work order tracking from `Assigned` to `Completed`.
+- `FrmSpareParts`: Stock level monitoring and reorder warnings.
+- `FrmRepairCosts`: Financial ledger aggregating labor, parts, and vendor expenses.
