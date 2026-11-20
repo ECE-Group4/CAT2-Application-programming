@@ -12,3 +12,17 @@
 **Tracking Issue:** [Issue #1: [TASK-1.1] Software Requirements Specification (SRS) & Use Case Modeling](https://github.com/ECE-Group4/CAT2-Application-programming/issues/1)
 
 ---
+
+## 1. Introduction
+
+### 1.1 Purpose
+This Software Requirements Specification (SRS) establishes the complete functional and non-functional requirements for the **Hospital Biomedical Equipment Maintenance & Service Level Agreement (SLA) Management System (HBMS)**. This document serves as the formal engineering baseline for system design, database implementation, desktop GUI construction, network communication, web portal visualization, and academic verification.
+
+### 1.2 Problem Formulation & Context
+County Referral Hospitals manage high volumes of life-critical biomedical assets across specialized clinical departments (e.g., Intensive Care Units, Operating Theatres, Emergency Departments, Radiology, and General Wards). Equipment downtime directly threatens patient survival, quality of care, and diagnostic throughput. Currently, healthcare facilities face several systemic operational bottlenecks:
+1. **Unstructured Breakdown Logging:** Ward staff log equipment faults through informal phone calls or paper logbooks, causing communication delays and loss of incident accountability.
+2. **Vendor SLA Breaches:** External medical equipment manufacturers and contracted maintenance service providers routinely exceed agreed response times with zero automated tracking or audit trails.
+3. **Absence of Priority Triage:** Life-support systems (ventilators, ICU monitors) compete on an undifferentiated first-come, first-served basis with non-critical diagnostic units.
+4. **Opaque Maintenance Costs & Inventory Leakage:** Spare parts consumption, engineering labor hours, and external contractor fees are untracked, preventing accurate equipment lifecycle cost accounting.
+
+HBMS provides an integrated, multi-tier software prototype that bridges ward clinical staff, biomedical workshop engineers, hospital executives, and external vendors into an automated, accountable maintenance workflow.
