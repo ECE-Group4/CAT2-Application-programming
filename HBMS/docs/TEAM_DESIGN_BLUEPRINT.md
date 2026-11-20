@@ -294,3 +294,21 @@ erDiagram
         datetime ReportedAt
         string Severity
         datetime ResponseDeadline
+        datetime ResponseAt
+        string Status
+    }
+    MaintenanceJobs {
+        int JobID PK
+        int BreakdownID FK
+        int EngineerUserID FK
+        double LaborHours
+        currency HourlyRate
+        string JobStatus
+    }
+    SpareParts {
+        int PartID PK
+        string PartCode UK
+        string PartName
+        int QuantityAvailable
+        currency UnitCost
+    }
