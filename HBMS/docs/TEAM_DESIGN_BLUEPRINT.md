@@ -384,3 +384,21 @@ Order of execution: Priority 1 (Ventilators/Monitors) $\rightarrow$ Priority 2 $
 ---
 
 ## 11. HTML Executive Dashboard Design
+
+### Multi-Frame Layout Structure (`index.html`)
+- **Top Frame (`header.html`):** Hospital banner, branding, system status badge.
+- **Left Frame (`navigation.html`):** Sidebar navigation links targeting `mainFrame`.
+- **Main Frame (`mainFrame`):** Displays content pages (`overview.html`, `equipment.html`, `wards.html`, `sla.html`, `uptime.html`).
+- **Interactive Ward Map (`wards.html`):** Client-side `<map>` and `<area>` hotspots for ICU, Operating Theatre, Emergency, Radiology, and General Wards.
+
+---
+
+## 12. Java TCP Client-Server Notification Prototype
+
+### Alert Protocol Specification
+- **Client Outgoing Alert:**
+  ```text
+  {"messageId":"<UUID>","assetCode":"EQ-VENT-001","ward":"ICU","severity":"CRITICAL","reportedAt":"<ISO-8601>","description":"<Text>"}
+  ```
+- **Server Acknowledgment (ACK):**
+  ```text
