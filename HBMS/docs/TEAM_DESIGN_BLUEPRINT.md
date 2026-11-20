@@ -128,3 +128,21 @@ graph TD
     E --> UC4
     E --> UC6
     E --> UC7
+    A --> UC1
+    A --> UC7
+    A --> UC8
+    V --> UC5
+```
+
+---
+
+## 5. System Requirements Specification (SRS)
+
+### 5.1 Functional Requirements (FR)
+- **FR-01 (Asset Inventory):** Register biomedical equipment with unique `AssetCode`, `EquipmentName`, `EquipmentCategory`, `Manufacturer`, `Model`, `SerialNumber`, `WardID`, `Criticality`, `AssetStatus`, and `DateCommissioned`.
+- **FR-02 (Ward Master):** Maintain hospital clinical units (`WardID`, `WardCode`, `WardName`, `DepartmentName`, `LocationDescription`, `IsActive`).
+- **FR-03 (Vendor Register):** Record contracted medical equipment manufacturers and emergency support vendors.
+- **FR-04 (SLA Configuration):** Define response windows (`ResponseHours`) and resolution targets (`ResolutionHours`) per vendor and category.
+- **FR-05 (Breakdown Intake):** Log equipment breakdowns, generating unique `BreakdownRef` (e.g. `BRK-2026-001`), capturing `ReportedAt`, `Severity`, and symptom descriptions.
+- **FR-06 (Automated Response Deadline):** Automatically compute: $\text{ResponseDeadline} = \text{ReportedAt} + \text{ResponseHours}$ (4.0 hours for Critical Care).
+- **FR-07 (Automated 4-Hour Escalation):** Identify unattended critical breakdowns where $\text{ResponseAt IS NULL}$ and $\text{CurrentTime} > \text{ResponseDeadline}$. Create an audit entry in `EscalationLogs` exactly once.
