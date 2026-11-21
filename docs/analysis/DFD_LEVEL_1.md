@@ -106,3 +106,12 @@ graph TD
     %% Process 6.0 Data Flows
     A -- "Audit Query Parameters" --> P6
     D1 -- "Total Inventory & Status" --> P6
+    D3 -- "Historical Downtime Records" --> P6
+    D4 -- "Job Expense Totals" --> P6
+    D5 -- "Escalation Historical Logs" --> P6
+    P6 -- "Department Uptime % Dashboard" --> A
+    P6 -- "Vendor SLA Compliance Table" --> A
+    P6 -- "Total Maintenance Expenditure" --> A
+```
+
+---
