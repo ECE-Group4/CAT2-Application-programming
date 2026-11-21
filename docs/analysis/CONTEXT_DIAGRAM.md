@@ -94,3 +94,18 @@ The following table provides a rigorous catalog of every incoming and outgoing d
 
 ### 3.4 External Equipment Vendors (Contracted Manufacturers)
 | Data Flow Direction | Data Flow Name | Description & Contained Attributes |
+|---|---|---|
+| **Input $\rightarrow$ HBMS** | Vendor Response Timestamps | Official receipt and dispatch acknowledgment timestamp (`ResponseAt`). |
+| **Input $\rightarrow$ HBMS** | Off-site Diagnostic Reports | Technical field service reports for specialized OEM repairs. |
+| **Input $\rightarrow$ HBMS** | Specialized Service Invoices | Itemized billing fees for external technician labor and proprietary parts. |
+| **Output $\leftarrow$ HBMS** | Dispatched Work Orders | Machine specifications, ward location, failure logs, and contract SLA deadline. |
+| **Output $\leftarrow$ HBMS** | 4-Hour SLA Breach Notices | Automated formal notices dispatched when vendor fails to respond within 4 hours. |
+
+---
+
+## 4. Boundary Verification & Architectural Integrity
+
+The Level-0 Context Diagram guarantees strict adherence to software engineering principles:
+1. **High Cohesion & Clear Boundary:** All internal transactional databases (`Assets`, `BreakdownLogs`, `EscalationLogs`) and memory structures (Priority Queues) reside strictly within the HBMS boundary.
+2. **Actor Decoupling:** External actors interact solely through structured interfaces (Forms, HTML frames, TCP socket packets) rather than accessing raw database tables directly.
+3. **Traceability:** Every data flow directly feeds functional processes defined in the subsequent Level-1 Data Flow Diagram (DFD Level-1).
