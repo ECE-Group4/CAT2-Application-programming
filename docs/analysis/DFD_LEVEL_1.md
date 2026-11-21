@@ -70,3 +70,21 @@ graph TD
     D1 -- "Asset & Ward Metadata" --> P1
 
     %% Process 2.0 Data Flows
+    W -- "Fault Symptoms & Ward ID" --> P2
+    P2 -- "Validate Asset" --> D1
+    D1 -- "Asset Details & Criticality" --> P2
+    P2 -- "Commit Breakdown" --> D3
+    P2 -- "Issue Incident Ref (BRK-ID)" --> W
+    P2 -- "Active Fault Event" --> P3
+
+    %% Process 3.0 Data Flows
+    D2 -- "Vendor Response SLA Rules" --> P3
+    D3 -- "Unassigned Breakdowns" --> P3
+    P3 -- "Arm 4-Hour Response Deadline" --> D3
+    P3 -- "Ranked Work Orders (Priority Queue)" --> E
+
+    %% Process 4.0 Data Flows
+    E -- "Labor Hours & Diagnostic Notes" --> P4
+    P4 -- "Assign / Update Work Order" --> D4
+    D4 -- "Spare Parts Stock Check" --> P4
+    P4 -- "Decrement Stock (QuantityUsed)" --> D4
