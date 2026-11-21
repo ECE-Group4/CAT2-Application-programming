@@ -109,3 +109,5 @@ The system satisfies the following functional requirements categorized by operat
 | **NFR-05** | **Reliability & Fault Tolerance** | The Java socket server shall employ multi-threaded worker threads (`AlertHandler`) ensuring that abnormal client disconnects or malformed packets do not crash the listening daemon. |
 | **NFR-06** | **Standards Compliance** | HTML dashboard shall implement traditional HTML 4.01 `<frameset>` and client-side `<map>` structures matching the ECE 2423 syllabus while maintaining clean CSS styling. |
 
+---
+
