@@ -201,3 +201,12 @@ graph TD
 
 | Requirement ID | Module / Subsystem | Primary Implementation Component | Verification Test Case |
 |---|---|---|---|
+| **FR-01, FR-02** | Asset & Ward Registry | `ReferenceDataForm.vb`, `Assets` & `Wards` Tables | QA-02 (Asset Registration) |
+| **FR-03, FR-04** | Vendor & SLA Management | `ReferenceDataForm.vb`, `Vendors` & `VendorSLAs` Tables | QA-02 / QA-03 (SLA Rule Configuration) |
+| **FR-05, FR-06** | Breakdown Intake & Priority | `BreakdownForm.vb`, `PriorityQueueService.vb` (Max-Heap) | QA-03 / QA-04 (Critical Priority Triage) |
+| **FR-07** | Automated 4-Hour Escalation | `modSLAEscalation.bas` (VBA), `HbmsService.RunEscalations()` | QA-11 (4-Hour Breach Trigger) |
+| **FR-08, FR-09** | Maintenance Work Orders | `MaintenanceUpdateForm.vb`, `MaintenanceJobs` Table | QA-05 / QA-07 (Job Lifecycle) |
+| **FR-10** | Spare Parts Stock Control | `SparePartUsageForm.vb`, `JobSpareParts` Table | QA-08 (Stock Allocation Check) |
+| **FR-11** | Repair Cost Accounting | `RepairCostForm.vb`, `HbmsService.AddRepairCost()` | QA-09 (Financial Aggregation) |
+| **FR-12** | Executive HTML Portal | `index.html`, `uptime.html`, `wards.html`, `equipment.html` | QA-12 (Image Map & Uptime) |
+| **FR-13** | Java TCP Sockets | `AlertReceiver.java`, `AlertSender.java`, `AlertApplication.java` | QA-10 (TCP Broadcast & ACK) |
