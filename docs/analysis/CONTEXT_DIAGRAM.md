@@ -43,3 +43,18 @@ graph TD
     %% Information Flows - Ward Personnel
     W -- "1. Equipment Breakdown Report<br/>2. Fault Symptoms & Location Code<br/>3. TCP Urgent Alert Packet" --> HBMS
     HBMS -- "1. Incident Reference Number (BRK-ID)<br/>2. Real-time Repair Status Updates<br/>3. TCP Alert Acknowledgment (ACK)" --> W
+
+    %% Information Flows - Biomedical Engineers
+    E -- "1. Diagnostic Findings & Labor Hours<br/>2. Spare Parts Requisitions<br/>3. Technical Closure Verification" --> HBMS
+    HBMS -- "1. Priority Work Orders & Dispatches<br/>2. 4-Hour Critical Escalation Warnings<br/>3. Spare Parts Stock & Reorder Alerts" --> E
+
+    %% Information Flows - Hospital Administration
+    A -- "1. SLA Policy Definitions & Targets<br/>2. Maintenance Budget Parameters<br/>3. Executive Audit Queries" --> HBMS
+    HBMS -- "1. Department Equipment Uptime %<br/>2. Vendor SLA Compliance Reports<br/>3. Total Maintenance Expenditure Logs" --> A
+
+    %% Information Flows - External Vendors
+    V -- "1. Vendor Response Timestamps<br/>2. Off-site Diagnostic Reports<br/>3. Specialized Service Invoices" --> HBMS
+    HBMS -- "1. Dispatched Critical Care Work Orders<br/>2. 4-Hour SLA Breach Notices<br/>3. Contract Performance Audits" --> V
+```
+
+---
