@@ -151,3 +151,21 @@ graph TD
   2. On parts requisition, verifies `SpareParts.QuantityAvailable >= QuantityUsed`. If valid, decrements inventory and inserts into `JobSpareParts`.
   3. Calculates total expenditure:
      $$\text{Job Cost} = \text{Labor Hours} \times \text{Hourly Rate} + \sum (\text{Part Qty} \times \text{Unit Cost}) + \text{Vendor Fees}$$
+  4. Calculates downtime: $\text{Downtime} = \text{CompletedAt} - \text{ReportedAt}$.
+  5. Updates equipment state in **D1** back to `Operational`.
+- **Output:** Updates **D4** with completed job logs and cost itemization; updates **D3** (`Status = 'Closed'`); notifies ward of equipment return.
+
+### 3.5 Process 5.0: Notification & 4-Hour Automated SLA Escalation
+- **Input:** Ward TCP JSON alert packets on port `5055`; periodic 60-second system timer tick (`MainForm.refreshTimer`) / MS Access VBA macro (`modSLAEscalation.bas`).
+- **Transformation:**
+  1. `AlertReceiver.java` parses bounded newline-delimited JSON TCP streams, validates fields via `AlertMessage.validate()`, durably persists to `integration/inbox/alerts.jsonl`, broadcasts to subscribed workshop monitors (`--listen`), and emits `{"messageId":"...","status":"RECEIVED"}`. `AlertInboxImporter.vb` imports pending alerts idempotently into **D3**.
+  2. Background escalation daemon polls **D3** for records matching:
+     $$\text{Severity} = \text{'Critical'} \quad \text{AND} \quad \text{ResponseAt IS NULL} \quad \text{AND} \quad \text{Now()} > \text{ResponseDeadline}$$
+  3. Checks **D5: Escalation Logs** to verify that `BreakdownID` has not already been escalated.
+  4. Inserts formal breach record into **D5** (`EscalatedAt = Now()`, `Level = 'Level-1 Executive Alert'`).
+  5. Updates `BreakdownLogs.Status = 'ESCALATED'`.
+- **Output:** Dispatches immediate modal warning to workshop console; transmits escalation report to Hospital Administration and vendor penalty dispatch.
+
+### 3.6 Process 6.0: Executive Reporting & Uptime Analytics
+- **Input:** Administrative filter criteria; data store queries from **D1**, **D3**, **D4**, and **D5**.
+- **Transformation:**
