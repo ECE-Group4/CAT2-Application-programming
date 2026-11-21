@@ -88,3 +88,21 @@ graph TD
     P4 -- "Assign / Update Work Order" --> D4
     D4 -- "Spare Parts Stock Check" --> P4
     P4 -- "Decrement Stock (QuantityUsed)" --> D4
+    P4 -- "Compute Job Cost" --> D4
+    P4 -- "Restore Equipment Status ('Operational')" --> D1
+    P4 -- "Close Breakdown Incident" --> D3
+    P4 -- "Repair Completion Confirmation" --> W
+
+    %% Process 5.0 Data Flows
+    W -- "TCP JSON Alert Packet (Port 5055)" --> P5
+    P5 -- "TCP RECEIVED ACK" --> W
+    P5 -- "Incoming Alert Record" --> D3
+    D3 -- "Query Overdue Critical Breakdowns" --> P5
+    P5 -- "Insert SLA Breach Record" --> D5
+    P5 -- "4-Hour Critical Alert Notice" --> E
+    P5 -- "Dispatched Breach Escalation" --> A
+    P5 -- "Urgent Dispatch / Penalty Notice" --> V
+
+    %% Process 6.0 Data Flows
+    A -- "Audit Query Parameters" --> P6
+    D1 -- "Total Inventory & Status" --> P6
