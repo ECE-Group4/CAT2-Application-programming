@@ -16,3 +16,21 @@
 ## 1. Functional Process Decomposition
 
 The **Level-1 Data Flow Diagram (DFD Level-1)** decomposes the single Level-0 context bubble into six core functional sub-processes. It details the internal transformation of information flows between external entities, business logic algorithms, and persistent relational data stores.
+
+### 1.1 Core Sub-Processes
+1. **Process 1.0 (Asset & Ward Management):** Ingestion, cataloging, ward allocation, and lifecycle tracking of biomedical medical devices.
+2. **Process 2.0 (Breakdown Reporting & Fault Triage):** Intake of equipment failure events, automated reference key generation, and fault symptom recording.
+3. **Process 3.0 (Priority Queuing & SLA Tracking):** In-memory dynamic prioritization of life-critical equipment ahead of routine equipment, and response countdown tracking.
+4. **Process 4.0 (Maintenance Work Order Execution):** Technician dispatch, diagnostic notes logging, spare parts stock decrementing, labor recording, and technical restoration.
+5. **Process 5.0 (Notification & 4-Hour Automated Escalation):** Ingestion of Java TCP socket alert packets and automated triggering of escalation events for unacknowledged critical emergencies.
+6. **Process 6.0 (Executive Reporting & Uptime Analytics):** Calculation of department-wise operational uptime percentages, aggregation of total repair expenses, and vendor SLA audit reporting.
+
+### 1.2 Persistent Relational Data Stores
+- **D1: Assets & Wards Repository** (`Assets`, `Wards`)
+- **D2: Vendors & SLA Contracts** (`Vendors`, `VendorSLAs`)
+- **D3: Breakdown Incident Logs** (`BreakdownLogs`)
+- **D4: Maintenance Jobs & Inventory Costs** (`MaintenanceJobs`, `SpareParts`, `JobSpareParts`, `RepairCosts`)
+- **D5: Audit & SLA Escalation Records** (`EscalationLogs`)
+
+---
+
