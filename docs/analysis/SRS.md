@@ -129,3 +129,21 @@ graph TD
         UC3([UC-03: Log Breakdown Incident])
         UC4([UC-04: Prioritize & Assign Work Order])
         UC5([UC-05: Execute 4-Hour SLA Escalation])
+        UC6([UC-06: Log Repair, Consume Parts & Close])
+        UC7([UC-07: Calculate Maintenance Expenditure])
+        UC8([UC-08: View Executive Uptime Dashboard])
+        UC9([UC-09: Transmit TCP Breakdown Alert])
+    end
+
+    W --> UC1
+    W --> UC3
+    W --> UC9
+
+    E --> UC1
+    E --> UC2
+    E --> UC4
+    E --> UC6
+    E --> UC7
+
+    A --> UC1
+    A --> UC7
