@@ -147,3 +147,21 @@ graph TD
 
     A --> UC1
     A --> UC7
+    A --> UC8
+
+    V --> UC5
+```
+
+### 5.2 Detailed Use Case Specifications
+
+#### UC-03: Log Equipment Breakdown Incident
+- **Primary Actor:** Ward Personnel / Biomedical Intake Officer.
+- **Preconditions:** User is authenticated; malfunctioning asset is registered in the database.
+- **Trigger:** Equipment experiences operational fault in a clinical ward.
+- **Main Success Scenario:**
+  1. Actor opens `FrmBreakdown` in the desktop application or initiates `WardAlertClient`.
+  2. Actor selects `AssetCode` from lookup list; system populates Equipment Name, Category, Ward, and Criticality.
+  3. Actor selects `Severity` (Critical, High, Medium, Low) and inputs detailed fault symptoms.
+  4. System records `ReportedAt = Now()` and assigns a unique `BreakdownRef` (`BRK-YYYY-NNN`).
+  5. If `Severity = Critical` or `Criticality = Critical Care`, system calculates `ResponseDeadline = ReportedAt + 4 Hours`.
+  6. System saves record to `BreakdownLogs`, updates `Assets.AssetStatus = 'Under Maintenance'`, and inserts job into Priority Queue.
