@@ -52,3 +52,21 @@ graph TD
     %% Persistent Data Stores
     D1[("D1: Assets & Wards")]:::datastore
     D2[("D2: Vendors & SLAs")]:::datastore
+    D3[("D3: Breakdown Logs")]:::datastore
+    D4[("D4: Maintenance & Costs")]:::datastore
+    D5[("D5: Escalation Logs")]:::datastore
+
+    %% Sub-Processes
+    P1(("1.0<br/>Asset & Location<br/>Management")):::process
+    P2(("2.0<br/>Breakdown Reporting<br/>& Fault Triage")):::process
+    P3(("3.0<br/>Priority Queuing<br/>& SLA Monitoring")):::process
+    P4(("4.0<br/>Maintenance Job<br/>Execution")):::process
+    P5(("5.0<br/>Notification & 4-Hour<br/>SLA Escalation")):::process
+    P6(("6.0<br/>Executive Reporting<br/>& Uptime Analytics")):::process
+
+    %% Process 1.0 Data Flows
+    E -- "Asset Specs & Serial No." --> P1
+    P1 -- "Asset Record" --> D1
+    D1 -- "Asset & Ward Metadata" --> P1
+
+    %% Process 2.0 Data Flows
