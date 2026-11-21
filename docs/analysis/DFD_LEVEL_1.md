@@ -34,3 +34,21 @@ The **Level-1 Data Flow Diagram (DFD Level-1)** decomposes the single Level-0 co
 
 ---
 
+## 2. Visual DFD Level-1 Diagram
+
+```mermaid
+graph TD
+    %% Styling Definitions
+    classDef entity fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef process fill:#0f766e,stroke:#14b8a6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef datastore fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#ffffff,font-weight:bold;
+
+    %% External Entities
+    W["Ward Personnel"]:::entity
+    E["Biomedical Engineers"]:::entity
+    A["Hospital Administration"]:::entity
+    V["External Vendors"]:::entity
+
+    %% Persistent Data Stores
+    D1[("D1: Assets & Wards")]:::datastore
+    D2[("D2: Vendors & SLAs")]:::datastore
