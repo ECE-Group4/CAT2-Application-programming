@@ -169,3 +169,17 @@ graph TD
 ### 3.6 Process 6.0: Executive Reporting & Uptime Analytics
 - **Input:** Administrative filter criteria; data store queries from **D1**, **D3**, **D4**, and **D5**.
 - **Transformation:**
+  1. Computes department-level availability:
+     $$\text{Uptime (\%)} = \left[ \frac{\text{Total Available Hours} - \text{Downtime Hours}}{\text{Total Available Hours}} \right] \times 100$$
+  2. Aggregates vendor compliance: compares contractual response SLA vs actual acknowledgment timestamp.
+  3. Summarizes total maintenance expenditure itemized by department and asset category.
+- **Output:** Populates HTML Executive Dashboard (`overview.html`, `sla.html`, `uptime.html`) and exports summary reports.
+
+---
+
+## 4. DFD Balancing Verification
+
+The Level-1 Data Flow Diagram balances with the Level-0 System Context Diagram:
+- All external terminators (Ward Personnel, Biomedical Engineers, Hospital Administration, External Vendors) have identical input and output data flow interfaces.
+- Net information inflows and outflows preserve conservation of data across hierarchical levels.
+- Persistent stores D1 through D5 provide complete relational isolation and support all reporting requirements.
