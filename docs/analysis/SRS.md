@@ -183,3 +183,21 @@ graph TD
 
 #### UC-06: Log Diagnostics, Consume Spare Parts & Close Work Order
 - **Primary Actor:** Biomedical Engineer.
+- **Preconditions:** Work order assigned to engineer in `MaintenanceJobs`.
+- **Trigger:** Engineer completes physical inspection, repair, and calibration.
+- **Main Success Scenario:**
+  1. Engineer opens `FrmMaintenanceJobs` and selects work order.
+  2. Engineer inputs diagnostic summary and corrective actions executed.
+  3. Engineer opens `FrmSpareParts` job allocation tab, selects parts consumed, and inputs quantities.
+  4. System validates available stock, inserts records into `JobSpareParts`, and decrements `SpareParts.QuantityAvailable`.
+  5. Engineer records `CompletedAt = Now()` and inputs verification test results.
+  6. System computes equipment downtime: $\text{Downtime} = \text{CompletedAt} - \text{ReportedAt}$.
+  7. System updates `Assets.AssetStatus = 'Operational'` and sets `MaintenanceJobs.JobStatus = 'Completed'`.
+- **Postconditions:** Equipment is restored to clinical service, inventory is accurately decremented, and job downtime is permanently recorded.
+
+---
+
+## 6. Requirements Traceability Matrix
+
+| Requirement ID | Module / Subsystem | Primary Implementation Component | Verification Test Case |
+|---|---|---|---|
