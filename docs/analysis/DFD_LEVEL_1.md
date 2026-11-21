@@ -133,3 +133,21 @@ graph TD
   2. Generates system-wide unique reference key: `BRK-YYYY-NNN`.
   3. Records timestamp: `ReportedAt = Now()`.
   4. Changes `Assets.AssetStatus` from `Operational` to `Under Maintenance`.
+- **Output:** Commits record into **D3: Breakdown Logs**; returns `BreakdownRef` to reporter; passes breakdown event to Process 3.0.
+
+### 3.3 Process 3.0: Priority Queuing & SLA Monitoring
+- **Input:** Active breakdown events from Process 2.0; contractual SLA response thresholds from **D2**.
+- **Transformation:**
+  1. Evaluates asset criticality: if equipment category $\in \{\text{Ventilators}, \text{ICU Patient Monitors}\}$ or `Severity = 'Critical'`, assigns Priority Score = 1 (Critical Care).
+  2. Assigns Priority 2 to Emergency department vital monitors; Priority 3 to general ward infusion pumps; Priority 4 to non-urgent diagnostic systems.
+  3. Calculates response window: $\text{ResponseDeadline} = \text{ReportedAt} + 4\text{ Hours}$ for critical care.
+  4. Enqueues into memory priority queue sorted by `(PriorityScore ASC, ReportedAt ASC)`.
+- **Output:** Dispatches prioritized work order queue to Biomedical Engineers; updates `ResponseDeadline` in **D3**.
+
+### 3.4 Process 4.0: Maintenance Work Order Execution
+- **Input:** Engineer assignment, labor start/stop timestamps, diagnostic summaries, spare parts requests.
+- **Transformation:**
+  1. Creates work order entry in **D4: MaintenanceJobs** (`JobStatus = 'Assigned'`).
+  2. On parts requisition, verifies `SpareParts.QuantityAvailable >= QuantityUsed`. If valid, decrements inventory and inserts into `JobSpareParts`.
+  3. Calculates total expenditure:
+     $$\text{Job Cost} = \text{Labor Hours} \times \text{Hourly Rate} + \sum (\text{Part Qty} \times \text{Unit Cost}) + \text{Vendor Fees}$$
