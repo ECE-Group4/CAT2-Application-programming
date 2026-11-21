@@ -91,3 +91,21 @@ The system satisfies the following functional requirements categorized by operat
 - **FR-11 (Maintenance Job Costing):** The system shall automatically compute total expenditure for every completed maintenance job using the standard cost formula:
   $$\text{Total Job Cost} = \text{Labor Charges} + \sum (\text{Part Quantity Used} \times \text{Unit Cost}) + \text{External Vendor Fees}$$
 
+### 3.7 Web Executive Portal & Network Notification Subsystem
+- **FR-12 (Executive Uptime Portal):** The system shall provide an HTML/CSS executive dashboard displaying department-wise equipment availability calculated via:
+  $$\text{Uptime (\%)} = \left[ \frac{\text{Observation Period (Hours)} - \text{Total Downtime (Hours)}}{\text{Observation Period (Hours)}} \right] \times 100$$
+- **FR-13 (Java TCP Socket Alerting):** The system shall provide a multi-threaded Java TCP Socket Server (`AlertReceiver.java`) listening on port `5055` that receives urgent newline-delimited JSON breakdown packets from ward client terminals (`AlertSender.java`), validates all payload fields, persists accepted alerts to a durable JSONL inbox (`integration/inbox/alerts.jsonl`), broadcasts urgent alerts to subscribed workshop monitors (`--listen`), and returns structured acknowledgements (`{"messageId":"...","status":"RECEIVED"}`).
+
+---
+
+## 4. Non-Functional Requirements (NFR)
+
+| Requirement ID | Quality Attribute | Engineering Specification & Metric |
+|---|---|---|
+| **NFR-01** | **Performance & Latency** | Desktop GUI search queries and DataGridView population shall execute in $< 500\text{ ms}$. Java TCP socket message round-trip time (transmission to ACK) shall complete in $< 100\text{ ms}$ over the local network. |
+| **NFR-02** | **Role-Based Security** | The system shall enforce authentication using credentials verified against the `Users` table. System functions shall restrict access according to role: Ward User (read/log), Engineer (full work order control), Administrator (executive reports/SLA config). |
+| **NFR-03** | **Data Integrity & Consistency** | Relational integrity shall be enforced through Primary Key and Foreign Key constraints in MS Access (`HBMS.accdb`). Cascade delete shall be prohibited on financial and audit entities (`BreakdownLogs`, `EscalationLogs`). |
+| **NFR-04** | **Ergonomics & Usability** | Desktop user interface shall adhere to standard human factors design principles: custom modal alert dialogs for life-safety warnings, intuitive tab ordering, and color-coded SLA timers (Green: $> 2\text{h}$, Amber: $< 2\text{h}$, Red: Breached). |
+| **NFR-05** | **Reliability & Fault Tolerance** | The Java socket server shall employ multi-threaded worker threads (`AlertHandler`) ensuring that abnormal client disconnects or malformed packets do not crash the listening daemon. |
+| **NFR-06** | **Standards Compliance** | HTML dashboard shall implement traditional HTML 4.01 `<frameset>` and client-side `<map>` structures matching the ECE 2423 syllabus while maintaining clean CSS styling. |
+
