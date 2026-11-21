@@ -165,3 +165,21 @@ graph TD
   4. System records `ReportedAt = Now()` and assigns a unique `BreakdownRef` (`BRK-YYYY-NNN`).
   5. If `Severity = Critical` or `Criticality = Critical Care`, system calculates `ResponseDeadline = ReportedAt + 4 Hours`.
   6. System saves record to `BreakdownLogs`, updates `Assets.AssetStatus = 'Under Maintenance'`, and inserts job into Priority Queue.
+  7. System displays custom confirmation modal dialog containing `BreakdownRef`.
+- **Postconditions:** Fault incident is registered, SLA timer is armed, and workshop alert is dispatched.
+
+#### UC-05: Execute 4-Hour SLA Escalation Engine
+- **Primary Actor:** Automated System Daemon / Background Poller.
+- **Preconditions:** Active breakdown exists with `Severity = 'Critical'` or Critical Care asset category.
+- **Trigger:** System clock passes `ResponseDeadline` with `ResponseAt IS NULL`.
+- **Main Success Scenario:**
+  1. Background poller timer executes stored query `qry_OverdueCriticalCareBreakdowns`.
+  2. Query identifies unacknowledged critical breakdowns where `Now() > ResponseDeadline`.
+  3. For each identified breakdown, system queries `EscalationLogs` to verify no prior escalation exists.
+  4. System executes `INSERT INTO EscalationLogs` capturing `BreakdownID`, `EscalatedAt = Now()`, `EscalationLevel = 'Level-1 Executive Alert'`, and breach justification.
+  5. System triggers `DlgCriticalAlert` modal dialog on workshop dashboard and sets incident status to `ESCALATED`.
+  6. Escalation event is mirrored to executive dashboard audit tables.
+- **Postconditions:** SLA breach is formally logged, administrative alerts are dispatched, and duplicate escalations are prevented.
+
+#### UC-06: Log Diagnostics, Consume Spare Parts & Close Work Order
+- **Primary Actor:** Biomedical Engineer.
