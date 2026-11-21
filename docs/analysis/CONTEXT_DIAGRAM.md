@@ -13,3 +13,18 @@
 
 ---
 
+## 1. System Boundary & Architectural Scope
+
+The **System Context Diagram** (also designated as a Level-0 Data Flow Diagram) establishes the primary structural boundary of the **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**. It models the system as a single central process interacting with external human and institutional entities.
+
+### 1.1 Scope Delineation
+- **Inside the System Boundary:** All internal automated processes, business logic engines, database transactions, priority queue algorithms, automated 4-hour SLA escalation monitoring, cost calculations, and network socket listeners.
+- **Outside the System Boundary (External Terminators):** Clinical ward staff, biomedical workshop engineers, hospital executive management, and third-party medical equipment vendors.
+
+---
+
+## 2. Visual Context Diagram (Level-0 DFD)
+
+```mermaid
+graph TD
+    %% Styling Definitions
