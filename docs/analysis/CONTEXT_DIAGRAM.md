@@ -28,3 +28,18 @@ The **System Context Diagram** (also designated as a Level-0 Data Flow Diagram) 
 ```mermaid
 graph TD
     %% Styling Definitions
+    classDef entity fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef system fill:#0f766e,stroke:#14b8a6,stroke-width:3px,color:#ffffff,font-weight:bold;
+
+    %% External Entities
+    W["Ward Personnel<br/>(Nurses / Clinical Officers)"]:::entity
+    E["Biomedical Engineers<br/>(Workshop Technical Staff)"]:::entity
+    A["Hospital Administration<br/>(Executive Management)"]:::entity
+    V["External Equipment Vendors<br/>(Contracted Service Providers)"]:::entity
+
+    %% Central System Process
+    HBMS(("0.0<br/>Hospital Biomedical Equipment<br/>Maintenance & SLA System<br/>(HBMS Platform)")):::system
+
+    %% Information Flows - Ward Personnel
+    W -- "1. Equipment Breakdown Report<br/>2. Fault Symptoms & Location Code<br/>3. TCP Urgent Alert Packet" --> HBMS
+    HBMS -- "1. Incident Reference Number (BRK-ID)<br/>2. Real-time Repair Status Updates<br/>3. TCP Alert Acknowledgment (ACK)" --> W
