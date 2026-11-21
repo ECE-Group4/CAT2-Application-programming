@@ -111,3 +111,21 @@ The system satisfies the following functional requirements categorized by operat
 
 ---
 
+## 5. System Use Case Modeling
+
+### 5.1 Use Case Summary Diagram
+```mermaid
+graph TD
+    subgraph Actors["Hospital Actors"]
+        W[Ward Personnel]
+        E[Biomedical Engineer]
+        A[Hospital Administrator]
+        V[External Vendor]
+    end
+
+    subgraph Platform["HBMS Platform Boundaries"]
+        UC1([UC-01: Authenticate User])
+        UC2([UC-02: Register Biomedical Equipment])
+        UC3([UC-03: Log Breakdown Incident])
+        UC4([UC-04: Prioritize & Assign Work Order])
+        UC5([UC-05: Execute 4-Hour SLA Escalation])
