@@ -58,3 +58,21 @@ graph TD
 ```
 
 ---
+
+## 3. External Entity Information Exchange Dictionary
+
+The following table provides a rigorous catalog of every incoming and outgoing data flow represented in the Context Diagram:
+
+### 3.1 Ward Personnel (Nurses / Clinical Officers)
+| Data Flow Direction | Data Flow Name | Description & Contained Attributes |
+|---|---|---|
+| **Input $\rightarrow$ HBMS** | Equipment Breakdown Report | Asset identifier, failure occurrence time, clinical department code, user ID. |
+| **Input $\rightarrow$ HBMS** | Fault Symptoms & Location | Detailed failure narrative (e.g., pressure loss, error code, power failure), physical bed/room location. |
+| **Input $\rightarrow$ HBMS** | TCP Urgent Alert Packet | Newline-delimited JSON alert packet on TCP port `5055`: `{"messageId":"...","assetCode":"...","ward":"...","severity":"...","reportedAt":"...","description":"..."}`. |
+| **Output $\leftarrow$ HBMS** | Incident Reference Number | Unique tracking string (e.g., `BRK-2026-089`) issued upon successful fault commitment. |
+| **Output $\leftarrow$ HBMS** | Repair Status Updates | Current state indicator: `Assigned`, `In Progress`, `Awaiting Parts`, `Completed`. |
+| **Output $\leftarrow$ HBMS** | TCP Alert Acknowledgment | Structured JSON socket response: `{"messageId":"...","status":"RECEIVED"}` (or `REJECTED` on validation failure). |
+
+### 3.2 Biomedical Engineers (Workshop Technical Staff)
+| Data Flow Direction | Data Flow Name | Description & Contained Attributes |
+|---|---|---|
