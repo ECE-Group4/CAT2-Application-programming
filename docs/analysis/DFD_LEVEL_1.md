@@ -115,3 +115,21 @@ graph TD
 ```
 
 ---
+
+## 3. Detailed Process Specifications
+
+### 3.1 Process 1.0: Asset & Location Management
+- **Input:** Biomedical engineering specifications, manufacturer serial numbers, model details, commissioning dates, ward allocations.
+- **Transformation:**
+  1. Validates uniqueness of `AssetCode` and `SerialNumber`.
+  2. Maps asset to foreign key `WardID` representing hospital wards.
+  3. Classifies clinical criticality (`Critical Care` vs `General Care`).
+- **Output:** Writes new or modified equipment records to **D1: Assets & Wards**.
+
+### 3.2 Process 2.0: Breakdown Reporting & Fault Triage
+- **Input:** Fault report submitted by ward nurse or intake desk (Asset code, failure symptoms, severity level).
+- **Transformation:**
+  1. Verifies asset existence and active operational state from **D1**.
+  2. Generates system-wide unique reference key: `BRK-YYYY-NNN`.
+  3. Records timestamp: `ReportedAt = Now()`.
+  4. Changes `Assets.AssetStatus` from `Operational` to `Under Maintenance`.
