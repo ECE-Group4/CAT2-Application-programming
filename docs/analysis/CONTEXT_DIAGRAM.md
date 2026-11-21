@@ -76,3 +76,21 @@ The following table provides a rigorous catalog of every incoming and outgoing d
 ### 3.2 Biomedical Engineers (Workshop Technical Staff)
 | Data Flow Direction | Data Flow Name | Description & Contained Attributes |
 |---|---|---|
+| **Input $\rightarrow$ HBMS** | Diagnostic Findings & Labor | Root-cause analysis notes, technician ID, labor start/stop timestamps. |
+| **Input $\rightarrow$ HBMS** | Spare Parts Requisitions | Part identification code, quantity consumed for specific job. |
+| **Input $\rightarrow$ HBMS** | Technical Closure Verification | Post-repair calibration notes, electrical safety test verification, operational sign-off. |
+| **Output $\leftarrow$ HBMS** | Priority Work Orders | Triaged jobs ordered by clinical criticality (Critical Care life-support pre-empting routine). |
+| **Output $\leftarrow$ HBMS** | 4-Hour Escalation Warnings | Visual and audible modal alerts (`DlgCriticalAlert`) for unacknowledged critical emergencies. |
+| **Output $\leftarrow$ HBMS** | Spare Parts Stock Alerts | Reorder warnings when `QuantityAvailable <= ReorderLevel`. |
+
+### 3.3 Hospital Administration (Executive Management)
+| Data Flow Direction | Data Flow Name | Description & Contained Attributes |
+|---|---|---|
+| **Input $\rightarrow$ HBMS** | SLA Policy Definitions | Contractual response deadlines (4 hours for critical care) and resolution targets. |
+| **Input $\rightarrow$ HBMS** | Executive Audit Queries | Date filters, ward filters, and equipment category parameters for reporting. |
+| **Output $\leftarrow$ HBMS** | Department Equipment Uptime % | Operational availability percentages by ward (ICU, Theatre, Radiology, Emergency, Wards). |
+| **Output $\leftarrow$ HBMS** | Vendor SLA Compliance Reports | Comparison tables: contracted response hours vs actual acknowledgment hours. |
+| **Output $\leftarrow$ HBMS** | Maintenance Expenditure Logs | Aggregated financial summaries: `Labor Cost + Spare Parts Cost + Vendor Invoices`. |
+
+### 3.4 External Equipment Vendors (Contracted Manufacturers)
+| Data Flow Direction | Data Flow Name | Description & Contained Attributes |
