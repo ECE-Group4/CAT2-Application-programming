@@ -213,3 +213,15 @@ CREATE TABLE EscalationLogs (
     CONSTRAINT FK_Escalations_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES BreakdownLogs (BreakdownID)
 );
 
+-- =============================================================================
+-- 3. INDEXES FOR PERFORMANCE OPTIMIZATION
+-- =============================================================================
+CREATE INDEX IDX_Assets_Ward ON Assets (WardID);
+CREATE INDEX IDX_Assets_Status ON Assets (AssetStatus);
+CREATE INDEX IDX_Assets_Category ON Assets (EquipmentCategory);
+CREATE INDEX IDX_Breakdowns_Asset ON BreakdownLogs (AssetID);
+CREATE INDEX IDX_Breakdowns_Status ON BreakdownLogs (Status);
+CREATE INDEX IDX_Breakdowns_ReportedAt ON BreakdownLogs (ReportedAt);
+CREATE INDEX IDX_Breakdowns_Deadline ON BreakdownLogs (ResponseDeadline);
+CREATE INDEX IDX_Jobs_Breakdown ON MaintenanceJobs (BreakdownID);
+CREATE INDEX IDX_Escalations_Breakdown ON EscalationLogs (BreakdownID);
