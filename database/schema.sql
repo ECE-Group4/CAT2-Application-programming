@@ -127,3 +127,21 @@ CREATE TABLE BreakdownLogs (
     ResponseBy VARCHAR(50) NULL,              -- Name or ID of responder
     Status VARCHAR(20) NOT NULL,              -- 'Pending', 'Assigned', 'In Progress', 'ESCALATED', 'Closed'
     ClosedAt DATETIME NULL,
+    CONSTRAINT FK_Breakdowns_Assets FOREIGN KEY (AssetID) REFERENCES Assets (AssetID),
+    CONSTRAINT FK_Breakdowns_Users FOREIGN KEY (ReportedByUserID) REFERENCES Users (UserID),
+    CONSTRAINT FK_Breakdowns_VendorSLAs FOREIGN KEY (SLAID) REFERENCES VendorSLAs (SLAID)
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: MaintenanceJobs
+-- Description: Tracks technical work orders, engineer dispatches & diagnostics.
+-- -----------------------------------------------------------------------------
+CREATE TABLE MaintenanceJobs (
+    JobID AUTOINCREMENT PRIMARY KEY,
+    BreakdownID INTEGER NOT NULL UNIQUE,      -- 1-to-1 work order per breakdown incident
+    EngineerUserID INTEGER NOT NULL,
+    AssignedAt DATETIME DEFAULT NOW() NOT NULL,
+    StartedAt DATETIME NULL,
+    CompletedAt DATETIME NULL,
+    LaborHours DOUBLE DEFAULT 0.0 NOT NULL,
+    HourlyRate CURRENCY DEFAULT 1500.00 NOT NULL, -- Internal biomedical engineer billing rate (KES)
