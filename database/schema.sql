@@ -109,3 +109,21 @@ CREATE TABLE VendorSLAs (
     CONSTRAINT FK_VendorSLAs_Vendors FOREIGN KEY (VendorID) REFERENCES Vendors (VendorID)
 );
 
+-- -----------------------------------------------------------------------------
+-- Entity: BreakdownLogs
+-- Description: Records equipment failure incidents, triage, response times & status.
+-- -----------------------------------------------------------------------------
+CREATE TABLE BreakdownLogs (
+    BreakdownID AUTOINCREMENT PRIMARY KEY,
+    BreakdownRef VARCHAR(20) NOT NULL UNIQUE, -- e.g. 'BRK-2026-001'
+    AssetID INTEGER NOT NULL,
+    ReportedByUserID INTEGER NOT NULL,
+    SLAID INTEGER NULL,                       -- Applicable SLA policy
+    ReportedAt DATETIME DEFAULT NOW() NOT NULL,
+    Severity VARCHAR(20) NOT NULL,            -- 'Critical', 'High', 'Medium', 'Low'
+    Description LONGTEXT NOT NULL,
+    ResponseDeadline DATETIME NOT NULL,       -- Calculated (ReportedAt + ResponseHours)
+    ResponseAt DATETIME NULL,                 -- Official acknowledgment timestamp
+    ResponseBy VARCHAR(50) NULL,              -- Name or ID of responder
+    Status VARCHAR(20) NOT NULL,              -- 'Pending', 'Assigned', 'In Progress', 'ESCALATED', 'Closed'
+    ClosedAt DATETIME NULL,
