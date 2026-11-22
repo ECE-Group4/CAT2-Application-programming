@@ -58,3 +58,18 @@ $$\text{LaborHours}, \text{PartName}, \text{PartQty}, \text{PartCost}, \text{Job
 2. $\{\text{BreakdownRef}, \text{PartCode}\} \rightarrow \text{PartQty}, \text{PartCost}$
 3. $\text{PartCode} \rightarrow \text{PartName}, \text{PartCost}$
 4. $\text{AssetCode} \rightarrow \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo}, \text{WardName}, \text{Department}$
+5. $\text{VendorName} \rightarrow \text{VendorPhone}, \text{SLA\_Hours}$
+
+### 3.4 Remaining Flaws in 1NF:
+- **Partial Functional Dependencies:** Attributes like `PartName` depend only on `PartCode`, not on the entire composite key $\{\text{BreakdownRef}, \text{PartCode}\}$.
+- **Massive Redundancy:** Repeating `BreakdownRef` for every part consumed duplicates all breakdown, asset, and vendor data.
+
+---
+
+## 4. Second Normal Form (2NF)
+
+### 4.1 Definition & Transformation Rule
+> **A relation is in Second Normal Form (2NF) if and only if:**
+> 1. It is already in 1NF.
+> 2. Every non-key attribute is **fully functionally dependent** on the primary key (i.e., no partial dependencies exist where an attribute depends on only a subset of a composite primary key).
+
