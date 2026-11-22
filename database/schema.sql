@@ -77,3 +77,19 @@ CREATE TABLE Assets (
 );
 
 -- -----------------------------------------------------------------------------
+-- Entity: Vendors
+-- Description: Contracted biomedical manufacturers and specialized service firms.
+-- -----------------------------------------------------------------------------
+CREATE TABLE Vendors (
+    VendorID AUTOINCREMENT PRIMARY KEY,
+    VendorName VARCHAR(100) NOT NULL UNIQUE,
+    ContactPerson VARCHAR(50) NOT NULL,
+    Phone VARCHAR(20) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    PhysicalAddress VARCHAR(150) NULL,
+    ContractRef VARCHAR(50) NULL,
+    IsActive YESNO DEFAULT TRUE NOT NULL
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: VendorSLAs
