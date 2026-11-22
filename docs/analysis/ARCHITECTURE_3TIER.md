@@ -52,3 +52,21 @@ graph TD
 
 ---
 
+## 2. Layered Tier Specifications
+
+### 2.1 Tier 1: Presentation Layer (User Interfaces)
+The presentation layer decouples user interaction from business algorithms and database logic:
+1. **Ward Terminal Client (`AlertSender.java` / `AlertApplication.java`):**
+   - Deployed on clinical workstations across critical hospital wards (ICU, Operating Theatre, Emergency, Radiology, General Wards).
+   - Transmits validated urgent JSON breakdown alert packets over TCP port `5055` to the biomedical engineering workshop server and waits for a durable `RECEIVED` acknowledgement.
+2. **Biomedical Engineer Desktop Dashboard (`HBMS.Desktop` - VB.NET Windows Forms):**
+   - Deployed on engineering workstations in the central Biomedical Workshop.
+   - Hosts the operations console (`MainForm.vb`), authentication (`LoginForm.vb`), master register management (`ReferenceDataForm.vb`), breakdown intake (`BreakdownForm.vb`), maintenance progression (`MaintenanceUpdateForm.vb`), spare-part usage (`SparePartUsageForm.vb`), repair cost capture (`RepairCostForm.vb`), and live SLA escalation monitoring.
+   - Utilizes custom modal dialogs (`ConfirmDialog.vb`) to enforce human factors safety and prevent operational mistakes.
+3. **Executive Management Web Portal (`HBMS/portal/` - HTML/CSS/JS):**
+   - Accessible via any standard web browser by hospital administrators.
+   - Implements traditional multi-frame layouts (`<frameset>`, `<frame>`) with client-side interactive image maps (`wards.html`) detailing departmental availability, active SLA audits, and uptime percentages.
+
+### 2.2 Tier 2: Application / Business Logic Layer
+The business logic tier processes rules, computations, and workflows independently of storage and presentation:
+1. **Multi-Threaded Java TCP Workshop Server (`AlertReceiver.java`):**
