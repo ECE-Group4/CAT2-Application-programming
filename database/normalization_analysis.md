@@ -28,3 +28,18 @@ In compliance with the ECE 2423 curriculum on Relational Database Engineering, t
 
 In typical legacy paper logbooks or non-relational spreadsheets, a single hospital maintenance log entry attempts to capture all operational information in one unnormalized record:
 
+$$\text{UNF\_MaintenanceLog}(\underline{\text{BreakdownRef}}, \text{ReportedAt}, \text{AssetCode}, \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo}, \text{WardName},$$
+$$\text{Department}, \text{Severity}, \text{VendorName}, \text{VendorPhone}, \text{SLA\_Hours}, \text{EngineerName}, \text{LaborHours},$$
+$$\{\text{PartCode}, \text{PartName}, \text{PartQty}, \text{PartCost}\}, \text{JobTotalCost}, \text{EscalationReason}, \text{Status})$$
+
+### Flaws & Vulnerabilities in UNF:
+- **Repeating Groups:** Multiple spare parts used during a single maintenance job are stored as repeating, comma-separated lists or variable-length repeating groups ($\{\text{PartCode}, \text{PartName}, \dots\}$).
+- **Multi-Valued Cells:** A single database field holds composite arrays, violating basic relational atomicity.
+- **Extreme Data Duplication:** Every time a breakdown occurs on the same Hamilton-C6 ventilator, the manufacturer, model, serial number, ward name, vendor contact details, and contractual SLA hours are re-typed.
+
+---
+
+## 3. First Normal Form (1NF)
+
+### 3.1 Definition & Transformation Rule
+> **A relation is in First Normal Form (1NF) if and only if:**
