@@ -34,3 +34,21 @@ graph TD
         A1["Java TCP Socket Server Daemon<br/>• AlertReceiver.java (Port 5055)<br/>• Multi-threaded Client & Broadcast Pool<br/>• Durable JSONL Inbox (alerts.jsonl)"]:::appTier
         A2["VB.NET Business Logic Engine<br/>• PriorityQueueService (Binary Max-Heap)<br/>• HbmsService & AlertInboxImporter<br/>• Maintenance Job Costing & Snapshot Export"]:::appTier
         A3["Automated SLA Escalation Engine<br/>• Access VBA Macro (modSLAEscalation.bas)<br/>• Background Poller Timer (Every 60s)<br/>• Non-duplication 4-Hour Breach Detector"]:::appTier
+    end
+
+    subgraph Tier3["Tier 3: Relational Data Persistence Layer"]
+        D1["Central Microsoft Access Relational Database<br/>(HBMS.accdb / HBMS.mdb)<br/>• 11 Core Normalized Tables in 3NF (+ Audit/Bridge)<br/>• 6 Pre-compiled Reporting Queries & Views<br/>• Primary/Foreign Key Referential Integrity"]:::dataTier
+    end
+
+    %% Network Connections
+    C1 -- "TCP Socket Stream (Port 5055)<br/>JSON Alert / RECEIVED ACK" --> A1
+    C2 -- "ADO.NET / OleDb Service Calls<br/>(Microsoft.ACE.OLEDB.12.0)" --> A2
+    A2 -- "Publish uptime.json & live-snapshot.json<br/>(HTTP / Local Portal)" --> C3
+
+    A1 -- "Durable alerts.jsonl -> AlertInboxImporter" --> A2
+    A2 -- "Parameterized SQL CRUD Operations" --> D1
+    A3 -- "Automated 4-Hour SLA Queries & EscalationLogs" --> D1
+```
+
+---
+
