@@ -163,3 +163,21 @@ CREATE TABLE SpareParts (
     PartName VARCHAR(100) NOT NULL,          -- e.g. 'O2 Sensor Cell / Blender'
     EquipmentCategory VARCHAR(50) NOT NULL,
     Unit VARCHAR(20) NOT NULL,               -- 'Piece', 'Meter', 'Assembly Kit'
+    QuantityAvailable INTEGER DEFAULT 0 NOT NULL,
+    ReorderLevel INTEGER DEFAULT 2 NOT NULL,
+    UnitCost CURRENCY DEFAULT 0.00 NOT NULL
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: JobSpareParts
+-- Description: Junction table tracking parts consumed during specific jobs.
+-- -----------------------------------------------------------------------------
+CREATE TABLE JobSpareParts (
+    JobPartID AUTOINCREMENT PRIMARY KEY,
+    JobID INTEGER NOT NULL,
+    PartID INTEGER NOT NULL,
+    QuantityUsed INTEGER DEFAULT 1 NOT NULL,
+    UnitCostAtUse CURRENCY NOT NULL,         -- Historical price lock at time of usage
+    CONSTRAINT FK_JobParts_Jobs FOREIGN KEY (JobID) REFERENCES MaintenanceJobs (JobID),
+    CONSTRAINT FK_JobParts_Parts FOREIGN KEY (PartID) REFERENCES SpareParts (PartID)
+);
