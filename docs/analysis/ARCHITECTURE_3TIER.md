@@ -70,3 +70,21 @@ The presentation layer decouples user interaction from business algorithms and d
 ### 2.2 Tier 2: Application / Business Logic Layer
 The business logic tier processes rules, computations, and workflows independently of storage and presentation:
 1. **Multi-Threaded Java TCP Workshop Server (`AlertReceiver.java`):**
+   - Listens continuously on dedicated TCP port `5055`.
+   - Uses a concurrent `ExecutorService` worker pool to validate bounded newline-delimited JSON alert frames, durably append them to `integration/inbox/alerts.jsonl` (`FileChannel.force(true)`), broadcast urgent alerts in real time to subscribed workshop monitors (`--listen` / `SUBSCRIBE`), and return structured `RECEIVED` / `REJECTED` JSON acknowledgements.
+2. **Clinical Priority Queue Dispatcher (`PriorityQueueService.vb`):**
+   - In-memory binary max-heap data structure ranking work orders by clinical urgency:
+     - Priority 1: Critical Care life-support devices (Ventilators, ICU Monitors).
+     - Priority 2: High-severity emergency & critical diagnostic units.
+     - Priority 3: Medium-severity general inpatient infusion pumps.
+     - Priority 4: Routine low-severity diagnostic equipment (with FIFO tie-breaking on `ReportedAt`).
+3. **Automated 4-Hour SLA Escalation Engine (`HbmsService.RunEscalations()` & `modSLAEscalation.bas`):**
+   - Enforces the statutory response rule: for critical care assets, if $\text{ResponseAt IS NULL}$ and $\text{CurrentTime} > \text{ReportedAt} + 4\text{ Hours}$, the engine logs a formal non-duplicate breach into `EscalationLogs` and raises visual modal alerts on the engineer dashboard.
+4. **Financial Costing Engine:**
+   - Calculates composite job expenditure:
+     $$\text{Job Cost} = \text{Labor Hours} \times \text{Hourly Rate} + \sum (\text{Part Qty} \times \text{Unit Cost}) + \text{Vendor Fees}$$
+
+### 2.3 Tier 3: Data Persistence Layer (Database)
+The persistence tier provides centralized, ACID-compliant relational data management:
+1. **Microsoft Access Database (`HBMS.accdb` / `HBMS.mdb`):**
+   - Hosted on a secured, high-availability local network file server in the biomedical workshop.
