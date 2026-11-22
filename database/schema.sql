@@ -199,3 +199,17 @@ CREATE TABLE RepairCosts (
 );
 
 -- -----------------------------------------------------------------------------
+-- Entity: EscalationLogs
+-- Description: Immutable audit trail of overdue critical-care breakdowns breaching SLA.
+-- -----------------------------------------------------------------------------
+CREATE TABLE EscalationLogs (
+    EscalationID AUTOINCREMENT PRIMARY KEY,
+    BreakdownID INTEGER NOT NULL,
+    EscalatedAt DATETIME DEFAULT NOW() NOT NULL,
+    EscalationLevel VARCHAR(30) NOT NULL,    -- 'Level-1 Executive Alert', 'Level-2 Director Escalation'
+    Reason VARCHAR(150) NOT NULL,            -- e.g. '4-Hour Response Window Exceeded Without Acknowledgment'
+    NotifiedTo VARCHAR(100) NOT NULL,        -- 'Biomedical Director, Hospital Administrator'
+    NotificationStatus VARCHAR(20) NOT NULL, -- 'DISPATCHED', 'ACKNOWLEDGED'
+    CONSTRAINT FK_Escalations_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES BreakdownLogs (BreakdownID)
+);
+
