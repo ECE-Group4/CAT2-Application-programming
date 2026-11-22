@@ -29,3 +29,19 @@ DROP TABLE IF EXISTS Users;
 -- -----------------------------------------------------------------------------
 -- Entity: Users
 -- Description: Stores user accounts, role-based access credentials and profiles.
+-- -----------------------------------------------------------------------------
+CREATE TABLE Users (
+    UserID AUTOINCREMENT PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    Username VARCHAR(30) NOT NULL UNIQUE,
+    PasswordHash VARCHAR(128) NOT NULL,
+    Role VARCHAR(30) NOT NULL,              -- 'Biomedical Engineer', 'Ward Personnel', 'Hospital Administrator'
+    ContactEmail VARCHAR(100) NULL,
+    ContactPhone VARCHAR(20) NULL,
+    IsActive YESNO DEFAULT TRUE NOT NULL,
+    CreatedAt DATETIME DEFAULT NOW() NOT NULL
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: Wards
+-- Description: Maintains hospital clinical locations and department metadata.
