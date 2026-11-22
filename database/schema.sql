@@ -13,3 +13,19 @@
 DROP TABLE IF EXISTS EscalationLogs;
 DROP TABLE IF EXISTS RepairCosts;
 DROP TABLE IF EXISTS JobSpareParts;
+DROP TABLE IF EXISTS SpareParts;
+DROP TABLE IF EXISTS MaintenanceJobs;
+DROP TABLE IF EXISTS BreakdownLogs;
+DROP TABLE IF EXISTS VendorSLAs;
+DROP TABLE IF EXISTS Vendors;
+DROP TABLE IF EXISTS Assets;
+DROP TABLE IF EXISTS Wards;
+DROP TABLE IF EXISTS Users;
+
+-- =============================================================================
+-- 2. CREATE ENTITY TABLES
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- Entity: Users
+-- Description: Stores user accounts, role-based access credentials and profiles.
