@@ -96,3 +96,21 @@ The persistence tier provides centralized, ACID-compliant relational data manage
 ---
 
 ## 3. Physical Hospital Deployment & Network Topology
+
+```mermaid
+graph LR
+    subgraph VLAN10["VLAN 10: Clinical Wards Subnet (192.168.10.0/24)"]
+        ICU["ICU Terminal<br/>192.168.10.11"]
+        OT["Theatre Terminal<br/>192.168.10.12"]
+        ED["Emergency Terminal<br/>192.168.10.13"]
+        GW["General Ward Terminal<br/>192.168.10.14"]
+    end
+
+    subgraph CoreNet["Hospital Core Network Backbone"]
+        SW["Core L3 Managed Switch<br/>Hospital Backbone (10 Gbps)"]
+    end
+
+    subgraph VLAN20["VLAN 20: Biomedical Workshop Subnet (192.168.20.0/24)"]
+        SRV["Central Biomedical Server<br/>192.168.20.5<br/>• Java Socket Daemon (Port 5055)<br/>• MS Access File Share (SMB 445)<br/>• HBMS.accdb / HBMS.mdb Database"]
+        ENG1["Biomedical Workstation 1<br/>192.168.20.10<br/>• HBMS.Desktop"]
+        ENG2["Biomedical Workstation 2<br/>192.168.20.11<br/>• HBMS.Desktop"]
