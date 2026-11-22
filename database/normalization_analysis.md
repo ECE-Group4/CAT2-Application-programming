@@ -43,3 +43,18 @@ $$\{\text{PartCode}, \text{PartName}, \text{PartQty}, \text{PartCost}\}, \text{J
 
 ### 3.1 Definition & Transformation Rule
 > **A relation is in First Normal Form (1NF) if and only if:**
+> 1. All attribute values are atomic (each cell contains exactly one scalar value; no repeating groups, arrays, or comma-separated lists).
+> 2. Every row is unique and identifiable by a defined Primary Key.
+
+### 3.2 Transformation to 1NF:
+To achieve 1NF, the repeating groups of spare parts are eliminated by creating separate rows for each consumed spare part, and atomic surrogate primary keys (`BreakdownID`, `AssetID`, `PartID`, etc.) are established.
+
+$$\text{1NF\_Breakdown}(\underline{\text{BreakdownRef}}, \underline{\text{PartCode}}, \text{ReportedAt}, \text{AssetCode}, \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo},$$
+$$\text{WardName}, \text{Department}, \text{Severity}, \text{VendorName}, \text{VendorPhone}, \text{SLA\_Hours}, \text{EngineerName},$$
+$$\text{LaborHours}, \text{PartName}, \text{PartQty}, \text{PartCost}, \text{JobTotalCost}, \text{Status})$$
+
+### 3.3 Functional Dependencies in 1NF:
+1. $\text{BreakdownRef} \rightarrow \text{ReportedAt}, \text{AssetCode}, \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo}, \text{WardName}, \text{Department}, \text{Severity}, \text{VendorName}, \text{SLA\_Hours}$
+2. $\{\text{BreakdownRef}, \text{PartCode}\} \rightarrow \text{PartQty}, \text{PartCost}$
+3. $\text{PartCode} \rightarrow \text{PartName}, \text{PartCost}$
+4. $\text{AssetCode} \rightarrow \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo}, \text{WardName}, \text{Department}$
