@@ -93,3 +93,19 @@ CREATE TABLE Vendors (
 
 -- -----------------------------------------------------------------------------
 -- Entity: VendorSLAs
+-- Description: Contractual Service Level Agreements defining response windows.
+-- -----------------------------------------------------------------------------
+CREATE TABLE VendorSLAs (
+    SLAID AUTOINCREMENT PRIMARY KEY,
+    VendorID INTEGER NOT NULL,
+    SLAName VARCHAR(100) NOT NULL,           -- e.g. 'Critical Care 4-Hour Response SLA'
+    EquipmentCategory VARCHAR(50) NOT NULL, -- Applicable category or 'All'
+    ResponseHours DOUBLE DEFAULT 4.0 NOT NULL, -- Response deadline window (e.g. 4.0 Hours)
+    ResolutionHours DOUBLE DEFAULT 24.0 NOT NULL,
+    SLABreachPenaltyRate DOUBLE DEFAULT 0.0 NOT NULL, -- Contractual penalty rate applied when SLA response window is breached
+    EffectiveFrom DATETIME NOT NULL,
+    EffectiveTo DATETIME NOT NULL,
+    IsActive YESNO DEFAULT TRUE NOT NULL,
+    CONSTRAINT FK_VendorSLAs_Vendors FOREIGN KEY (VendorID) REFERENCES Vendors (VendorID)
+);
+
