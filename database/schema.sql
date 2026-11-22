@@ -45,3 +45,19 @@ CREATE TABLE Users (
 -- -----------------------------------------------------------------------------
 -- Entity: Wards
 -- Description: Maintains hospital clinical locations and department metadata.
+-- -----------------------------------------------------------------------------
+CREATE TABLE Wards (
+    WardID AUTOINCREMENT PRIMARY KEY,
+    WardName VARCHAR(50) NOT NULL UNIQUE,   -- e.g. 'Intensive Care Unit (ICU)'
+    DepartmentName VARCHAR(50) NOT NULL,    -- e.g. 'Critical Care', 'Surgery', 'Emergency'
+    LocationDescription VARCHAR(100) NULL,  -- e.g. 'Building B, 2nd Floor'
+    BedCapacity INTEGER DEFAULT 0 NOT NULL,
+    IsActive YESNO DEFAULT TRUE NOT NULL
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: Assets
+-- Description: Master register of biomedical equipment assets in the hospital.
+-- -----------------------------------------------------------------------------
+CREATE TABLE Assets (
+    AssetID AUTOINCREMENT PRIMARY KEY,
