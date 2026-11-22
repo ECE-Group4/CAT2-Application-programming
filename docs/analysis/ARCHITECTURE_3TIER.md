@@ -132,3 +132,19 @@ graph LR
     ENG2 --> SW
     ADM --> SW
 ```
+
+### 3.1 Network Port Allocation & Firewall Rules
+| Protocol / Port | Source | Destination | Purpose | Security Policy |
+|---|---|---|---|---|
+| **TCP 5055** | Ward Terminals (VLAN 10) | Biomedical Server (192.168.20.5) | Urgent breakdown JSON alert packets & workshop broadcasts | Restricted to internal VLAN traffic. |
+| **SMB / CIFS (TCP 445)** | Workshop Terminals (VLAN 20) | Central File Share (192.168.20.5) | Shared access to `HBMS.accdb` / `HBMS.mdb` | Windows Authenticated Share permissions; encrypted SMB. |
+| **HTTP (TCP 80 / 8080)** | Administration (VLAN 30) | Web Server / Local Portal | Executive portal viewing (`index.html`) | Read-only administrative access. |
+
+---
+
+## 4. Architectural Non-Functional Qualities
+
+1. **Decoupling & Modularity:** Changes to user interface forms do not alter relational table structures, and database schema migrations do not break the network socket communication protocol.
+2. **Concurrency & Locking:** MS Access employs page-level/record-level locking; ADO.NET connection pooling minimizes lock contention by keeping connections open only during active query execution.
+3. **Resilience & Fault Tolerance:** If the executive web portal or desktop application is closed, the Java socket listener continues operating as an independent daemon on the server. If the network experiences temporary interruption, ward clients report descriptive timeout errors without terminating unexpectedly.
+4. **Academic Compliance:** The 3-tier architecture directly satisfies the ECE 2423 CAT 2 requirement for a structured deployment model connecting wards, the workshop, and management.
