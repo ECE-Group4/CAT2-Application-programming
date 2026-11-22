@@ -13,3 +13,18 @@
 
 ---
 
+## 1. Executive Summary & Normalization Objectives
+
+In compliance with the ECE 2423 curriculum on Relational Database Engineering, this document details the formal normalization process applied to the **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**. Starting from an unnormalized, flat clinical maintenance log containing repeating groups and composite fields, the database structure was systematically normalized through **First Normal Form (1NF)**, **Second Normal Form (2NF)**, and **Third Normal Form (3NF)**.
+
+### Governing Engineering Objectives:
+1. **Eliminate Data Redundancy:** Avoid duplicate storage of equipment specifications, ward locations, and vendor contract terms across repetitive breakdown records.
+2. **Prevent Modification Anomalies:** Ensure that adding a new biomedical device, updating a vendor phone number, or deleting a completed work order causes zero unintended data corruption.
+3. **Preserve Functional Dependencies & Lossless Decomposition:** Guarantee that decomposing large unnormalized entities into smaller relations retains all data integrity constraints and allows full relational reconstruction via standard SQL `JOIN` operations.
+
+---
+
+## 2. Unnormalized Form (UNF)
+
+In typical legacy paper logbooks or non-relational spreadsheets, a single hospital maintenance log entry attempts to capture all operational information in one unnormalized record:
+
