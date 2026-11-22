@@ -61,3 +61,19 @@ CREATE TABLE Wards (
 -- -----------------------------------------------------------------------------
 CREATE TABLE Assets (
     AssetID AUTOINCREMENT PRIMARY KEY,
+    AssetCode VARCHAR(20) NOT NULL UNIQUE,   -- e.g. 'EQ-VENT-001'
+    EquipmentName VARCHAR(100) NOT NULL,    -- e.g. 'Mechanical Life-Support Ventilator'
+    EquipmentCategory VARCHAR(50) NOT NULL, -- 'Ventilators', 'Patient Monitors', 'Infusion Pumps', 'X-Ray Units'
+    Manufacturer VARCHAR(50) NOT NULL,      -- e.g. 'Hamilton Medical', 'Mindray', 'GE Healthcare'
+    Model VARCHAR(50) NOT NULL,             -- e.g. 'Hamilton-C6', 'ePM 12M'
+    SerialNumber VARCHAR(50) NOT NULL UNIQUE,
+    WardID INTEGER NOT NULL,
+    Criticality VARCHAR(20) NOT NULL,       -- 'Critical Care', 'General Care'
+    AssetStatus VARCHAR(20) NOT NULL,       -- 'Operational', 'Under Maintenance', 'Malfunctioning', 'Decommissioned'
+    DateCommissioned DATETIME NOT NULL,
+    PurchaseCost CURRENCY DEFAULT 0.00 NOT NULL,
+    WarrantyExpiry DATETIME NULL,
+    CONSTRAINT FK_Assets_Wards FOREIGN KEY (WardID) REFERENCES Wards (WardID)
+);
+
+-- -----------------------------------------------------------------------------
