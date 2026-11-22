@@ -114,3 +114,21 @@ graph LR
         SRV["Central Biomedical Server<br/>192.168.20.5<br/>• Java Socket Daemon (Port 5055)<br/>• MS Access File Share (SMB 445)<br/>• HBMS.accdb / HBMS.mdb Database"]
         ENG1["Biomedical Workstation 1<br/>192.168.20.10<br/>• HBMS.Desktop"]
         ENG2["Biomedical Workstation 2<br/>192.168.20.11<br/>• HBMS.Desktop"]
+    end
+
+    subgraph VLAN30["VLAN 30: Executive Administration Subnet (192.168.30.0/24)"]
+        ADM["CEO / Medical Director Workstation<br/>192.168.30.15<br/>• HTML Executive Portal"]
+    end
+
+    ICU --> SW
+    OT --> SW
+    ED --> SW
+    GW --> SW
+
+    SW -- "TCP Port 5055 (JSON Alert Packets)" --> SRV
+    SW -- "SMB / CIFS (Port 445)" --> SRV
+
+    ENG1 --> SW
+    ENG2 --> SW
+    ADM --> SW
+```
