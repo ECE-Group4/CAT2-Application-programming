@@ -145,3 +145,21 @@ CREATE TABLE MaintenanceJobs (
     CompletedAt DATETIME NULL,
     LaborHours DOUBLE DEFAULT 0.0 NOT NULL,
     HourlyRate CURRENCY DEFAULT 1500.00 NOT NULL, -- Internal biomedical engineer billing rate (KES)
+    Diagnosis LONGTEXT NULL,
+    WorkPerformed LONGTEXT NULL,
+    VerificationNotes LONGTEXT NULL,
+    JobStatus VARCHAR(20) NOT NULL,           -- 'Assigned', 'In Progress', 'Awaiting Parts', 'Completed'
+    CONSTRAINT FK_Jobs_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES BreakdownLogs (BreakdownID),
+    CONSTRAINT FK_Jobs_Engineers FOREIGN KEY (EngineerUserID) REFERENCES Users (UserID)
+);
+
+-- -----------------------------------------------------------------------------
+-- Entity: SpareParts
+-- Description: Master catalog of medical replacement parts and stock inventory.
+-- -----------------------------------------------------------------------------
+CREATE TABLE SpareParts (
+    PartID AUTOINCREMENT PRIMARY KEY,
+    PartCode VARCHAR(20) NOT NULL UNIQUE,    -- e.g. 'PRT-VENT-O2'
+    PartName VARCHAR(100) NOT NULL,          -- e.g. 'O2 Sensor Cell / Blender'
+    EquipmentCategory VARCHAR(50) NOT NULL,
+    Unit VARCHAR(20) NOT NULL,               -- 'Piece', 'Meter', 'Assembly Kit'
