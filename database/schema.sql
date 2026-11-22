@@ -181,3 +181,21 @@ CREATE TABLE JobSpareParts (
     CONSTRAINT FK_JobParts_Jobs FOREIGN KEY (JobID) REFERENCES MaintenanceJobs (JobID),
     CONSTRAINT FK_JobParts_Parts FOREIGN KEY (PartID) REFERENCES SpareParts (PartID)
 );
+
+-- -----------------------------------------------------------------------------
+-- Entity: RepairCosts
+-- Description: Comprehensive financial accounting itemizing job expenditures.
+-- -----------------------------------------------------------------------------
+CREATE TABLE RepairCosts (
+    CostID AUTOINCREMENT PRIMARY KEY,
+    JobID INTEGER NOT NULL,
+    CostType VARCHAR(30) NOT NULL,           -- 'Internal Labor', 'Spare Parts', 'External Vendor Fee'
+    Description VARCHAR(100) NOT NULL,
+    Amount CURRENCY DEFAULT 0.00 NOT NULL,
+    RecordedAt DATETIME DEFAULT NOW() NOT NULL,
+    RecordedByUserID INTEGER NOT NULL,
+    CONSTRAINT FK_Costs_Jobs FOREIGN KEY (JobID) REFERENCES MaintenanceJobs (JobID),
+    CONSTRAINT FK_Costs_Users FOREIGN KEY (RecordedByUserID) REFERENCES Users (UserID)
+);
+
+-- -----------------------------------------------------------------------------
