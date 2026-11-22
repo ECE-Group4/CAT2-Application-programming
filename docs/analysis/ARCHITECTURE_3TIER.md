@@ -88,3 +88,11 @@ The business logic tier processes rules, computations, and workflows independent
 The persistence tier provides centralized, ACID-compliant relational data management:
 1. **Microsoft Access Database (`HBMS.accdb` / `HBMS.mdb`):**
    - Hosted on a secured, high-availability local network file server in the biomedical workshop.
+   - Comprises 11 core normalized relational tables in Third Normal Form (3NF), plus `AuditLogs`, `ImportedAlerts`, and `NotificationLogs`, along with 6 pre-compiled Access SQL queries/views.
+   - Enforces Primary Key (PK) and Foreign Key (FK) referential integrity with cascade protection on critical audit tables.
+2. **ADO.NET / OleDb Connection Management:**
+   - Uses `Microsoft.ACE.OLEDB.12.0` (with automatic fallback to `Microsoft.Jet.OLEDB.4.0` for `.mdb`) with parameterized SQL commands to completely prevent SQL injection vulnerabilities.
+
+---
+
+## 3. Physical Hospital Deployment & Network Topology
