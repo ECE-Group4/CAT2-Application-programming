@@ -73,3 +73,21 @@ $$\text{LaborHours}, \text{PartName}, \text{PartQty}, \text{PartCost}, \text{Job
 > 1. It is already in 1NF.
 > 2. Every non-key attribute is **fully functionally dependent** on the primary key (i.e., no partial dependencies exist where an attribute depends on only a subset of a composite primary key).
 
+### 4.2 Transformation to 2NF:
+We decompose relations with composite primary keys. The composite relationship between maintenance work orders and spare parts inventory is extracted into a dedicated associative bridge entity: `JobSpareParts`.
+
+#### Decomposed 2NF Relations:
+1. **$\text{Assets}(\underline{\text{AssetID}}, \text{AssetCode}, \text{EquipmentName}, \text{Category}, \text{Model}, \text{SerialNo}, \text{WardName}, \text{Department}, \text{Criticality}, \text{Status})$**
+   - *Key:* `AssetID` (All attributes depend entirely on `AssetID`).
+2. **$\text{SpareParts}(\underline{\text{PartID}}, \text{PartCode}, \text{PartName}, \text{Unit}, \text{QuantityAvailable}, \text{UnitCost})$**
+   - *Key:* `PartID` (All attributes depend entirely on `PartID`).
+3. **$\text{MaintenanceJobs}(\underline{\text{JobID}}, \text{BreakdownRef}, \text{EngineerName}, \text{LaborHours}, \text{Diagnosis}, \text{JobStatus})$**
+   - *Key:* `JobID`.
+4. **$\text{JobSpareParts}(\underline{\text{JobPartID}}, \text{JobID}^*, \text{PartID}^*, \text{QuantityUsed}, \text{UnitCostAtUse})$**
+   - *Key:* `JobPartID` (or composite $\{\text{JobID}, \text{PartID}\}$). `QuantityUsed` and `UnitCostAtUse` depend on the combination of the job and the part.
+5. **$\text{Breakdowns}(\underline{\text{BreakdownID}}, \text{BreakdownRef}, \text{AssetID}^*, \text{ReportedAt}, \text{Severity}, \text{VendorName}, \text{VendorPhone}, \text{ResponseHours}, \text{Status})$**
+   - *Key:* `BreakdownID`.
+
+### 4.3 Remaining Flaws in 2NF:
+- **Transitive Functional Dependencies:** While no partial dependencies remain, non-key attributes still depend on other non-key attributes:
+  - In `Assets`: $\text{AssetID} \rightarrow \text{WardName} \rightarrow \text{Department}$ (Ward details depend on `WardName`).
