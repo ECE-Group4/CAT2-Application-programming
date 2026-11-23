@@ -112,3 +112,21 @@ This data dictionary provides a complete technical reference detailing:
 | `IsActive` | Yes/No | BOOLEAN | 1 | No | None | `True` | SLA active enforcement flag. |
 
 ---
+
+### 2.6 Table: `BreakdownLogs`
+*Records reported failure incidents, severity, response times, and incident state.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `BreakdownID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated breakdown primary key. |
+| `BreakdownRef` | Short Text | VARCHAR(20) | 20 | No | **UK** | None | Human-readable tracking number (e.g., `BRK-2026-001`). |
+| `AssetID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Assets(AssetID)` | None | Malfunctioning biomedical asset. |
+| `ReportedByUserID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Users(UserID)` | None | Clinical staff member logging incident. |
+| `SLAID` | Number (Long Int) | INTEGER | 4 | Yes | **FK** $\rightarrow$ `VendorSLAs(SLAID)` | None | Applicable contractual SLA policy. |
+| `ReportedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Exact failure logging timestamp. |
+| `Severity` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | None | Clinical severity: `Critical`, `High`, `Medium`, `Low`. |
+| `Description` | Long Text (Memo) | LONGTEXT | - | No | None | None | Detailed narrative of symptoms and operational context. |
+| `ResponseDeadline` | Date/Time | DATETIME | 8 | No | None | None | Calculated deadline: `ReportedAt + ResponseHours` (4h for critical). |
+| `ResponseAt` | Date/Time | DATETIME | 8 | Yes | None | None | Official timestamp when technician acknowledged fault. |
+| `ResponseBy` | Short Text | VARCHAR(50) | 50 | Yes | None | None | Name of acknowledging engineer or vendor technician. |
+| `Status` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | `Pending` | Incident state: `Pending`, `Assigned`, `In Progress`, `ESCALATED`, `Closed`. |
