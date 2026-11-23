@@ -130,3 +130,21 @@ This data dictionary provides a complete technical reference detailing:
 | `ResponseAt` | Date/Time | DATETIME | 8 | Yes | None | None | Official timestamp when technician acknowledged fault. |
 | `ResponseBy` | Short Text | VARCHAR(50) | 50 | Yes | None | None | Name of acknowledging engineer or vendor technician. |
 | `Status` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | `Pending` | Incident state: `Pending`, `Assigned`, `In Progress`, `ESCALATED`, `Closed`. |
+| `ClosedAt` | Date/Time | DATETIME | 8 | Yes | None | None | Final sign-off timestamp upon full repair verification. |
+
+---
+
+### 2.7 Table: `MaintenanceJobs`
+*Technical work orders, engineer dispatches, and diagnostics.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `JobID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique work order job number. |
+| `BreakdownID` | Number (Long Int) | INTEGER | 4 | No | **FK, UK** $\rightarrow$ `BreakdownLogs` | None | Associated breakdown incident (enforces 1:1 job per incident). |
+| `EngineerUserID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Users(UserID)` | None | Assigned biomedical engineer. |
+| `AssignedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Timestamp of job assignment. |
+| `StartedAt` | Date/Time | DATETIME | 8 | Yes | None | None | Timestamp when engineer commenced physical repair. |
+| `CompletedAt` | Date/Time | DATETIME | 8 | Yes | None | None | Timestamp when repair was technically concluded. |
+| `LaborHours` | Number (Double) | DOUBLE | 8 | No | $\ge 0.0$ | `0.0` | Total technician hours dedicated to repair. |
+| `HourlyRate` | Currency | DECIMAL(10,2) | 8 | No | $\ge 0.00$ | `1500.00` | Standard engineer labor rate in KES/hour. |
+| `Diagnosis` | Long Text (Memo) | LONGTEXT | - | Yes | None | None | Root cause analysis and technical defect description. |
