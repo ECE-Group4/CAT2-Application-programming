@@ -1,0 +1,16 @@
+# Microsoft Access Data Dictionary Specification
+## County Referral Hospital Biomedical Equipment Maintenance & SLA System (HBMS)
+
+**Unit Code & Title:** ECE 2423 – Advanced Programming  
+**Programme:** Bachelor of Technology in Electrical and Computer Engineering (Year IV, Semester I)  
+**Academic Year:** 2026/2027  
+**Institution:** Kirinyaga University — School of Pure and Applied Sciences  
+**Lecturer:** Dr. Stephen Kahara Wanjau, PhD  
+**Group:** Group 4  
+**Assigned Case Study:** Group 4 — County Referral Hospital Biomedical Equipment Maintenance & SLA System  
+**Database File:** `HBMS.accdb` (Microsoft Access 2016–365 Relational Format)  
+**Document Version:** 1.0  
+**Tracking Issue:** [Issue #5: [TASK-2.1] Microsoft Access Database Schema & Data Dictionary Design](https://github.com/ECE-Group4/CAT2-/issues/5)
+
+---
+
