@@ -136,3 +136,21 @@ erDiagram
     }
 
     JOB_SPARE_PARTS {
+        int JobPartID PK
+        int JobID FK
+        int PartID FK
+        int QuantityUsed
+        currency UnitCostAtUse
+    }
+
+    REPAIR_COSTS {
+        int CostID PK
+        int JobID FK
+        string CostType
+        string Description
+        currency Amount
+        datetime RecordedAt
+        int RecordedByUserID FK
+    }
+
+    ESCALATION_LOGS {
