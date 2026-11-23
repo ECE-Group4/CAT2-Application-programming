@@ -49,3 +49,20 @@ erDiagram
         string Manufacturer
         string Model
         string SerialNumber UK
+        int WardID FK
+        string Criticality
+        string AssetStatus
+        datetime DateCommissioned
+        currency PurchaseCost
+        datetime WarrantyExpiry
+    }
+
+    USERS {
+        int UserID PK
+        string FullName
+        string Username UK
+        string PasswordHash
+        string Role
+        string ContactEmail
+        string ContactPhone
+        boolean IsActive
