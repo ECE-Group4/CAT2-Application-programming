@@ -83,3 +83,20 @@ erDiagram
     VENDOR_SLAS {
         int SLAID PK
         int VendorID FK
+        string SLAName
+        string EquipmentCategory
+        double ResponseHours
+        double ResolutionHours
+        double SLABreachPenaltyRate
+        datetime EffectiveFrom
+        datetime EffectiveTo
+        boolean IsActive
+    }
+
+    BREAKDOWN_LOGS {
+        int BreakdownID PK
+        string BreakdownRef UK
+        int AssetID FK
+        int ReportedByUserID FK
+        int SLAID FK
+        datetime ReportedAt
