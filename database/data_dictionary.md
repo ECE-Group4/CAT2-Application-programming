@@ -63,3 +63,19 @@ This data dictionary provides a complete technical reference detailing:
 
 | Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
 |---|---|---|---|---|---|---|---|
+| `AssetID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated asset surrogate key. |
+| `AssetCode` | Short Text | VARCHAR(20) | 20 | No | **UK** | None | Hospital asset barcode/tag (e.g., `EQ-VENT-001`, `EQ-MON-004`). |
+| `EquipmentName` | Short Text | VARCHAR(100) | 100 | No | None | None | Standard clinical device name (e.g., `Mechanical Life-Support Ventilator`). |
+| `EquipmentCategory` | Short Text | VARCHAR(50) | 50 | No | Check Constraint | None | Category: `Ventilators`, `Patient Monitors`, `Infusion Pumps`, `X-Ray Units`. |
+| `Manufacturer` | Short Text | VARCHAR(50) | 50 | No | None | None | OEM manufacturer (e.g., `Hamilton Medical`, `Mindray`, `GE Healthcare`). |
+| `Model` | Short Text | VARCHAR(50) | 50 | No | None | None | OEM model designation (e.g., `Hamilton-C6`, `ePM 12M`). |
+| `SerialNumber` | Short Text | VARCHAR(50) | 50 | No | **UK** | None | Factory stamped serial number. |
+| `WardID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Wards(WardID)` | None | Current physical ward assignment. |
+| `Criticality` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | None | Clinical urgency: `Critical Care`, `General Care`. |
+| `AssetStatus` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | `Operational` | State: `Operational`, `Under Maintenance`, `Malfunctioning`, `Decommissioned`. |
+| `DateCommissioned` | Date/Time | DATETIME | 8 | No | None | None | Date asset was clinically deployed into service. |
+| `PurchaseCost` | Currency | DECIMAL(12,2) | 8 | No | $\ge 0.00$ | `0.00` | Initial capital acquisition cost in KES. |
+| `WarrantyExpiry` | Date/Time | DATETIME | 8 | Yes | None | None | End date of OEM manufacturer warranty. |
+
+---
+
