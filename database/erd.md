@@ -118,3 +118,21 @@ erDiagram
         datetime CompletedAt
         double LaborHours
         currency HourlyRate
+        string Diagnosis
+        string WorkPerformed
+        string VerificationNotes
+        string JobStatus
+    }
+
+    SPARE_PARTS {
+        int PartID PK
+        string PartCode UK
+        string PartName
+        string EquipmentCategory
+        string Unit
+        int QuantityAvailable
+        int ReorderLevel
+        currency UnitCost
+    }
+
+    JOB_SPARE_PARTS {
