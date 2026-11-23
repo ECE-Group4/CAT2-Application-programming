@@ -100,3 +100,21 @@ erDiagram
         int ReportedByUserID FK
         int SLAID FK
         datetime ReportedAt
+        string Severity
+        string Description
+        datetime ResponseDeadline
+        datetime ResponseAt
+        string ResponseBy
+        string Status
+        datetime ClosedAt
+    }
+
+    MAINTENANCE_JOBS {
+        int JobID PK
+        int BreakdownID FK,UK
+        int EngineerUserID FK
+        datetime AssignedAt
+        datetime StartedAt
+        datetime CompletedAt
+        double LaborHours
+        currency HourlyRate
