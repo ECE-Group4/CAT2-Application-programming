@@ -15,3 +15,20 @@
 
 ## 1. Visual Entity-Relationship Diagram (Crow's Foot Notation)
 
+The diagram below documents the complete entity-relationship model for `HBMS.accdb` with explicit Primary Keys (`PK`), Foreign Keys (`FK`), Unique Keys (`UK`), and cardinalities:
+
+```mermaid
+erDiagram
+    WARDS ||--o{ ASSETS : "houses"
+    ASSETS ||--o{ BREAKDOWN_LOGS : "experiences"
+    USERS ||--o{ BREAKDOWN_LOGS : "reports"
+    USERS ||--o{ MAINTENANCE_JOBS : "assigned_to"
+    USERS ||--o{ REPAIR_COSTS : "approves"
+    VENDORS ||--o{ VENDOR_SLAS : "commits_to"
+    VENDOR_SLAS ||--o{ BREAKDOWN_LOGS : "governs"
+    BREAKDOWN_LOGS ||--|| MAINTENANCE_JOBS : "spawns"
+    BREAKDOWN_LOGS ||--o{ ESCALATION_LOGS : "triggers"
+    MAINTENANCE_JOBS ||--o{ JOB_SPARE_PARTS : "consumes"
+    SPARE_PARTS ||--o{ JOB_SPARE_PARTS : "allocated_to"
+    MAINTENANCE_JOBS ||--o{ REPAIR_COSTS : "incurs"
+
