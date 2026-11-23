@@ -91,3 +91,21 @@ We decompose relations with composite primary keys. The composite relationship b
 ### 4.3 Remaining Flaws in 2NF:
 - **Transitive Functional Dependencies:** While no partial dependencies remain, non-key attributes still depend on other non-key attributes:
   - In `Assets`: $\text{AssetID} \rightarrow \text{WardName} \rightarrow \text{Department}$ (Ward details depend on `WardName`).
+  - In `Breakdowns`: $\text{BreakdownID} \rightarrow \text{VendorName} \rightarrow \text{VendorPhone}, \text{ResponseHours}$ (Vendor details depend on `VendorName`, not the breakdown itself).
+
+---
+
+## 5. Third Normal Form (3NF)
+
+### 5.1 Definition & Transformation Rule
+> **A relation is in Third Normal Form (3NF) if and only if:**
+> 1. It is already in 2NF.
+> 2. It contains **no transitive dependencies** (i.e., non-key attributes must depend solely on the primary key, directly and not through another non-key attribute: *"The key, the whole key, and nothing but the key, so help me Codd"*).
+
+### 5.2 Transformation to 3NF:
+We extract transitive relationships into independent domain entities:
+1. **Ward Transitivity Extracted:** We create a separate entity `Wards` with `WardID` as PK. `Assets` now only holds a Foreign Key `WardID`.
+   $$\text{Assets}(\dots, \text{WardID}^*) \quad \text{and} \quad \text{Wards}(\underline{\text{WardID}}, \text{WardName}, \text{DepartmentName}, \text{LocationDescription})$$
+2. **Vendor Transitivity Extracted:** We create `Vendors` and `VendorSLAs` with `VendorID` and `SLAID` as PKs. `BreakdownLogs` now references `SLAID` directly.
+   $$\text{Vendors}(\underline{\text{VendorID}}, \text{VendorName}, \text{ContactPerson}, \text{Phone}, \text{Email})$$
+   $$\text{VendorSLAs}(\underline{\text{SLAID}}, \text{VendorID}^*, \text{SLAName}, \text{ResponseHours}, \text{ResolutionHours})$$
