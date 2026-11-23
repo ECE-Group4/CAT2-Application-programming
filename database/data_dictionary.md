@@ -79,3 +79,19 @@ This data dictionary provides a complete technical reference detailing:
 
 ---
 
+### 2.4 Table: `Vendors`
+*Stores contracted equipment manufacturers and biomedical engineering service providers.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `VendorID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique vendor surrogate key. |
+| `VendorName` | Short Text | VARCHAR(100) | 100 | No | **UK** | None | Commercial company name (e.g., `Philips Medical Systems East Africa`). |
+| `ContactPerson` | Short Text | VARCHAR(50) | 50 | No | None | None | Designated biomedical account manager or service liaison. |
+| `Phone` | Short Text | VARCHAR(20) | 20 | No | None | None | 24/7 emergency dispatch telephone number. |
+| `Email` | Short Text | VARCHAR(100) | 100 | No | None | None | Official service dispatch email address. |
+| `PhysicalAddress` | Short Text | VARCHAR(150) | 150 | Yes | None | None | Regional workshop or office physical location. |
+| `ContractRef` | Short Text | VARCHAR(50) | 50 | Yes | None | None | Hospital legal procurement contract number. |
+| `IsActive` | Yes/No | BOOLEAN | 1 | No | None | `True` | Vendor active engagement status. |
+
+---
+
