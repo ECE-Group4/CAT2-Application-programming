@@ -46,3 +46,20 @@ This data dictionary provides a complete technical reference detailing:
 
 ### 2.2 Table: `Wards`
 *Maintains clinical hospital locations, departments, and capacity.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `WardID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated unique identifier for ward/department. |
+| `WardName` | Short Text | VARCHAR(50) | 50 | No | **UK** | None | Department name (e.g., `Intensive Care Unit (ICU)`, `Operating Theatre`). |
+| `DepartmentName` | Short Text | VARCHAR(50) | 50 | No | None | None | Clinical division (e.g., `Critical Care`, `Surgical Services`, `Emergency`). |
+| `LocationDescription` | Short Text | VARCHAR(100) | 100 | Yes | None | None | Physical campus location (e.g., `Block B, Level 2, Room 204`). |
+| `BedCapacity` | Number (Integer) | INTEGER | 2 | No | $\ge 0$ | `0` | Number of patient beds allocated to ward. |
+| `IsActive` | Yes/No | BOOLEAN | 1 | No | None | `True` | Operational status of the ward unit. |
+
+---
+
+### 2.3 Table: `Assets`
+*Master register of all hospital biomedical equipment.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
