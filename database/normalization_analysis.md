@@ -127,3 +127,18 @@ The resulting 11 entities in Third Normal Form (3NF) are completely free of redu
 5. VendorSLAs(SLAID [PK], VendorID [FK], SLAName, EquipmentCategory, ResponseHours, ResolutionHours, SLABreachPenaltyRate, EffectiveFrom, EffectiveTo, IsActive)
 6. BreakdownLogs(BreakdownID [PK], BreakdownRef, AssetID [FK], ReportedByUserID [FK], SLAID [FK], ReportedAt, Severity, Description, ResponseDeadline, ResponseAt, ResponseBy, Status, ClosedAt)
 7. MaintenanceJobs(JobID [PK], BreakdownID [FK], EngineerUserID [FK], AssignedAt, StartedAt, CompletedAt, LaborHours, HourlyRate, Diagnosis, WorkPerformed, VerificationNotes, JobStatus)
+8. SpareParts(PartID [PK], PartCode, PartName, EquipmentCategory, Unit, QuantityAvailable, ReorderLevel, UnitCost)
+9. JobSpareParts(JobPartID [PK], JobID [FK], PartID [FK], QuantityUsed, UnitCostAtUse)
+10. RepairCosts(CostID [PK], JobID [FK], CostType, Description, Amount, RecordedAt, RecordedByUserID [FK])
+11. EscalationLogs(EscalationID [PK], BreakdownID [FK], EscalatedAt, EscalationLevel, Reason, NotifiedTo, NotificationStatus)
+```
+
+---
+
+## 7. Anomaly Elimination Proof Matrix
+
+| Anomaly Type | Unnormalized Form (UNF) Vulnerability | 3NF Resolution & Guarantee |
+|---|---|---|
+| **Insertion Anomaly** | Cannot add a new hospital ward or new biomedical vendor contract unless an active equipment breakdown exists to attach it to. | Wards, Vendors, and VendorSLAs exist as autonomous entities. New wards or vendors can be registered anytime without needing breakdown records. |
+| **Update Anomaly** | If a vendor changes their emergency dispatch phone number, dozens of historical breakdown rows must be updated; missing one leaves conflicting numbers. | Vendor phone number is stored in exactly one tuple in `Vendors`. An update takes effect hospital-wide instantly with zero inconsistencies. |
+| **Deletion Anomaly** | Deleting a resolved maintenance log entry inadvertently erases all historical record of the spare part used or the vendor's existence. | Work orders are isolated in `MaintenanceJobs`. Deleting or closing a job preserves the master parts catalog in `SpareParts` and vendor profile in `Vendors`. |
