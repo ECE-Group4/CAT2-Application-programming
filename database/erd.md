@@ -32,3 +32,20 @@ erDiagram
     SPARE_PARTS ||--o{ JOB_SPARE_PARTS : "allocated_to"
     MAINTENANCE_JOBS ||--o{ REPAIR_COSTS : "incurs"
 
+    WARDS {
+        int WardID PK
+        string WardName UK
+        string DepartmentName
+        string LocationDescription
+        int BedCapacity
+        boolean IsActive
+    }
+
+    ASSETS {
+        int AssetID PK
+        string AssetCode UK
+        string EquipmentName
+        string EquipmentCategory
+        string Manufacturer
+        string Model
+        string SerialNumber UK
