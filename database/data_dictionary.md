@@ -14,3 +14,19 @@
 
 ---
 
+## 1. Overview & Data Architecture
+
+The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)** relational database comprises **11 normalized entities** designed to track biomedical assets, ward locations, equipment breakdown incidents, vendor contracts, work orders, spare parts stock, repair expenditures, and automated SLA escalation audits.
+
+This data dictionary provides a complete technical reference detailing:
+- Table names and primary keys.
+- Attributes, data types (Microsoft Access and ANSI SQL equivalents), field sizes, nullability, default values, and relational constraints.
+- Clinical and operational business rules enforced at the database level.
+
+---
+
+## 2. Table Data Dictionaries
+
+### 2.1 Table: `Users`
+*Stores user accounts, authentication credentials, and role-based permissions across hospital personnel.*
+
