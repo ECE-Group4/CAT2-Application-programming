@@ -148,3 +148,21 @@ This data dictionary provides a complete technical reference detailing:
 | `LaborHours` | Number (Double) | DOUBLE | 8 | No | $\ge 0.0$ | `0.0` | Total technician hours dedicated to repair. |
 | `HourlyRate` | Currency | DECIMAL(10,2) | 8 | No | $\ge 0.00$ | `1500.00` | Standard engineer labor rate in KES/hour. |
 | `Diagnosis` | Long Text (Memo) | LONGTEXT | - | Yes | None | None | Root cause analysis and technical defect description. |
+| `WorkPerformed` | Long Text (Memo) | LONGTEXT | - | Yes | None | None | Actions executed (e.g., recalibrated blender, replaced O2 cell). |
+| `VerificationNotes` | Long Text (Memo) | LONGTEXT | - | Yes | None | None | Calibration testing, electrical safety check results. |
+| `JobStatus` | Short Text | VARCHAR(20) | 20 | No | Check Constraint | `Assigned` | Status: `Assigned`, `In Progress`, `Awaiting Parts`, `Completed`. |
+
+---
+
+### 2.8 Table: `SpareParts`
+*Master catalog of biomedical replacement parts and stock inventory.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `PartID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique part surrogate key. |
+| `PartCode` | Short Text | VARCHAR(20) | 20 | No | **UK** | None | Barcode/SKU (e.g., `PRT-VENT-O2`, `PRT-PUMP-BAT`). |
+| `PartName` | Short Text | VARCHAR(100) | 100 | No | None | None | Technical component description (e.g., `Galvanic O2 Sensor Cell`). |
+| `EquipmentCategory` | Short Text | VARCHAR(50) | 50 | No | None | None | Compatible equipment category (`Ventilators`, `Infusion Pumps`). |
+| `Unit` | Short Text | VARCHAR(20) | 20 | No | None | `Piece` | Measurement unit: `Piece`, `Kit`, `Meter`, `Assembly`. |
+| `QuantityAvailable` | Number (Integer) | INTEGER | 2 | No | $\ge 0$ | `0` | Physical stock count currently on workshop shelves. |
+| `ReorderLevel` | Number (Integer) | INTEGER | 2 | No | $\ge 0$ | `2` | Minimum inventory threshold triggering automated reorder warning. |
