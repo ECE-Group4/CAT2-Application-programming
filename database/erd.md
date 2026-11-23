@@ -66,3 +66,20 @@ erDiagram
         string ContactEmail
         string ContactPhone
         boolean IsActive
+        datetime CreatedAt
+    }
+
+    VENDORS {
+        int VendorID PK
+        string VendorName UK
+        string ContactPerson
+        string Phone
+        string Email
+        string PhysicalAddress
+        string ContractRef
+        boolean IsActive
+    }
+
+    VENDOR_SLAS {
+        int SLAID PK
+        int VendorID FK
