@@ -188,3 +188,21 @@ This data dictionary provides a complete technical reference detailing:
 
 | Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
 |---|---|---|---|---|---|---|---|
+| `CostID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique cost line-item surrogate key. |
+| `JobID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `MaintenanceJobs(JobID)` | None | Associated work order. |
+| `CostType` | Short Text | VARCHAR(30) | 30 | No | Check Constraint | None | Category: `Internal Labor`, `Spare Parts`, `External Vendor Fee`. |
+| `Description` | Short Text | VARCHAR(100) | 100 | No | None | None | Narrative line item (e.g., `3.5 Engineering Labor Hours`). |
+| `Amount` | Currency | DECIMAL(10,2) | 8 | No | $\ge 0.00$ | `0.00` | Financial amount in KES. |
+| `RecordedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Accounting entry timestamp. |
+| `RecordedByUserID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Users(UserID)` | None | Biomedical accountant or engineer recording line item. |
+
+---
+
+### 2.11 Table: `EscalationLogs`
+*Immutable audit trail of unacknowledged critical-care breakdowns breaching SLA response deadlines.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `EscalationID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated escalation audit key. |
+| `BreakdownID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `BreakdownLogs(BreakdownID)` | None | Breached critical-care breakdown incident. |
+| `EscalatedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Timestamp when automated 4-hour rule triggered escalation. |
