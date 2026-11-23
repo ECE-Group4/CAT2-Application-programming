@@ -184,3 +184,7 @@ This data dictionary provides a complete technical reference detailing:
 ---
 
 ### 2.10 Table: `RepairCosts`
+*Financial accounting ledger itemizing maintenance expenditures.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
