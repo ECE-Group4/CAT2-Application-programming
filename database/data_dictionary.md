@@ -30,3 +30,19 @@ This data dictionary provides a complete technical reference detailing:
 ### 2.1 Table: `Users`
 *Stores user accounts, authentication credentials, and role-based permissions across hospital personnel.*
 
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `UserID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated unique identifier for user account. |
+| `FullName` | Short Text | VARCHAR(100) | 100 | No | None | None | Legal employee full name. |
+| `Username` | Short Text | VARCHAR(30) | 30 | No | **UK** | None | Unique login handle. |
+| `PasswordHash` | Short Text | VARCHAR(128) | 128 | No | None | None | Cryptographic password hash (e.g. SHA-256). |
+| `Role` | Short Text | VARCHAR(30) | 30 | No | Check Constraint | None | RBAC role: `Biomedical Engineer`, `Ward Personnel`, `Hospital Administrator`. |
+| `ContactEmail` | Short Text | VARCHAR(100) | 100 | Yes | None | None | Work email for alerts and dispatch notifications. |
+| `ContactPhone` | Short Text | VARCHAR(20) | 20 | Yes | None | None | Mobile phone number for SMS emergency notifications. |
+| `IsActive` | Yes/No | BOOLEAN | 1 | No | None | `True` | Account active flag; deactivation preserves historical audit trails. |
+| `CreatedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Account provisioning timestamp. |
+
+---
+
+### 2.2 Table: `Wards`
+*Maintains clinical hospital locations, departments, and capacity.*
