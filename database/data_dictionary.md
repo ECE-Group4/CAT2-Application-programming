@@ -95,3 +95,20 @@ This data dictionary provides a complete technical reference detailing:
 
 ---
 
+### 2.5 Table: `VendorSLAs`
+*Formal contractual Service Level Agreement parameters.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `SLAID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique SLA policy surrogate key. |
+| `VendorID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `Vendors(VendorID)` | None | Contracted vendor responsible for SLA. |
+| `SLAName` | Short Text | VARCHAR(100) | 100 | No | None | None | SLA policy description (e.g., `Critical Care 4-Hour Response SLA`). |
+| `EquipmentCategory` | Short Text | VARCHAR(50) | 50 | No | None | None | Equipment category covered by policy (`Ventilators`, `All`). |
+| `ResponseHours` | Number (Double) | DOUBLE | 8 | No | $> 0.0$ | `4.0` | Contractual response window in hours (statutory 4.0h for critical care). |
+| `ResolutionHours` | Number (Double) | DOUBLE | 8 | No | $> 0.0$ | `24.0` | Maximum target repair completion duration in hours. |
+| `SLABreachPenaltyRate` | Number (Double) | DOUBLE | 8 | No | $\ge 0.0$ | `0.0` | Contractual penalty rate applied when vendor breaches the agreed SLA response window. |
+| `EffectiveFrom` | Date/Time | DATETIME | 8 | No | None | None | SLA policy commencement date. |
+| `EffectiveTo` | Date/Time | DATETIME | 8 | No | None | None | SLA contract expiration date. |
+| `IsActive` | Yes/No | BOOLEAN | 1 | No | None | `True` | SLA active enforcement flag. |
+
+---
