@@ -109,3 +109,21 @@ We extract transitive relationships into independent domain entities:
 2. **Vendor Transitivity Extracted:** We create `Vendors` and `VendorSLAs` with `VendorID` and `SLAID` as PKs. `BreakdownLogs` now references `SLAID` directly.
    $$\text{Vendors}(\underline{\text{VendorID}}, \text{VendorName}, \text{ContactPerson}, \text{Phone}, \text{Email})$$
    $$\text{VendorSLAs}(\underline{\text{SLAID}}, \text{VendorID}^*, \text{SLAName}, \text{ResponseHours}, \text{ResolutionHours})$$
+3. **User Transitivity Extracted:** Staff names are replaced by references to a centralized `Users` entity (`ReportedByUserID`, `EngineerUserID`).
+4. **Audit Transitivity Extracted:** SLA breach escalations are decoupled into `EscalationLogs`.
+5. **Financial Transitivity Extracted:** Itemized expenses are decoupled into `RepairCosts`.
+
+---
+
+## 6. Final Normalized 3NF Relational Schema
+
+The resulting 11 entities in Third Normal Form (3NF) are completely free of redundancy and anomalies:
+
+```
+1. Users(UserID [PK], FullName, Username, PasswordHash, Role, ContactEmail, ContactPhone, IsActive, CreatedAt)
+2. Wards(WardID [PK], WardName, DepartmentName, LocationDescription, BedCapacity, IsActive)
+3. Assets(AssetID [PK], AssetCode, EquipmentName, EquipmentCategory, Manufacturer, Model, SerialNumber, WardID [FK], Criticality, AssetStatus, DateCommissioned, PurchaseCost, WarrantyExpiry)
+4. Vendors(VendorID [PK], VendorName, ContactPerson, Phone, Email, PhysicalAddress, ContractRef, IsActive)
+5. VendorSLAs(SLAID [PK], VendorID [FK], SLAName, EquipmentCategory, ResponseHours, ResolutionHours, SLABreachPenaltyRate, EffectiveFrom, EffectiveTo, IsActive)
+6. BreakdownLogs(BreakdownID [PK], BreakdownRef, AssetID [FK], ReportedByUserID [FK], SLAID [FK], ReportedAt, Severity, Description, ResponseDeadline, ResponseAt, ResponseBy, Status, ClosedAt)
+7. MaintenanceJobs(JobID [PK], BreakdownID [FK], EngineerUserID [FK], AssignedAt, StartedAt, CompletedAt, LaborHours, HourlyRate, Diagnosis, WorkPerformed, VerificationNotes, JobStatus)
