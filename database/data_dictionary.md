@@ -166,3 +166,21 @@ This data dictionary provides a complete technical reference detailing:
 | `Unit` | Short Text | VARCHAR(20) | 20 | No | None | `Piece` | Measurement unit: `Piece`, `Kit`, `Meter`, `Assembly`. |
 | `QuantityAvailable` | Number (Integer) | INTEGER | 2 | No | $\ge 0$ | `0` | Physical stock count currently on workshop shelves. |
 | `ReorderLevel` | Number (Integer) | INTEGER | 2 | No | $\ge 0$ | `2` | Minimum inventory threshold triggering automated reorder warning. |
+| `UnitCost` | Currency | DECIMAL(10,2) | 8 | No | $\ge 0.00$ | `0.00` | Unit purchase acquisition price in KES. |
+
+---
+
+### 2.9 Table: `JobSpareParts`
+*Junction table recording spare parts consumed during specific maintenance jobs.*
+
+| Column Name | MS Access Data Type | ANSI SQL Type | Size | Nullable | Key / Constraint | Default Value | Description / Business Meaning |
+|---|---|---|---|---|---|---|---|
+| `JobPartID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | Unique allocation record surrogate key. |
+| `JobID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `MaintenanceJobs(JobID)` | None | Maintenance job consuming the component. |
+| `PartID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `SpareParts(PartID)` | None | Spare part consumed. |
+| `QuantityUsed` | Number (Integer) | INTEGER | 2 | No | $> 0$ | `1` | Number of units issued and installed. |
+| `UnitCostAtUse` | Currency | DECIMAL(10,2) | 8 | No | $\ge 0.00$ | None | Unit cost locked at time of consumption (preserves historical cost). |
+
+---
+
+### 2.10 Table: `RepairCosts`
