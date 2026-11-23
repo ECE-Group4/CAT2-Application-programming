@@ -154,3 +154,21 @@ erDiagram
     }
 
     ESCALATION_LOGS {
+        int EscalationID PK
+        int BreakdownID FK
+        datetime EscalatedAt
+        string EscalationLevel
+        string Reason
+        string NotifiedTo
+        string NotificationStatus
+    }
+```
+
+---
+
+## 2. Cardinality & Relational Semantics
+
+| Parent Entity | Relationship | Child Entity | Business Semantic & Rule Enforced |
+|---|---|---|---|
+| **`Wards`** | `1 : M` | **`Assets`** | A clinical ward accommodates zero, one, or multiple biomedical devices. An asset resides in exactly one ward at any given time. |
+| **`Assets`** | `1 : M` | **`BreakdownLogs`** | An asset can experience zero or multiple breakdown events over its operational lifespan. Each breakdown refers to exactly one asset. |
