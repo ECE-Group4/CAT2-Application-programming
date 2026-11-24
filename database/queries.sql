@@ -87,3 +87,21 @@ SELECT
         / (COUNT(A.AssetID) * 720)) * 100, 
         2
     ) AS UptimePercentage
+FROM (Wards AS W
+LEFT JOIN Assets AS A ON W.WardID = A.WardID)
+LEFT JOIN BreakdownLogs AS B ON A.AssetID = B.AssetID
+GROUP BY W.DepartmentName, W.WardName;
+
+-- =============================================================================
+-- 4. QUERY: qry_JobCostSummary
+-- Description: Computes the composite financial expenditure for each work order.
+-- Formula: Total Job Cost = Labor Charges + Spare Parts Total + Vendor Service Fee
+-- =============================================================================
+SELECT 
+    J.JobID,
+    B.BreakdownRef,
+    A.AssetCode,
+    A.EquipmentName,
+    U.FullName AS AssignedEngineer,
+    J.LaborHours,
+    J.HourlyRate,
