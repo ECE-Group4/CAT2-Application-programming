@@ -43,3 +43,18 @@ The relational database enforces 11 normalized tables in Third Normal Form (3NF)
 | 4 | **`Vendors`** | `VendorID` | Medical equipment manufacturers and service contractors | 5 |
 | 5 | **`VendorSLAs`** | `SLAID` | Contractual response and resolution SLA commitments | 5 |
 | 6 | **`BreakdownLogs`** | `BreakdownID` | Equipment failure events, triage, response times, and state | 5 |
+| 7 | **`MaintenanceJobs`** | `JobID` | Technical work orders, diagnostic notes, and labor logs | 3 |
+| 8 | **`SpareParts`** | `PartID` | Medical replacement parts catalog and stock levels | 10 |
+| 9 | **`JobSpareParts`** | `JobPartID` | Parts consumed on specific work orders | 3 |
+| 10 | **`RepairCosts`** | `CostID` | Itemized financial accounting (Labor, Parts, Vendor fees) | 5 |
+| 11 | **`EscalationLogs`** | `EscalationID` | Audit trail of unacknowledged critical-care SLA breaches | 1 |
+
+---
+
+## 3. Pre-Compiled Stored Queries & Views
+
+The queries provided in [`queries.sql`](./queries.sql) directly satisfy operational workflows and executive reporting:
+
+1. **`qry_ActiveBreakdowns`:** Displays open equipment failure incidents, clinical severity, and a dynamic calculation of remaining hours before the statutory response deadline expires.
+2. **`qry_OverdueCriticalCareBreakdowns`:** Enforces the CAT 2 statutory 4-hour rule: identifies critical care assets where $\text{ResponseAt IS NULL}$, $\text{Now()} > \text{ResponseDeadline}$, and ensures no duplicate escalation record exists.
+3. **`qry_DepartmentUptime`:** Aggregates total observation hours and downtime hours across hospital wards, computing operational uptime percentage:
