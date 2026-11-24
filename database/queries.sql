@@ -123,3 +123,10 @@ LEFT JOIN (
     GROUP BY JobID
 ) AS PartsSub ON J.JobID = PartsSub.JobID
 LEFT JOIN (
+    SELECT JobID, SUM(Amount) AS TotalVendorCost
+    FROM RepairCosts
+    WHERE CostType = 'External Vendor Fee'
+    GROUP BY JobID
+) AS VendorSub ON J.JobID = VendorSub.JobID;
+
+-- =============================================================================
