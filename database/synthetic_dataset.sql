@@ -112,3 +112,21 @@ INSERT INTO BreakdownLogs (BreakdownID, BreakdownRef, AssetID, ReportedByUserID,
 (4, 'BRK-2026-004', 8, 3, 2, DATEADD('n', -45, NOW()), 'High', 'Touchscreen digitizer unresponsive to user touches in Trauma bay.', DATEADD('n', 195, NOW()), NULL, NULL, 'Pending', NULL),
 
 -- Incident 5: Active Under Maintenance Infusion Pump (Awaiting Parts)
+(5, 'BRK-2026-005', 14, 3, 4, DATEADD('h', -5, NOW()), 'Medium', 'Persistent downstream occlusion false alarm despite clear cannula line.', DATEADD('h', 7, NOW()), DATEADD('h', -3, NOW()), 'Eng. Mercy Wambui', 'In Progress', NULL);
+
+-- =============================================================================
+-- 8. SEED DATA: MaintenanceJobs (Work Orders for Incidents)
+-- =============================================================================
+INSERT INTO MaintenanceJobs (JobID, BreakdownID, EngineerUserID, AssignedAt, StartedAt, CompletedAt, LaborHours, HourlyRate, Diagnosis, WorkPerformed, VerificationNotes, JobStatus) VALUES
+(1, 1, 1, #2026-11-10 09:30:00#, #2026-11-10 10:45:00#, #2026-11-10 16:30:00#, 5.75, 1500.00, 'Expiratory flow diaphragm worn out causing volume drift.', 'Replaced expiratory valve assembly, recalibrated flow sensors, passed pressure tightness tests.', 'Passed 100% calibration, tidal volume error < 2%. Ready for clinical use.', 'Completed'),
+(2, 2, 2, #2026-11-12 14:15:00#, #2026-11-12 15:30:00#, #2026-11-12 17:45:00#, 2.25, 1500.00, 'Damaged internal copper shield on 5-lead ECG trunk wire.', 'Replaced ECG cable with new OEM Mindray leadwire set.', 'Electrical safety analyzer verified leakage < 10uA. Clean rhythm trace.', 'Completed'),
+(3, 5, 2, DATEADD('h', -4, NOW()), DATEADD('h', -3, NOW()), NULL, 1.50, 1500.00, 'Occlusion pressure sensor drift requiring physical replacement.', 'Disassembled chassis, ordered replacement pressure sensor PRT-PUMP-PRS from workshop stock.', NULL, 'Awaiting Parts');
+
+-- =============================================================================
+-- 9. SEED DATA: JobSpareParts (Parts Consumed on Completed Jobs)
+-- =============================================================================
+INSERT INTO JobSpareParts (JobPartID, JobID, PartID, QuantityUsed, UnitCostAtUse) VALUES
+(1, 1, 2, 1, 48000.00), -- Expiratory Valve for Ventilator
+(2, 1, 3, 1, 9500.00),  -- HEPA Filter for Ventilator
+(3, 2, 5, 1, 12000.00); -- ECG Cable for Patient Monitor
+
