@@ -148,3 +148,21 @@ FROM (Vendors AS V
 INNER JOIN VendorSLAs AS S ON V.VendorID = S.VendorID)
 INNER JOIN BreakdownLogs AS B ON S.SLAID = B.SLAID
 GROUP BY V.VendorName, V.ContactPerson;
+
+-- =============================================================================
+-- 6. QUERY: qry_PriorityQueueOrder
+-- Description: Orders open work orders for in-memory priority queue ingestion.
+-- Order: Priority Level 1 (Critical Care) -> 2 (High) -> 3 (Medium) -> 4 (Low) -> FIFO.
+-- =============================================================================
+SELECT 
+    B.BreakdownID,
+    B.BreakdownRef,
+    A.AssetCode,
+    A.EquipmentName,
+    A.EquipmentCategory,
+    W.WardName,
+    B.Severity,
+    SWITCH(
+        B.Severity = 'Critical' OR A.Criticality = 'Critical Care', 1,
+        B.Severity = 'High', 2,
+        B.Severity = 'Medium', 3,
