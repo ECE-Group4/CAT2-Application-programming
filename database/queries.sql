@@ -166,3 +166,20 @@ SELECT
         B.Severity = 'Critical' OR A.Criticality = 'Critical Care', 1,
         B.Severity = 'High', 2,
         B.Severity = 'Medium', 3,
+        TRUE, 4
+    ) AS PriorityScore,
+    B.ReportedAt,
+    B.ResponseDeadline,
+    B.Status
+FROM (BreakdownLogs AS B
+INNER JOIN Assets AS A ON B.AssetID = A.AssetID)
+INNER JOIN Wards AS W ON A.WardID = W.WardID
+WHERE B.Status IN ('Pending', 'Assigned', 'In Progress', 'ESCALATED')
+ORDER BY 
+    SWITCH(
+        B.Severity = 'Critical' OR A.Criticality = 'Critical Care', 1,
+        B.Severity = 'High', 2,
+        B.Severity = 'Medium', 3,
+        TRUE, 4
+    ) ASC,
+    B.ReportedAt ASC;
