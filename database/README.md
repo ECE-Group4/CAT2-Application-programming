@@ -58,3 +58,18 @@ The queries provided in [`queries.sql`](./queries.sql) directly satisfy operatio
 1. **`qry_ActiveBreakdowns`:** Displays open equipment failure incidents, clinical severity, and a dynamic calculation of remaining hours before the statutory response deadline expires.
 2. **`qry_OverdueCriticalCareBreakdowns`:** Enforces the CAT 2 statutory 4-hour rule: identifies critical care assets where $\text{ResponseAt IS NULL}$, $\text{Now()} > \text{ResponseDeadline}$, and ensures no duplicate escalation record exists.
 3. **`qry_DepartmentUptime`:** Aggregates total observation hours and downtime hours across hospital wards, computing operational uptime percentage:
+   $$\text{Uptime (\%)} = \left[ \frac{\text{Observation Hours} - \text{Total Downtime}}{\text{Observation Hours}} \right] \times 100$$
+4. **`qry_JobCostSummary`:** Calculates the total composite expenditure for every completed work order:
+   $$\text{Total Job Cost} = \text{Labor Cost} + \text{Spare Parts Total} + \text{External Vendor Fees}$$
+5. **`qry_VendorSLACompliance`:** Audits vendor SLA performance by measuring the percentage of breakdown dispatches acknowledged within contractual time windows.
+6. **`qry_PriorityQueueOrder`:** Ranks incoming repair orders according to clinical urgency (Priority 1: Critical Care life-support pre-empting routine equipment).
+
+---
+
+## 4. How to Initialize & Run in Microsoft Access
+
+1. **Create Database:** Open Microsoft Access and create a blank desktop database named `HBMS.accdb`.
+2. **Execute Schema:** Navigate to `Create` $\rightarrow$ `Query Design`, switch to `SQL View`, paste the contents of [`schema.sql`](./schema.sql), and click `Run`.
+3. **Load Demonstration Data:** Paste the contents of [`synthetic_dataset.sql`](./synthetic_dataset.sql) in SQL View and click `Run`.
+4. **Save Queries:** Open separate query windows, paste each query from [`queries.sql`](./queries.sql), and save them with their respective query names (`qry_ActiveBreakdowns`, `qry_OverdueCriticalCareBreakdowns`, etc.).
+5. **Test Escalation Query:** Run `qry_OverdueCriticalCareBreakdowns`; verify that Incident `BRK-2026-003` (Surgical Anaesthesia Ventilator) is returned as an overdue SLA breach qualifying for immediate escalation.
