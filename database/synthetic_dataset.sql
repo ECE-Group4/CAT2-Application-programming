@@ -64,3 +64,21 @@ INSERT INTO Assets (AssetID, AssetCode, EquipmentName, EquipmentCategory, Manufa
 (8, 'EQ-MON-003', 'Emergency Trauma Bedside Monitor', 'Patient Monitors', 'Mindray', 'BeneVision N15', 'SN-MIN-4411', 3, 'Critical Care', 'Under Maintenance', #2025-05-12#, 720000.00, #2027-05-12#),
 (9, 'EQ-MON-004', 'Continuous Cardiac Telemetry Monitor', 'Patient Monitors', 'Philips Healthcare', 'IntelliVue MP50', 'SN-PHI-9014', 1, 'Critical Care', 'Operational', #2025-07-22#, 920000.00, #2027-07-22#),
 (10, 'EQ-MON-005', 'General Ward Bedside Vitals Monitor', 'Patient Monitors', 'Mindray', 'VS-900', 'SN-MIN-1123', 5, 'General Care', 'Operational', #2025-09-01#, 380000.00, #2027-09-01#),
+
+-- Infusion Pumps (5 units)
+(11, 'EQ-PUMP-001', 'Volumetric Syringe Infusion Pump', 'Infusion Pumps', 'B. Braun', 'Infusomat Space', 'SN-BBR-6011', 1, 'General Care', 'Operational', #2025-03-01#, 240000.00, #2027-03-01#),
+(12, 'EQ-PUMP-002', 'Dual-Channel Micro-Infusion Pump', 'Infusion Pumps', 'Becton Dickinson', 'Alaris GH Plus', 'SN-BD-3390', 1, 'General Care', 'Operational', #2025-03-05#, 280000.00, #2027-03-05#),
+(13, 'EQ-PUMP-003', 'Operating Theatre Anaesthetic Infuser', 'Infusion Pumps', 'B. Braun', 'Perfusor Space', 'SN-BBR-7712', 2, 'General Care', 'Operational', #2025-04-12#, 260000.00, #2027-04-12#),
+(14, 'EQ-PUMP-004', 'Emergency Resuscitation Syringe Driver', 'Infusion Pumps', 'Becton Dickinson', 'Alaris CC Plus', 'SN-BD-9021', 3, 'General Care', 'Under Maintenance', #2025-06-18#, 250000.00, #2027-06-18#),
+(15, 'EQ-PUMP-005', 'General Inpatient Ward Infusion Drip', 'Infusion Pumps', 'B. Braun', 'Infusomat Compact', 'SN-BBR-1189', 5, 'General Care', 'Operational', #2025-07-30#, 180000.00, #2027-07-30#),
+
+-- X-Ray Units (5 units)
+(16, 'EQ-XRAY-001', 'Digital Mobile Ward Radiography Unit', 'X-Ray Units', 'GE Healthcare', 'Optima XR220amx', 'SN-GE-5510', 4, 'General Care', 'Operational', #2024-11-10#, 6500000.00, #2026-11-10#),
+(17, 'EQ-XRAY-002', 'Operating Theatre C-Arm Fluoroscopy', 'X-Ray Units', 'GE Healthcare', 'OEC One CFD', 'SN-GE-8842', 2, 'Critical Care', 'Operational', #2025-01-25#, 8200000.00, #2027-01-25#),
+(18, 'EQ-XRAY-003', 'Emergency Portable Trauma X-Ray', 'X-Ray Units', 'Shimadzu', 'MobileDaRt Evolution', 'SN-SHI-2219', 3, 'General Care', 'Operational', #2025-04-14#, 5900000.00, #2027-04-14#),
+(19, 'EQ-XRAY-004', 'Stationary Ceiling-Suspended Bucky X-Ray', 'X-Ray Units', 'GE Healthcare', 'Discovery XR656', 'SN-GE-9021', 4, 'General Care', 'Operational', #2024-08-15#, 9500000.00, #2026-08-15#),
+(20, 'EQ-XRAY-005', 'Orthopaedic Mobile Imaging Scanner', 'X-Ray Units', 'Shimadzu', 'MobileArt Plus', 'SN-SHI-6701', 4, 'General Care', 'Operational', #2025-02-11#, 4800000.00, #2027-02-11#);
+
+-- =============================================================================
+-- 6. SEED DATA: SpareParts (10 Master Inventory Items)
+-- =============================================================================
