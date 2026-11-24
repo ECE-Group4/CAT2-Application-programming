@@ -33,3 +33,21 @@ FROM ((BreakdownLogs AS B
 INNER JOIN Assets AS A ON B.AssetID = A.AssetID)
 INNER JOIN Wards AS W ON A.WardID = W.WardID)
 INNER JOIN Users AS U ON B.ReportedByUserID = U.UserID
+WHERE B.Status <> 'Closed'
+ORDER BY B.ResponseDeadline ASC;
+
+-- =============================================================================
+-- 2. QUERY: qry_OverdueCriticalCareBreakdowns
+-- Description: Core query driving the automated 4-Hour SLA Escalation Engine.
+-- Identifies critical care equipment breakdowns that have exceeded the 4-hour
+-- response window without recorded acknowledgment.
+-- =============================================================================
+SELECT 
+    B.BreakdownID,
+    B.BreakdownRef,
+    A.AssetCode,
+    A.EquipmentName,
+    A.EquipmentCategory,
+    W.WardName,
+    V.VendorName,
+    V.ContactPerson AS VendorContact,
