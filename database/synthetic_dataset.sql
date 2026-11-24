@@ -46,3 +46,21 @@ INSERT INTO VendorSLAs (SLAID, VendorID, SLAName, EquipmentCategory, ResponseHou
 (4, 4, 'Infusion Pump Standard 12-Hour SLA', 'Infusion Pumps', 12.0, 48.0, 0.00, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE),
 (5, 5, 'Radiology & X-Ray Specialized 6-Hour SLA', 'X-Ray Units', 6.0, 30.0, 0.08, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE);
 
+-- =============================================================================
+-- 5. SEED DATA: Assets (20 Assets across 4 Required Categories)
+-- Categories: Ventilators (5), Patient Monitors (5), Infusion Pumps (5), X-Ray Units (5)
+-- =============================================================================
+INSERT INTO Assets (AssetID, AssetCode, EquipmentName, EquipmentCategory, Manufacturer, Model, SerialNumber, WardID, Criticality, AssetStatus, DateCommissioned, PurchaseCost, WarrantyExpiry) VALUES
+-- Ventilators (5 units)
+(1, 'EQ-VENT-001', 'Intensive Care Mechanical Ventilator', 'Ventilators', 'Hamilton Medical', 'Hamilton-C6', 'SN-HAM-9011', 1, 'Critical Care', 'Operational', #2025-03-15#, 3200000.00, #2027-03-15#),
+(2, 'EQ-VENT-002', 'High-Frequency Neonatal Ventilator', 'Ventilators', 'Draeger Medical', 'Evita V800', 'SN-DRA-4421', 1, 'Critical Care', 'Operational', #2025-04-10#, 3500000.00, #2027-04-10#),
+(3, 'EQ-VENT-003', 'Emergency Transport Ventilator', 'Ventilators', 'Hamilton Medical', 'Hamilton-T1', 'SN-HAM-1088', 3, 'Critical Care', 'Operational', #2025-06-20#, 1800000.00, #2027-06-20#),
+(4, 'EQ-VENT-004', 'Surgical Anaesthesia Ventilator Unit', 'Ventilators', 'Draeger Medical', 'Perseus A500', 'SN-DRA-7732', 2, 'Critical Care', 'Under Maintenance', #2025-01-18#, 4100000.00, #2027-01-18#),
+(5, 'EQ-VENT-005', 'ICU Non-Invasive BiPAP Ventilator', 'Ventilators', 'Philips Healthcare', 'V60 Plus', 'SN-PHI-5519', 1, 'Critical Care', 'Operational', #2025-08-05#, 1600000.00, #2027-08-05#),
+
+-- Patient Monitors (5 units)
+(6, 'EQ-MON-001', 'Multi-Parameter ICU Patient Monitor', 'Patient Monitors', 'Mindray', 'ePM 12M', 'SN-MIN-3301', 1, 'Critical Care', 'Operational', #2025-02-14#, 650000.00, #2027-02-14#),
+(7, 'EQ-MON-002', 'Anaesthesia Vital Signs Monitor', 'Patient Monitors', 'Philips Healthcare', 'IntelliVue MX40', 'SN-PHI-8820', 2, 'Critical Care', 'Operational', #2025-02-20#, 850000.00, #2027-02-20#),
+(8, 'EQ-MON-003', 'Emergency Trauma Bedside Monitor', 'Patient Monitors', 'Mindray', 'BeneVision N15', 'SN-MIN-4411', 3, 'Critical Care', 'Under Maintenance', #2025-05-12#, 720000.00, #2027-05-12#),
+(9, 'EQ-MON-004', 'Continuous Cardiac Telemetry Monitor', 'Patient Monitors', 'Philips Healthcare', 'IntelliVue MP50', 'SN-PHI-9014', 1, 'Critical Care', 'Operational', #2025-07-22#, 920000.00, #2027-07-22#),
+(10, 'EQ-MON-005', 'General Ward Bedside Vitals Monitor', 'Patient Monitors', 'Mindray', 'VS-900', 'SN-MIN-1123', 5, 'General Care', 'Operational', #2025-09-01#, 380000.00, #2027-09-01#),
