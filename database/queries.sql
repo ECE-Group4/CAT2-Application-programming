@@ -69,3 +69,21 @@ WHERE (B.Severity = 'Critical' OR A.Criticality = 'Critical Care')
   AND B.BreakdownID NOT IN (SELECT BreakdownID FROM EscalationLogs);
 
 -- =============================================================================
+-- 3. QUERY: qry_DepartmentUptime
+-- Description: Computes equipment availability and operational uptime percentages
+-- aggregated across clinical hospital departments over a 720-hour (30-day) window.
+-- Formula: Uptime (%) = [(Total Operating Hours - Total Downtime) / Total Operating Hours] * 100
+-- =============================================================================
+SELECT 
+    W.DepartmentName,
+    W.WardName,
+    COUNT(A.AssetID) AS TotalRegisteredAssets,
+    SUM(IIF(A.AssetStatus = 'Operational', 1, 0)) AS OperationalUnits,
+    SUM(IIF(A.AssetStatus <> 'Operational', 1, 0)) AS UnitsUnderRepair,
+    720 AS ObservationPeriodHours,
+    NZ(SUM(ROUND((NZ(B.ClosedAt, NOW()) - B.ReportedAt) * 24, 1)), 0) AS TotalDowntimeHours,
+    ROUND(
+        ((COUNT(A.AssetID) * 720 - NZ(SUM(ROUND((NZ(B.ClosedAt, NOW()) - B.ReportedAt) * 24, 1)), 0)) 
+        / (COUNT(A.AssetID) * 720)) * 100, 
+        2
+    ) AS UptimePercentage
