@@ -105,3 +105,21 @@ SELECT
     U.FullName AS AssignedEngineer,
     J.LaborHours,
     J.HourlyRate,
+    ROUND(J.LaborHours * J.HourlyRate, 2) AS TotalLaborCost,
+    NZ(PartsSub.TotalPartsCost, 0.00) AS TotalSparePartsCost,
+    NZ(VendorSub.TotalVendorCost, 0.00) AS TotalVendorFees,
+    ROUND(
+        (J.LaborHours * J.HourlyRate) + NZ(PartsSub.TotalPartsCost, 0.00) + NZ(VendorSub.TotalVendorCost, 0.00), 
+        2
+    ) AS TotalJobCost,
+    J.JobStatus
+FROM (((MaintenanceJobs AS J
+INNER JOIN BreakdownLogs AS B ON J.BreakdownID = B.BreakdownID)
+INNER JOIN Assets AS A ON B.AssetID = A.AssetID)
+INNER JOIN Users AS U ON J.EngineerUserID = U.UserID)
+LEFT JOIN (
+    SELECT JobID, SUM(QuantityUsed * UnitCostAtUse) AS TotalPartsCost
+    FROM JobSpareParts
+    GROUP BY JobID
+) AS PartsSub ON J.JobID = PartsSub.JobID
+LEFT JOIN (
