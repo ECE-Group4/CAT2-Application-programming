@@ -94,3 +94,21 @@ INSERT INTO SpareParts (PartID, PartCode, PartName, EquipmentCategory, Unit, Qua
 (9, 'PRT-XRAY-TUB', 'High-Voltage X-Ray Generator Anode Tube', 'X-Ray Units', 'Piece', 1, 1, 450000.00),
 (10, 'PRT-XRAY-COL', 'Motorized Manual Radiographic Collimator', 'X-Ray Units', 'Piece', 2, 1, 180000.00);
 
+-- =============================================================================
+-- 7. SEED DATA: BreakdownLogs (Mix of Historical, Active, and Overdue SLA Breaches)
+-- =============================================================================
+INSERT INTO BreakdownLogs (BreakdownID, BreakdownRef, AssetID, ReportedByUserID, SLAID, ReportedAt, Severity, Description, ResponseDeadline, ResponseAt, ResponseBy, Status, ClosedAt) VALUES
+-- Incident 1: Historical Resolved Ventilator Fault (Closed)
+(1, 'BRK-2026-001', 1, 3, 1, #2026-11-10 09:00:00#, 'Critical', 'Ventilator inspiratory pressure fluctuation and flow sensor calibration error.', #2026-11-10 13:00:00#, #2026-11-10 10:45:00#, 'Alex Kamau (Draeger)', 'Closed', #2026-11-10 16:30:00#),
+
+-- Incident 2: Historical Resolved Monitor Fault (Closed)
+(2, 'BRK-2026-002', 6, 3, 2, #2026-11-12 14:00:00#, 'High', 'ECG Lead II intermittent artifact and trace dropouts on patient monitor.', #2026-11-12 18:00:00#, #2026-11-12 15:30:00#, 'Eng. David Kiprono', 'Closed', #2026-11-12 17:45:00#),
+
+-- Incident 3: Active Under Maintenance Ventilator (CRITICAL CARE BREACH - 4-Hour Rule Exceeded)
+-- Reported 6 hours ago with NO response recorded; automatically qualifies for 4-Hour SLA Escalation!
+(3, 'BRK-2026-003', 4, 3, 1, DATEADD('h', -6, NOW()), 'Critical', 'Surgical Anaesthesia Ventilator low oxygen pressure delivery during preoperative setup.', DATEADD('h', -2, NOW()), NULL, NULL, 'ESCALATED', NULL),
+
+-- Incident 4: Active Under Maintenance Emergency Monitor (Pending within SLA window)
+(4, 'BRK-2026-004', 8, 3, 2, DATEADD('n', -45, NOW()), 'High', 'Touchscreen digitizer unresponsive to user touches in Trauma bay.', DATEADD('n', 195, NOW()), NULL, NULL, 'Pending', NULL),
+
+-- Incident 5: Active Under Maintenance Infusion Pump (Awaiting Parts)
