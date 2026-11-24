@@ -15,3 +15,21 @@
 SELECT 
     B.BreakdownID,
     B.BreakdownRef,
+    A.AssetCode,
+    A.EquipmentName,
+    A.EquipmentCategory,
+    A.Criticality,
+    W.WardName,
+    W.DepartmentName,
+    B.Severity,
+    B.ReportedAt,
+    B.ResponseDeadline,
+    ROUND((B.ResponseDeadline - NOW()) * 24, 2) AS HoursRemainingBeforeDeadline,
+    B.ResponseAt,
+    B.ResponseBy,
+    B.Status AS IncidentStatus,
+    U.FullName AS ReportedByStaff
+FROM ((BreakdownLogs AS B
+INNER JOIN Assets AS A ON B.AssetID = A.AssetID)
+INNER JOIN Wards AS W ON A.WardID = W.WardID)
+INNER JOIN Users AS U ON B.ReportedByUserID = U.UserID
