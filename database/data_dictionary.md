@@ -206,3 +206,21 @@ This data dictionary provides a complete technical reference detailing:
 | `EscalationID` | AutoNumber | INTEGER | 4 | No | **PK** | Identity | System-generated escalation audit key. |
 | `BreakdownID` | Number (Long Int) | INTEGER | 4 | No | **FK** $\rightarrow$ `BreakdownLogs(BreakdownID)` | None | Breached critical-care breakdown incident. |
 | `EscalatedAt` | Date/Time | DATETIME | 8 | No | None | `Now()` | Timestamp when automated 4-hour rule triggered escalation. |
+| `EscalationLevel` | Short Text | VARCHAR(30) | 30 | No | None | None | Priority level: `Level-1 Executive Alert`, `Level-2 Director Escalation`. |
+| `Reason` | Short Text | VARCHAR(150) | 150 | No | None | None | Statutory breach rationale (e.g., `4-Hour Critical Response SLA Exceeded`). |
+| `NotifiedTo` | Short Text | VARCHAR(100) | 100 | No | None | None | Recipients: `Biomedical Director, Hospital Administrator`. |
+| `NotificationStatus` | Short Text | VARCHAR(20) | 20 | No | None | `DISPATCHED` | Delivery status: `DISPATCHED`, `ACKNOWLEDGED`. |
+
+---
+
+## 3. Relational Cardinality & Integrity Summary
+
+```
+Wards (1) --------< (M) Assets
+Assets (1) -------< (M) BreakdownLogs
+Users (1) --------< (M) BreakdownLogs [as Reporter]
+Users (1) --------< (M) MaintenanceJobs [as Engineer]
+Vendors (1) ------< (M) VendorSLAs
+VendorSLAs (1) ---< (M) BreakdownLogs
+BreakdownLogs (1) -- (1) MaintenanceJobs
+BreakdownLogs (1) -< (M) EscalationLogs
