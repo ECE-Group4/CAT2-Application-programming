@@ -28,3 +28,18 @@ database/
 ├── synthetic_dataset.sql        # Comprehensive realistic demonstration dataset
 └── README.md                    # Database documentation & execution guide (this file)
 ```
+
+---
+
+## 2. Summary of Database Entities
+
+The relational database enforces 11 normalized tables in Third Normal Form (3NF):
+
+| # | Entity Name | Primary Key | Description | Record Count in Dataset |
+|---|---|---|---|---|
+| 1 | **`Users`** | `UserID` | Hospital staff accounts, roles, and authentication credentials | 4 |
+| 2 | **`Wards`** | `WardID` | Hospital clinical locations and departmental divisions | 5 |
+| 3 | **`Assets`** | `AssetID` | Master biomedical equipment register (Ventilators, Monitors, Pumps, X-Ray) | 20 |
+| 4 | **`Vendors`** | `VendorID` | Medical equipment manufacturers and service contractors | 5 |
+| 5 | **`VendorSLAs`** | `SLAID` | Contractual response and resolution SLA commitments | 5 |
+| 6 | **`BreakdownLogs`** | `BreakdownID` | Equipment failure events, triage, response times, and state | 5 |
