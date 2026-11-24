@@ -224,3 +224,10 @@ Vendors (1) ------< (M) VendorSLAs
 VendorSLAs (1) ---< (M) BreakdownLogs
 BreakdownLogs (1) -- (1) MaintenanceJobs
 BreakdownLogs (1) -< (M) EscalationLogs
+MaintenanceJobs (1) < (M) JobSpareParts
+SpareParts (1) ---< (M) JobSpareParts
+MaintenanceJobs (1) < (M) RepairCosts
+Users (1) --------< (M) RepairCosts [as Approver]
+```
+
+All foreign keys enforce referential integrity. Deletions on master reference entities (`Wards`, `Vendors`, `Assets`) are restricted if active breakdown or job history exists, preventing orphaned child records.
