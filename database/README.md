@@ -13,3 +13,18 @@
 - [Issue #5: [TASK-2.1] Microsoft Access Database Schema & Data Dictionary Design](https://github.com/ECE-Group4/CAT2-/issues/5)
 - [Issue #6: [TASK-2.2] Database Normalization Analysis (1NF to 3NF) & Entity-Relationship Diagram (ERD)](https://github.com/ECE-Group4/CAT2-/issues/6)
 - [Issue #7: [TASK-2.3] MS Access SQL Queries, Data Views & Synthetic Demonstration Dataset](https://github.com/ECE-Group4/CAT2-/issues/7)
+
+---
+
+## 1. Directory Structure
+
+```
+database/
+├── schema.sql                   # Complete DDL script creating all 11 relational tables
+├── data_dictionary.md           # Detailed technical data dictionary for all entities & attributes
+├── normalization_analysis.md    # Formal 1NF to 3NF normalization study & anomaly proofs
+├── erd.md                       # Crow's Foot Entity-Relationship Diagram & cardinalities
+├── queries.sql                  # Pre-compiled MS Access SQL reporting queries & views
+├── synthetic_dataset.sql        # Comprehensive realistic demonstration dataset
+└── README.md                    # Database documentation & execution guide (this file)
+```
