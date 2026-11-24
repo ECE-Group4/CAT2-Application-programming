@@ -30,3 +30,19 @@ INSERT INTO Users (UserID, FullName, Username, PasswordHash, Role, ContactEmail,
 -- 3. SEED DATA: Vendors (5 Medical Equipment Suppliers)
 -- =============================================================================
 INSERT INTO Vendors (VendorID, VendorName, ContactPerson, Phone, Email, PhysicalAddress, ContractRef, IsActive) VALUES
+(1, 'Draeger Medical East Africa Ltd', 'Alex Kamau', '+254720100100', 'service.ke@draeger.com', 'Mombasa Road, Apex Business Park, Nairobi', 'KNY-MED-2025-01', TRUE),
+(2, 'Mindray Healthcare Kenya', 'Grace Njoroge', '+254721200200', 'service@mindray.co.ke', 'Westlands Commercial Center, Nairobi', 'KNY-MED-2025-04', TRUE),
+(3, 'Philips Medical Systems Kenya', 'Dennis Omondi', '+254722300300', 'dispatch@philips.co.ke', 'Upper Hill, Landmark Plaza, Nairobi', 'KNY-MED-2025-07', TRUE),
+(4, 'B. Braun Medical East Africa', 'Fatuma Hassan', '+254723400400', 'support@bbraun.co.ke', 'Industrial Area, Commercial Street, Nairobi', 'KNY-MED-2025-09', TRUE),
+(5, 'GE Healthcare Africa', 'Brian Rotich', '+254724500500', 'emea.service@ge.com', 'Gigiri, Courtyard Block B, Nairobi', 'KNY-MED-2025-11', TRUE);
+
+-- =============================================================================
+-- 4. SEED DATA: VendorSLAs (Contractual Service Level Agreements)
+-- =============================================================================
+INSERT INTO VendorSLAs (SLAID, VendorID, SLAName, EquipmentCategory, ResponseHours, ResolutionHours, SLABreachPenaltyRate, EffectiveFrom, EffectiveTo, IsActive) VALUES
+(1, 1, 'Critical Care Ventilator 4-Hour Response SLA', 'Ventilators', 4.0, 24.0, 0.05, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE),
+(2, 2, 'ICU & Emergency Patient Monitor 4-Hour SLA', 'Patient Monitors', 4.0, 18.0, 0.05, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE),
+(3, 3, 'Cardiac Monitor & Diagnostic 8-Hour SLA', 'Patient Monitors', 8.0, 36.0, 0.00, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE),
+(4, 4, 'Infusion Pump Standard 12-Hour SLA', 'Infusion Pumps', 12.0, 48.0, 0.00, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE),
+(5, 5, 'Radiology & X-Ray Specialized 6-Hour SLA', 'X-Ray Units', 6.0, 30.0, 0.08, #2026-01-01 00:00:00#, #2027-12-31 23:59:59#, TRUE);
+
