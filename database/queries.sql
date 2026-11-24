@@ -51,3 +51,21 @@ SELECT
     W.WardName,
     V.VendorName,
     V.ContactPerson AS VendorContact,
+    V.Phone AS VendorEmergencyPhone,
+    B.ReportedAt,
+    B.ResponseDeadline,
+    NOW() AS EscalationCheckTimestamp,
+    ROUND((NOW() - B.ResponseDeadline) * 24, 2) AS OverdueHours,
+    B.Status AS CurrentStatus
+FROM (((BreakdownLogs AS B
+INNER JOIN Assets AS A ON B.AssetID = A.AssetID)
+INNER JOIN Wards AS W ON A.WardID = W.WardID)
+LEFT JOIN VendorSLAs AS S ON B.SLAID = S.SLAID)
+LEFT JOIN Vendors AS V ON S.VendorID = V.VendorID
+WHERE (B.Severity = 'Critical' OR A.Criticality = 'Critical Care')
+  AND B.ResponseAt IS NULL
+  AND NOW() > B.ResponseDeadline
+  AND B.Status <> 'Closed'
+  AND B.BreakdownID NOT IN (SELECT BreakdownID FROM EscalationLogs);
+
+-- =============================================================================
