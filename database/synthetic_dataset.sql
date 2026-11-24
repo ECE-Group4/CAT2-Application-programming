@@ -82,3 +82,15 @@ INSERT INTO Assets (AssetID, AssetCode, EquipmentName, EquipmentCategory, Manufa
 -- =============================================================================
 -- 6. SEED DATA: SpareParts (10 Master Inventory Items)
 -- =============================================================================
+INSERT INTO SpareParts (PartID, PartCode, PartName, EquipmentCategory, Unit, QuantityAvailable, ReorderLevel, UnitCost) VALUES
+(1, 'PRT-VENT-O2', 'Galvanic O2 Sensor Cell & Fuel Module', 'Ventilators', 'Piece', 6, 2, 35000.00),
+(2, 'PRT-VENT-EXP', 'Expiratory Valve Assembly & Diaphragm', 'Ventilators', 'Assembly Kit', 4, 2, 48000.00),
+(3, 'PRT-VENT-FLT', 'HEPA Antibacterial Air Intake Filter Kit', 'Ventilators', 'Kit', 12, 4, 9500.00),
+(4, 'PRT-MON-SPO2', 'Reusable Adult Silicon SpO2 Sensor Clip', 'Patient Monitors', 'Piece', 15, 5, 8500.00),
+(5, 'PRT-MON-ECG', '5-Lead ECG Trunk Cable & Leadwires', 'Patient Monitors', 'Piece', 8, 3, 12000.00),
+(6, 'PRT-MON-BAT', 'Rechargeable Lithium-Ion Battery Pack', 'Patient Monitors', 'Piece', 5, 2, 18500.00),
+(7, 'PRT-PUMP-BAT', 'Internal Backup Battery 12V 2.2Ah', 'Infusion Pumps', 'Piece', 7, 3, 7500.00),
+(8, 'PRT-PUMP-PRS', 'Upstream Occlusion Pressure Sensor', 'Infusion Pumps', 'Piece', 3, 2, 22000.00),
+(9, 'PRT-XRAY-TUB', 'High-Voltage X-Ray Generator Anode Tube', 'X-Ray Units', 'Piece', 1, 1, 450000.00),
+(10, 'PRT-XRAY-COL', 'Motorized Manual Radiographic Collimator', 'X-Ray Units', 'Piece', 2, 1, 180000.00);
+
