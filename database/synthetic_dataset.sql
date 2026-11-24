@@ -130,3 +130,18 @@ INSERT INTO JobSpareParts (JobPartID, JobID, PartID, QuantityUsed, UnitCostAtUse
 (2, 1, 3, 1, 9500.00),  -- HEPA Filter for Ventilator
 (3, 2, 5, 1, 12000.00); -- ECG Cable for Patient Monitor
 
+-- =============================================================================
+-- 10. SEED DATA: RepairCosts (Financial Accounting Entries)
+-- =============================================================================
+INSERT INTO RepairCosts (CostID, JobID, CostType, Description, Amount, RecordedAt, RecordedByUserID) VALUES
+(1, 1, 'Internal Labor', '5.75 Engineering Labor Hours @ KES 1,500/hr', 8625.00, #2026-11-10 16:35:00#, 1),
+(2, 1, 'Spare Parts', 'Expiratory Valve Assembly + HEPA Filter Kit', 57500.00, #2026-11-10 16:36:00#, 1),
+(3, 1, 'External Vendor Fee', 'Draeger On-Site Calibration & Safety Certification Fee', 25000.00, #2026-11-10 16:40:00#, 1),
+(4, 2, 'Internal Labor', '2.25 Engineering Labor Hours @ KES 1,500/hr', 3375.00, #2026-11-12 17:50:00#, 2),
+(5, 2, 'Spare Parts', '5-Lead ECG Trunk Cable Replacement', 12000.00, #2026-11-12 17:52:00#, 2);
+
+-- =============================================================================
+-- 11. SEED DATA: EscalationLogs (SLA Breach Audit for Incident 3)
+-- =============================================================================
+INSERT INTO EscalationLogs (EscalationID, BreakdownID, EscalatedAt, EscalationLevel, Reason, NotifiedTo, NotificationStatus) VALUES
+(1, 3, DATEADD('h', -2, NOW()), 'Level-1 Executive Alert', '4-Hour Critical Response Window Exceeded: Surgical Ventilator Unattended', 'Biomedical Director, Hospital Medical Superintendent', 'DISPATCHED');
