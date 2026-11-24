@@ -130,3 +130,21 @@ LEFT JOIN (
 ) AS VendorSub ON J.JobID = VendorSub.JobID;
 
 -- =============================================================================
+-- 5. QUERY: qry_VendorSLACompliance
+-- Description: Audits vendor compliance against contracted response windows.
+-- =============================================================================
+SELECT 
+    V.VendorName,
+    V.ContactPerson,
+    COUNT(B.BreakdownID) AS TotalDispatchedIncidents,
+    SUM(IIF(B.ResponseAt IS NOT NULL AND B.ResponseAt <= B.ResponseDeadline, 1, 0)) AS CompliantResponses,
+    SUM(IIF(B.ResponseAt IS NULL OR B.ResponseAt > B.ResponseDeadline, 1, 0)) AS BreachedResponses,
+    ROUND(
+        (SUM(IIF(B.ResponseAt IS NOT NULL AND B.ResponseAt <= B.ResponseDeadline, 1, 0)) / COUNT(B.BreakdownID)) * 100, 
+        1
+    ) AS CompliancePercentage,
+    ROUND(AVG(ROUND((NZ(B.ResponseAt, NOW()) - B.ReportedAt) * 24, 2)), 2) AS AvgResponseHours
+FROM (Vendors AS V
+INNER JOIN VendorSLAs AS S ON V.VendorID = S.VendorID)
+INNER JOIN BreakdownLogs AS B ON S.SLAID = B.SLAID
+GROUP BY V.VendorName, V.ContactPerson;
