@@ -44,3 +44,21 @@ def transform_dml(sql: str) -> str:
     return text
 
 def build_sqlite_db():
+    print(f"Creating cross-platform SQLite database at: {SQLITE_DB_PATH}")
+    if os.path.exists(SQLITE_DB_PATH):
+        os.remove(SQLITE_DB_PATH)
+
+    conn = sqlite3.connect(SQLITE_DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON;")
+
+    with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
+        schema_raw = f.read()
+
+    schema_sql = transform_ddl(schema_raw)
+    
+    # Execute DDL statements
+    statements = [stmt.strip() for stmt in schema_sql.split(";") if stmt.strip()]
+    for stmt in statements:
+        if not stmt:
+            continue
