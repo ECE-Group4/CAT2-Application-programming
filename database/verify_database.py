@@ -27,3 +27,17 @@ def run_qa():
     fk_violations = cursor.fetchall()
     if fk_violations:
         print(f"[FAIL] Foreign key integrity violations found: {fk_violations}")
+        sys.exit(1)
+    else:
+        print("[PASS] Foreign Key Integrity Check (0 violations)")
+
+    # 1. Total Assets and Status Breakdown
+    cursor.execute("""
+        SELECT AssetStatus, COUNT(*) 
+        FROM Assets 
+        GROUP BY AssetStatus
+    """)
+    status_counts = dict(cursor.fetchall())
+    print("\n[QA Check 1] Asset Status Distribution:")
+    for status, count in status_counts.items():
+        print(f"  - {status:20}: {count} units")
