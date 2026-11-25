@@ -62,3 +62,21 @@ def build_sqlite_db():
     for stmt in statements:
         if not stmt:
             continue
+        try:
+            cursor.execute(stmt)
+        except Exception as e:
+            if not stmt.upper().startswith("DROP"):
+                print(f"Error executing DDL statement:\n{stmt}\nError: {e}")
+                raise
+
+    print("Schema created successfully.")
+
+    with open(DATASET_PATH, "r", encoding="utf-8") as f:
+        dataset_raw = f.read()
+
+    dataset_sql = transform_dml(dataset_raw)
+    dml_statements = [stmt.strip() for stmt in dataset_sql.split(";") if stmt.strip()]
+    
+    inserted = 0
+    for stmt in dml_statements:
+        clean = stmt.strip()
