@@ -98,3 +98,14 @@ def build_sqlite_db():
         "BreakdownLogs", "MaintenanceJobs", "SpareParts",
         "JobSpareParts", "RepairCosts", "EscalationLogs"
     ]
+    print("\n--- Verification Record Counts ---")
+    for tbl in tables:
+        cursor.execute(f"SELECT COUNT(*) FROM {tbl}")
+        cnt = cursor.fetchone()[0]
+        print(f"  {tbl:20}: {cnt} rows")
+
+    conn.close()
+    print(f"\nDatabase successfully generated: {SQLITE_DB_PATH} ({os.path.getsize(SQLITE_DB_PATH)} bytes)")
+
+if __name__ == "__main__":
+    build_sqlite_db()
