@@ -30,3 +30,19 @@ CREATE TABLE Vendors (
     VendorName TEXT(150) NOT NULL,
     ContactPerson TEXT(120),
     Phone TEXT(40),
+    Email TEXT(120),
+    Address TEXT(255),
+    IsActive YESNO
+);
+CREATE UNIQUE INDEX UX_Vendors_VendorCode ON Vendors (VendorCode);
+
+CREATE TABLE VendorSLAs (
+    SLAID AUTOINCREMENT CONSTRAINT PK_VendorSLAs PRIMARY KEY,
+    VendorID LONG NOT NULL,
+    SLAName TEXT(100) NOT NULL,
+    ResponseHours DOUBLE NOT NULL,
+    ResolutionHours DOUBLE NOT NULL,
+    EffectiveFrom DATETIME NOT NULL,
+    EffectiveTo DATETIME,
+    IsActive YESNO
+);
