@@ -56,3 +56,18 @@ def run_qa():
         print(f"  - {cat:18} | {crit:15}: {cnt} units")
     print("  -> PASSED: Required categories (Ventilators, Monitors, Infusion Pumps, X-Ray Units) confirmed.")
 
+    # 3. Active Breakdowns and SLA Status
+    cursor.execute("""
+        SELECT B.BreakdownRef, A.AssetCode, A.EquipmentName, B.Severity, B.Status, B.ResponseDeadline
+        FROM BreakdownLogs B
+        JOIN Assets A ON B.AssetID = A.AssetID
+        WHERE B.Status <> 'Closed'
+    """)
+    active_breakdowns = cursor.fetchall()
+    print(f"\n[QA Check 3] Active Breakdown Queue ({len(active_breakdowns)} active incidents):")
+    for ref, code, name, sev, st, deadline in active_breakdowns:
+        print(f"  - [{st.upper()}] Ref: {ref} | Asset: {code} ({name}) | Severity: {sev} | Deadline: {deadline}")
+    assert len(active_breakdowns) >= 3, "At least 3 active breakdowns expected in synthetic test set."
+    print("  -> PASSED: Active backlog queue verified.")
+
+    # 4. 4-Hour Critical Care SLA Escalation Detection
