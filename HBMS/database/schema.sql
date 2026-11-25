@@ -114,3 +114,21 @@ CREATE TABLE JobSpareParts (
     PartID LONG NOT NULL,
     QuantityUsed LONG NOT NULL,
     UnitCostAtUse CURRENCY NOT NULL,
+    UsedAt DATETIME NOT NULL
+);
+
+CREATE TABLE RepairCosts (
+    CostID AUTOINCREMENT CONSTRAINT PK_RepairCosts PRIMARY KEY,
+    JobID LONG NOT NULL,
+    CostType TEXT(30) NOT NULL,
+    Description TEXT(255),
+    Amount CURRENCY NOT NULL,
+    RecordedAt DATETIME NOT NULL,
+    RecordedByUserID LONG NOT NULL
+);
+
+CREATE TABLE EscalationLogs (
+    EscalationID AUTOINCREMENT CONSTRAINT PK_EscalationLogs PRIMARY KEY,
+    BreakdownID LONG NOT NULL,
+    EscalatedAt DATETIME NOT NULL,
+    EscalationLevel TEXT(30) NOT NULL,
