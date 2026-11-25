@@ -29,3 +29,18 @@ if (-not $hasAce) {
     }
   }
   if (-not (Test-OleDbProvider 'Microsoft.Jet.OLEDB.4.0')) {
+    throw 'Neither Microsoft.ACE.OLEDB.12.0 nor Microsoft.Jet.OLEDB.4.0 is available on this system.'
+  }
+  $DatabasePath = [System.IO.Path]::ChangeExtension($DatabasePath, '.mdb')
+  $useJet = $true
+} else {
+  $useJet = ($DatabasePath -match '\.mdb$')
+}
+
+if (Test-Path $DatabasePath) {
+  if (-not $Force) { throw "Database already exists: $DatabasePath. Use -Force to replace it." }
+  Remove-Item $DatabasePath -Force
+}
+
+$catalog = New-Object -ComObject ADOX.Catalog
+$conn = New-Object -ComObject ADODB.Connection
