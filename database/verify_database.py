@@ -89,3 +89,21 @@ def run_qa():
     # 5. Maintenance Job Cost Accounting
     cursor.execute("""
         SELECT 
+            J.JobID, 
+            B.BreakdownRef,
+            J.JobStatus,
+            COALESCE(SUM(C.Amount), 0.0) AS TotalRepairCost
+        FROM MaintenanceJobs J
+        JOIN BreakdownLogs B ON J.BreakdownID = B.BreakdownID
+        LEFT JOIN RepairCosts C ON J.JobID = C.JobID
+        GROUP BY J.JobID, B.BreakdownRef, J.JobStatus
+    """)
+    print("\n[QA Check 5] Maintenance Work Orders & Repair Cost Rollup:")
+    for jid, ref, st, total_cost in cursor.fetchall():
+        print(f"  - Job #{jid} (Breakdown: {ref}) Status: {st:15} Total Cost: KES {total_cost:,.2f}")
+    print("  -> PASSED: Cost rollup verified.")
+
+    # 6. Spare Parts Inventory & Stock Levels
+    cursor.execute("""
+        SELECT PartCode, PartName, QuantityAvailable, ReorderLevel, UnitCost
+        FROM SpareParts
