@@ -150,3 +150,19 @@ CREATE TABLE AuditLogs (
 CREATE TABLE ImportedAlerts (
     ImportedAlertID AUTOINCREMENT CONSTRAINT PK_ImportedAlerts PRIMARY KEY,
     MessageID TEXT(36) NOT NULL,
+    BreakdownID LONG,
+    ImportedAt DATETIME NOT NULL,
+    ImportStatus TEXT(20) NOT NULL,
+    ErrorText MEMO
+);
+CREATE UNIQUE INDEX UX_ImportedAlerts_MessageID ON ImportedAlerts (MessageID);
+
+CREATE TABLE NotificationLogs (
+    NotificationID AUTOINCREMENT CONSTRAINT PK_NotificationLogs PRIMARY KEY,
+    BreakdownID LONG,
+    Channel TEXT(30),
+    Destination TEXT(150),
+    SentAt DATETIME,
+    DeliveryStatus TEXT(30),
+    ResponseText MEMO
+);
