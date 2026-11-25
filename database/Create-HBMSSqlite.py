@@ -80,3 +80,21 @@ def build_sqlite_db():
     inserted = 0
     for stmt in dml_statements:
         clean = stmt.strip()
+        if not clean:
+            continue
+        try:
+            cursor.execute(stmt)
+            inserted += 1
+        except Exception as e:
+            print(f"Error executing DML statement:\n{stmt}\nError: {e}")
+            raise
+
+    conn.commit()
+    print(f"Dataset loaded: {inserted} insert batches executed.")
+
+    # Verification counts
+    tables = [
+        "Users", "Wards", "Assets", "Vendors", "VendorSLAs",
+        "BreakdownLogs", "MaintenanceJobs", "SpareParts",
+        "JobSpareParts", "RepairCosts", "EscalationLogs"
+    ]
