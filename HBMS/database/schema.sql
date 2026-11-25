@@ -78,3 +78,21 @@ CREATE TABLE Breakdowns (
     ResponseByUserID LONG,
     Status TEXT(30) NOT NULL,
     ClosedAt DATETIME,
+    CancelReason MEMO
+);
+CREATE UNIQUE INDEX UX_Breakdowns_Ref ON Breakdowns (BreakdownRef);
+CREATE INDEX IX_Breakdowns_Queue ON Breakdowns (Status, Severity, ReportedAt);
+
+CREATE TABLE MaintenanceJobs (
+    JobID AUTOINCREMENT CONSTRAINT PK_MaintenanceJobs PRIMARY KEY,
+    BreakdownID LONG NOT NULL,
+    EngineerUserID LONG,
+    AssignedAt DATETIME,
+    StartedAt DATETIME,
+    CompletedAt DATETIME,
+    Diagnosis MEMO,
+    WorkPerformed MEMO,
+    VerificationNotes MEMO,
+    JobStatus TEXT(30) NOT NULL
+);
+
