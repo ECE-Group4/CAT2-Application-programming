@@ -96,3 +96,21 @@ CREATE TABLE MaintenanceJobs (
     JobStatus TEXT(30) NOT NULL
 );
 
+CREATE TABLE SpareParts (
+    PartID AUTOINCREMENT CONSTRAINT PK_SpareParts PRIMARY KEY,
+    PartCode TEXT(40) NOT NULL,
+    PartName TEXT(120) NOT NULL,
+    UnitName TEXT(30),
+    QuantityAvailable LONG NOT NULL,
+    ReorderLevel LONG NOT NULL,
+    UnitCost CURRENCY NOT NULL,
+    IsActive YESNO
+);
+CREATE UNIQUE INDEX UX_SpareParts_Code ON SpareParts (PartCode);
+
+CREATE TABLE JobSpareParts (
+    JobPartID AUTOINCREMENT CONSTRAINT PK_JobSpareParts PRIMARY KEY,
+    JobID LONG NOT NULL,
+    PartID LONG NOT NULL,
+    QuantityUsed LONG NOT NULL,
+    UnitCostAtUse CURRENCY NOT NULL,
