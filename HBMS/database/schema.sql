@@ -62,3 +62,19 @@ CREATE TABLE Assets (
     VendorID LONG
 );
 CREATE UNIQUE INDEX UX_Assets_AssetCode ON Assets (AssetCode);
+
+CREATE TABLE Breakdowns (
+    BreakdownID AUTOINCREMENT CONSTRAINT PK_Breakdowns PRIMARY KEY,
+    BreakdownRef TEXT(30) NOT NULL,
+    AssetID LONG NOT NULL,
+    ReportedByUserID LONG NOT NULL,
+    SLAID LONG,
+    ReportedAt DATETIME NOT NULL,
+    Severity TEXT(20) NOT NULL,
+    Description MEMO NOT NULL,
+    ResponseDeadline DATETIME NOT NULL,
+    ResolutionDeadline DATETIME,
+    ResponseAt DATETIME,
+    ResponseByUserID LONG,
+    Status TEXT(30) NOT NULL,
+    ClosedAt DATETIME,
