@@ -14,3 +14,19 @@ CREATE TABLE Wards (
 CREATE UNIQUE INDEX UX_Wards_WardCode ON Wards (WardCode);
 
 CREATE TABLE Users (
+    UserID AUTOINCREMENT CONSTRAINT PK_Users PRIMARY KEY,
+    FullName TEXT(120) NOT NULL,
+    Username TEXT(60) NOT NULL,
+    PasswordHash TEXT(255) NOT NULL,
+    RoleName TEXT(30) NOT NULL,
+    IsActive YESNO,
+    CreatedAt DATETIME
+);
+CREATE UNIQUE INDEX UX_Users_Username ON Users (Username);
+
+CREATE TABLE Vendors (
+    VendorID AUTOINCREMENT CONSTRAINT PK_Vendors PRIMARY KEY,
+    VendorCode TEXT(30) NOT NULL,
+    VendorName TEXT(150) NOT NULL,
+    ContactPerson TEXT(120),
+    Phone TEXT(40),
