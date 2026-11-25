@@ -71,3 +71,21 @@ def run_qa():
     print("  -> PASSED: Active backlog queue verified.")
 
     # 4. 4-Hour Critical Care SLA Escalation Detection
+    cursor.execute("""
+        SELECT B.BreakdownRef, A.AssetCode, B.Severity, B.ReportedAt, B.ResponseDeadline, B.Status
+        FROM BreakdownLogs B
+        JOIN Assets A ON B.AssetID = A.AssetID
+        WHERE (B.Severity = 'Critical' OR A.Criticality = 'Critical Care')
+          AND B.ResponseAt IS NULL
+          AND B.Status IN ('Pending', 'ESCALATED')
+    """)
+    overdue_critical = cursor.fetchall()
+    print(f"\n[QA Check 4] 4-Hour Critical Care SLA Escalation Detection:")
+    for ref, code, sev, reported, deadline, st in overdue_critical:
+        print(f"  - Alert Triggered: Incident {ref} ({code}) Severity: {sev} | Reported: {reported} | Deadline: {deadline} | Status: {st}")
+    assert len(overdue_critical) >= 1, "Expected overdue critical care incident (BRK-2026-003)."
+    print("  -> PASSED: Automated 4-Hour SLA breach identified.")
+
+    # 5. Maintenance Job Cost Accounting
+    cursor.execute("""
+        SELECT 
