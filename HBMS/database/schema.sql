@@ -132,3 +132,21 @@ CREATE TABLE EscalationLogs (
     BreakdownID LONG NOT NULL,
     EscalatedAt DATETIME NOT NULL,
     EscalationLevel TEXT(30) NOT NULL,
+    Reason MEMO,
+    NotifiedTo TEXT(255),
+    NotificationStatus TEXT(30)
+);
+
+CREATE TABLE AuditLogs (
+    AuditID AUTOINCREMENT CONSTRAINT PK_AuditLogs PRIMARY KEY,
+    UserID LONG,
+    EntityName TEXT(50) NOT NULL,
+    EntityID LONG,
+    ActionName TEXT(50) NOT NULL,
+    Details MEMO,
+    OccurredAt DATETIME NOT NULL
+);
+
+CREATE TABLE ImportedAlerts (
+    ImportedAlertID AUTOINCREMENT CONSTRAINT PK_ImportedAlerts PRIMARY KEY,
+    MessageID TEXT(36) NOT NULL,
