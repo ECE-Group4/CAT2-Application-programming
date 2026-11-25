@@ -28,3 +28,19 @@ def transform_ddl(sql: str) -> str:
     text = re.sub(r'\bDEFAULT\s+FALSE\b', 'DEFAULT 0', text, flags=re.IGNORECASE)
     return text
 
+def transform_dml(sql: str) -> str:
+    text = re.sub(r'--[^\n]*', '', sql)
+    # Convert Access #YYYY-MM-DD HH:MM:SS# or #YYYY-MM-DD# to 'YYYY-MM-DD...'
+    text = re.sub(r'#(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2}:\d{2})?)#', r"'\1'", text)
+    # Convert DATEADD('h', N, NOW()) -> datetime('now', 'N hours')
+    text = re.sub(r"DATEADD\('h',\s*(-?\d+),\s*NOW\(\)\)", r"datetime('now', '\1 hours')", text, flags=re.IGNORECASE)
+    # Convert DATEADD('n', N, NOW()) -> datetime('now', 'N minutes')
+    text = re.sub(r"DATEADD\('n',\s*(-?\d+),\s*NOW\(\)\)", r"datetime('now', '\1 minutes')", text, flags=re.IGNORECASE)
+    # Convert standalone NOW() -> datetime('now')
+    text = re.sub(r"\bNOW\(\)", "datetime('now')", text, flags=re.IGNORECASE)
+    # Convert TRUE/FALSE to 1/0
+    text = re.sub(r'\bTRUE\b', '1', text, flags=re.IGNORECASE)
+    text = re.sub(r'\bFALSE\b', '0', text, flags=re.IGNORECASE)
+    return text
+
+def build_sqlite_db():
