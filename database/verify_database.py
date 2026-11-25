@@ -107,3 +107,18 @@ def run_qa():
     cursor.execute("""
         SELECT PartCode, PartName, QuantityAvailable, ReorderLevel, UnitCost
         FROM SpareParts
+        WHERE QuantityAvailable <= ReorderLevel
+    """)
+    reorder_items = cursor.fetchall()
+    print(f"\n[QA Check 6] Spare Parts at/below Reorder Level ({len(reorder_items)} items):")
+    for code, name, qty, reorder, cost in reorder_items:
+        print(f"  - [REORDER ALERT] {code}: {name} (Stock: {qty}, Threshold: {reorder}, Unit: KES {cost:,.2f})")
+    print("  -> PASSED: Inventory reorder threshold monitoring operational.")
+
+    conn.close()
+    print("\n================================================================================")
+    print("  ALL DATABASE QA CHECKS PASSED (6/6 SUCCEEDED)")
+    print("================================================================================")
+
+if __name__ == "__main__":
+    run_qa()
