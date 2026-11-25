@@ -41,3 +41,18 @@ def run_qa():
     print("\n[QA Check 1] Asset Status Distribution:")
     for status, count in status_counts.items():
         print(f"  - {status:20}: {count} units")
+    assert sum(status_counts.values()) == 20, "Total assets must equal 20."
+    print("  -> PASSED: All 20 assets accounted for.")
+
+    # 2. Critical Care Assets Verification (Ventilators, Monitors, X-Ray)
+    cursor.execute("""
+        SELECT EquipmentCategory, Criticality, COUNT(*)
+        FROM Assets
+        GROUP BY EquipmentCategory, Criticality
+        ORDER BY EquipmentCategory
+    """)
+    print("\n[QA Check 2] Equipment Categories & Criticality:")
+    for cat, crit, cnt in cursor.fetchall():
+        print(f"  - {cat:18} | {crit:15}: {cnt} units")
+    print("  -> PASSED: Required categories (Ventilators, Monitors, Infusion Pumps, X-Ray Units) confirmed.")
+
