@@ -46,3 +46,19 @@ CREATE TABLE VendorSLAs (
     EffectiveTo DATETIME,
     IsActive YESNO
 );
+
+CREATE TABLE Assets (
+    AssetID AUTOINCREMENT CONSTRAINT PK_Assets PRIMARY KEY,
+    AssetCode TEXT(40) NOT NULL,
+    EquipmentName TEXT(120) NOT NULL,
+    EquipmentCategory TEXT(80),
+    Manufacturer TEXT(100),
+    Model TEXT(100),
+    SerialNumber TEXT(100),
+    WardID LONG NOT NULL,
+    Criticality TEXT(20) NOT NULL,
+    AssetStatus TEXT(30) NOT NULL,
+    DateCommissioned DATETIME,
+    VendorID LONG
+);
+CREATE UNIQUE INDEX UX_Assets_AssetCode ON Assets (AssetCode);
