@@ -212,3 +212,8 @@ Public Function CalculateJobTotalCost(ByVal lngJobID As Long) As Currency
     End If
 
     Set db = Nothing
+    Exit Function
+
+ErrHandler:
+    CalculateJobTotalCost = 0
+End Function
