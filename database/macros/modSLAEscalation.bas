@@ -15,3 +15,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
     On Error GoTo ErrHandler
 
     Dim db As DAO.Database
+    Dim rs As DAO.Recordset
+    Dim strSQL As String
+    Dim lngEscalatedCount As Long
+    Dim strAlertSummary As String
+    Dim lngBreakdownID As Long
+    Dim strBreakdownRef As String
+    Dim strAssetCode As String
+    Dim strEquipName As String
+    Dim strWardName As String
+    Dim dtmDeadline As Date
+    Dim dblOverdueHours As Double
+    Dim qdfInsEsc As DAO.QueryDef
+    Dim qdfUpdBrk As DAO.QueryDef
+
+    Set db = CurrentDb
+    lngEscalatedCount = 0
+    strAlertSummary = ""
