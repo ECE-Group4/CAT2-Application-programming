@@ -114,3 +114,15 @@ try {
     # 5 Biomedical Vendors
     "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-001','Draeger Medical East Africa Ltd','Alex Kamau','+254720100100','service.ke@draeger.invalid',True)",
     "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-002','Mindray Healthcare Kenya','Grace Njoroge','+254721200200','service@mindray.invalid',True)",
+    "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-003','Philips Medical Systems Kenya','Dennis Omondi','+254722300300','dispatch@philips.invalid',True)",
+    "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-004','B. Braun Medical East Africa','Fatuma Hassan','+254723400400','support@bbraun.invalid',True)",
+    "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-005','GE Healthcare Africa','Brian Rotich','+254724500500','emea.service@ge.invalid',True)",
+
+    # 5 Vendor SLAs
+    "INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (1,'Critical Care 4-Hour Response SLA',4,24,Date(),True)",
+    "INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (2,'ICU & ER Monitor 4-Hour SLA',4,18,Date(),True)",
+    "INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (3,'Cardiac & Diagnostic 8-Hour SLA',8,36,Date(),True)",
+    "INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (4,'Infusion Pump Standard 12-Hour SLA',12,48,Date(),True)",
+    "INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (5,'Radiology Specialized 6-Hour SLA',6,30,Date(),True)",
+
+    # 20 Biomedical Assets across 4 required categories (17 OPERATIONAL, 3 UNDER_MAINTENANCE)
