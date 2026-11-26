@@ -96,3 +96,21 @@ try {
   }
 
   $defaultHash = New-Pbkdf2Hash 'ChangeMe123!'
+
+  $seed = @(
+    # 5 Clinical Wards
+    "INSERT INTO Wards (WardCode,WardName,DepartmentName,LocationDescription,IsActive) VALUES ('ICU','Intensive Care Unit','Critical Care','Block A, Level 2, Wing North',True)",
+    "INSERT INTO Wards (WardCode,WardName,DepartmentName,LocationDescription,IsActive) VALUES ('ER','Emergency','Emergency Medicine','Block A, Ground Floor, East',True)",
+    "INSERT INTO Wards (WardCode,WardName,DepartmentName,LocationDescription,IsActive) VALUES ('RAD','Radiology','Imaging','Block B, Ground Floor, West',True)",
+    "INSERT INTO Wards (WardCode,WardName,DepartmentName,LocationDescription,IsActive) VALUES ('THEATRE','Operating Theatre','Surgical Services','Block C, Level 1, Suite 3',True)",
+    "INSERT INTO Wards (WardCode,WardName,DepartmentName,LocationDescription,IsActive) VALUES ('GEN','General Ward','Inpatient Services','Block D, Level 1',True)",
+
+    # 4 Staff Users (Default initial credential: admin / ChangeMe123!)
+    "INSERT INTO Users (FullName,Username,PasswordHash,RoleName,IsActive,CreatedAt) VALUES ('HBMS Administrator','admin','$defaultHash','ADMIN',True,Now())",
+    "INSERT INTO Users (FullName,Username,PasswordHash,RoleName,IsActive,CreatedAt) VALUES ('Eng. David Kiprono','dkiprono','$defaultHash','ENGINEER',True,Now())",
+    "INSERT INTO Users (FullName,Username,PasswordHash,RoleName,IsActive,CreatedAt) VALUES ('Eng. Mercy Wambui','mwambui','$defaultHash','ENGINEER',True,Now())",
+    "INSERT INTO Users (FullName,Username,PasswordHash,RoleName,IsActive,CreatedAt) VALUES ('Sr. Beatrice Achieng','bachieng','$defaultHash','WARD_REPORTER',True,Now())",
+
+    # 5 Biomedical Vendors
+    "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-001','Draeger Medical East Africa Ltd','Alex Kamau','+254720100100','service.ke@draeger.invalid',True)",
+    "INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES ('VND-002','Mindray Healthcare Kenya','Grace Njoroge','+254721200200','service@mindray.invalid',True)",
