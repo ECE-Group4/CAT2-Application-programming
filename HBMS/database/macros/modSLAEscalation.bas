@@ -51,3 +51,21 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
         "SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, " & _
         "       W.WardName, B.ReportedAt, B.ResponseDeadline " & _
         "FROM (Breakdowns AS B " & _
+        "INNER JOIN Assets AS A ON B.AssetID = A.AssetID) " & _
+        "INNER JOIN Wards AS W ON A.WardID = W.WardID " & _
+        "WHERE A.Criticality = 'CRITICAL_CARE' " & _
+        "  AND B.ResponseAt IS NULL " & _
+        "  AND B.ResponseDeadline < Now() " & _
+        "  AND B.Status NOT IN ('Closed', 'Cancelled') " & _
+        "  AND NOT EXISTS (" & _
+        "      SELECT E.EscalationID FROM EscalationLogs AS E " & _
+        "      WHERE E.BreakdownID = B.BreakdownID " & _
+        "        AND E.EscalationLevel = 'FOUR_HOUR_RESPONSE'" & _
+        "  ) " & _
+        "ORDER BY B.ResponseDeadline ASC;"
+
+    Set rs = db.OpenRecordset(strSQL, dbOpenSnapshot)
+
+    Do While Not rs.EOF
+        lngBreakdownID = rs!BreakdownID
+        strBreakdownRef = Nz(rs!BreakdownRef, "")
