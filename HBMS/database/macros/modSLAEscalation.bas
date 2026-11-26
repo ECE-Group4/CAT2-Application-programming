@@ -176,3 +176,21 @@ ErrHandler:
     If Not rs Is Nothing Then rs.Close
     CheckLowStockSpareParts = -1
 End Function
+
+Public Function CalculateJobTotalCost(ByVal lngJobID As Long) As Currency
+    On Error GoTo ErrHandler
+
+    Dim db As DAO.Database
+    Dim rs As DAO.Recordset
+    Dim curParts As Currency
+    Dim curRecordedCosts As Currency
+    Dim qdf As DAO.QueryDef
+
+    Set db = CurrentDb
+
+    Set qdf = db.CreateQueryDef("", _
+        "PARAMETERS pJobID Long; " & _
+        "SELECT Nz(Sum(Amount), 0) AS TotalRecorded FROM RepairCosts WHERE JobID = [pJobID];")
+    qdf.Parameters("pJobID") = lngJobID
+    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+    curRecordedCosts = CCur(Nz(rs!TotalRecorded, 0))
