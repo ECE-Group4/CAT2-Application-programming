@@ -60,3 +60,21 @@ try {
     $conn.Execute($statement.Trim()) | Out-Null
   }
 
+  # Referential integrity declared separately so Access creates all tables first.
+  $relations = @(
+    'ALTER TABLE Assets ADD CONSTRAINT FK_Assets_Wards FOREIGN KEY (WardID) REFERENCES Wards (WardID)',
+    'ALTER TABLE Assets ADD CONSTRAINT FK_Assets_Vendors FOREIGN KEY (VendorID) REFERENCES Vendors (VendorID)',
+    'ALTER TABLE VendorSLAs ADD CONSTRAINT FK_VendorSLAs_Vendors FOREIGN KEY (VendorID) REFERENCES Vendors (VendorID)',
+    'ALTER TABLE Breakdowns ADD CONSTRAINT FK_Breakdowns_Assets FOREIGN KEY (AssetID) REFERENCES Assets (AssetID)',
+    'ALTER TABLE Breakdowns ADD CONSTRAINT FK_Breakdowns_Users FOREIGN KEY (ReportedByUserID) REFERENCES Users (UserID)',
+    'ALTER TABLE Breakdowns ADD CONSTRAINT FK_Breakdowns_ResponseUsers FOREIGN KEY (ResponseByUserID) REFERENCES Users (UserID)',
+    'ALTER TABLE Breakdowns ADD CONSTRAINT FK_Breakdowns_SLA FOREIGN KEY (SLAID) REFERENCES VendorSLAs (SLAID)',
+    'ALTER TABLE MaintenanceJobs ADD CONSTRAINT FK_Jobs_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES Breakdowns (BreakdownID)',
+    'ALTER TABLE JobSpareParts ADD CONSTRAINT FK_JobParts_Jobs FOREIGN KEY (JobID) REFERENCES MaintenanceJobs (JobID)',
+    'ALTER TABLE JobSpareParts ADD CONSTRAINT FK_JobParts_Parts FOREIGN KEY (PartID) REFERENCES SpareParts (PartID)',
+    'ALTER TABLE RepairCosts ADD CONSTRAINT FK_Costs_Jobs FOREIGN KEY (JobID) REFERENCES MaintenanceJobs (JobID)',
+    'ALTER TABLE RepairCosts ADD CONSTRAINT FK_Costs_Users FOREIGN KEY (RecordedByUserID) REFERENCES Users (UserID)',
+    'ALTER TABLE MaintenanceJobs ADD CONSTRAINT FK_Jobs_Users FOREIGN KEY (EngineerUserID) REFERENCES Users (UserID)',
+    'ALTER TABLE AuditLogs ADD CONSTRAINT FK_Audit_Users FOREIGN KEY (UserID) REFERENCES Users (UserID)',
+    'ALTER TABLE EscalationLogs ADD CONSTRAINT FK_Escalations_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES Breakdowns (BreakdownID)',
+    'ALTER TABLE ImportedAlerts ADD CONSTRAINT FK_ImportedAlerts_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES Breakdowns (BreakdownID)'
