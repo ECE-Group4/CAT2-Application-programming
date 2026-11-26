@@ -86,3 +86,21 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
         qdfInsEsc.Parameters("pEscalatedAt") = Now()
         qdfInsEsc.Parameters("pLevel") = "FOUR_HOUR_RESPONSE"
         qdfInsEsc.Parameters("pReason") = "Critical-care 4-hour response window exceeded by " & Format(dblOverdueHours, "0.00") & " hrs without recorded response."
+        qdfInsEsc.Parameters("pNotifiedTo") = "Biomedical Supervisor; Hospital Medical Superintendent"
+        qdfInsEsc.Parameters("pStatus") = "DISPLAYED"
+        qdfInsEsc.Execute dbFailOnError
+        qdfInsEsc.Close
+
+        ' Record corresponding audit event in AuditLogs
+        Set qdfInsAudit = db.CreateQueryDef("", _
+            "PARAMETERS pEntity Text(50), pEntityID Long, pAction Text(50), pDetails Memo, pOccurred DateTime; " & _
+            "INSERT INTO AuditLogs (EntityName, EntityID, ActionName, Details, OccurredAt) " & _
+            "VALUES ([pEntity], [pEntityID], [pAction], [pDetails], [pOccurred]);")
+        qdfInsAudit.Parameters("pEntity") = "Breakdown"
+        qdfInsAudit.Parameters("pEntityID") = lngBreakdownID
+        qdfInsAudit.Parameters("pAction") = "AUTO_ESCALATE_4H"
+        qdfInsAudit.Parameters("pDetails") = strBreakdownRef & " (" & strAssetCode & ") exceeded 4-hour critical-care SLA."
+        qdfInsAudit.Parameters("pOccurred") = Now()
+        qdfInsAudit.Execute dbFailOnError
+        qdfInsAudit.Close
+
