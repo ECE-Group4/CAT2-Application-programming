@@ -69,3 +69,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
     Do While Not rs.EOF
         lngBreakdownID = rs!BreakdownID
         strBreakdownRef = Nz(rs!BreakdownRef, "")
+        strAssetCode = Nz(rs!AssetCode, "")
+        strEquipName = Nz(rs!EquipmentName, "")
+        strWardName = Nz(rs!WardName, "")
+        dtmReportedAt = rs!ReportedAt
+        dtmDeadline = rs!ResponseDeadline
+        dblOverdueHours = Round((Now() - dtmDeadline) * 24#, 2)
+
+        ' Insert immutable 4-hour SLA breach record into EscalationLogs (parameterized)
+        Set qdfInsEsc = db.CreateQueryDef("", _
+            "PARAMETERS pBreakdownID Long, pEscalatedAt DateTime, pLevel Text(30), " & _
+            "pReason Memo, pNotifiedTo Text(255), pStatus Text(30); " & _
+            "INSERT INTO EscalationLogs (BreakdownID, EscalatedAt, EscalationLevel, Reason, NotifiedTo, NotificationStatus) " & _
+            "VALUES ([pBreakdownID], [pEscalatedAt], [pLevel], [pReason], [pNotifiedTo], [pStatus]);")
+        qdfInsEsc.Parameters("pBreakdownID") = lngBreakdownID
+        qdfInsEsc.Parameters("pEscalatedAt") = Now()
+        qdfInsEsc.Parameters("pLevel") = "FOUR_HOUR_RESPONSE"
+        qdfInsEsc.Parameters("pReason") = "Critical-care 4-hour response window exceeded by " & Format(dblOverdueHours, "0.00") & " hrs without recorded response."
