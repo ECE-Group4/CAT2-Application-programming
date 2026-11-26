@@ -33,3 +33,21 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
     Dim lngBreakdownID As Long
     Dim strBreakdownRef As String
     Dim strAssetCode As String
+    Dim strEquipName As String
+    Dim strWardName As String
+    Dim dtmReportedAt As Date
+    Dim dtmDeadline As Date
+    Dim dblOverdueHours As Double
+    Dim qdfInsEsc As DAO.QueryDef
+    Dim qdfInsAudit As DAO.QueryDef
+
+    Set db = CurrentDb
+    lngEscalatedCount = 0
+    strAlertSummary = ""
+
+    ' Identify unacknowledged CRITICAL_CARE equipment breakdowns exceeding the 4-hour response window
+    ' while preventing duplicate escalation entries for (BreakdownID, 'FOUR_HOUR_RESPONSE').
+    strSQL = _
+        "SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, " & _
+        "       W.WardName, B.ReportedAt, B.ResponseDeadline " & _
+        "FROM (Breakdowns AS B " & _
