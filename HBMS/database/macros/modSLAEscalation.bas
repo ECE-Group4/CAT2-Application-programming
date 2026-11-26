@@ -194,3 +194,21 @@ Public Function CalculateJobTotalCost(ByVal lngJobID As Long) As Currency
     qdf.Parameters("pJobID") = lngJobID
     Set rs = qdf.OpenRecordset(dbOpenSnapshot)
     curRecordedCosts = CCur(Nz(rs!TotalRecorded, 0))
+    rs.Close
+    qdf.Close
+
+    If curRecordedCosts > 0 Then
+        CalculateJobTotalCost = curRecordedCosts
+    Else
+        Set qdf = db.CreateQueryDef("", _
+            "PARAMETERS pJobID Long; " & _
+            "SELECT Nz(Sum(QuantityUsed * UnitCostAtUse), 0) AS PartsTotal FROM JobSpareParts WHERE JobID = [pJobID];")
+        qdf.Parameters("pJobID") = lngJobID
+        Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+        curParts = CCur(Nz(rs!PartsTotal, 0))
+        rs.Close
+        qdf.Close
+        CalculateJobTotalCost = curParts
+    End If
+
+    Set db = Nothing
