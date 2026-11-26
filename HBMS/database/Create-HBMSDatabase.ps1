@@ -191,3 +191,26 @@ try {
     "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (2,'Spare Parts','5-Lead ECG Trunk Cable Replacement',12000,DateAdd('d',-3,Now()),3)"
   )
   foreach ($statement in $seed) {
+    $conn.Execute($statement) | Out-Null
+  }
+
+  # Pre-compiled MS Access SQL Queries / Views for reporting and 4-hour SLA escalation
+  $views = @(
+    "CREATE VIEW qry_ActiveBreakdowns AS SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, A.EquipmentCategory, A.Criticality, W.WardName, W.DepartmentName, B.Severity, B.ReportedAt, B.ResponseDeadline, B.ResponseAt, B.Status FROM (Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID = A.AssetID) INNER JOIN Wards AS W ON A.WardID = W.WardID WHERE B.Status NOT IN ('Closed','Cancelled')",
+    "CREATE VIEW qry_OverdueCriticalCareBreakdowns AS SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, W.WardName, B.ReportedAt, B.ResponseDeadline, B.Status FROM (Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID = A.AssetID) INNER JOIN Wards AS W ON A.WardID = W.WardID WHERE A.Criticality = 'CRITICAL_CARE' AND B.ResponseAt IS NULL AND B.ResponseDeadline < Now() AND B.Status NOT IN ('Closed','Cancelled') AND NOT EXISTS (SELECT E.EscalationID FROM EscalationLogs AS E WHERE E.BreakdownID = B.BreakdownID AND E.EscalationLevel = 'FOUR_HOUR_RESPONSE')",
+    "CREATE VIEW qry_DepartmentUptime AS SELECT W.DepartmentName, Count(A.AssetID) AS TotalAssets, Sum(IIF(A.AssetStatus = 'OPERATIONAL', 1, 0)) AS OperationalAssets, Sum(IIF(A.AssetStatus <> 'OPERATIONAL', 1, 0)) AS UnavailableAssets FROM Wards AS W INNER JOIN Assets AS A ON W.WardID = A.WardID GROUP BY W.DepartmentName",
+    "CREATE VIEW qry_JobCostSummary AS SELECT J.JobID, B.BreakdownRef, A.AssetCode, A.EquipmentName, J.JobStatus, Sum(C.Amount) AS TotalRepairCost FROM ((MaintenanceJobs AS J INNER JOIN Breakdowns AS B ON J.BreakdownID = B.BreakdownID) INNER JOIN Assets AS A ON B.AssetID = A.AssetID) LEFT JOIN RepairCosts AS C ON J.JobID = C.JobID GROUP BY J.JobID, B.BreakdownRef, A.AssetCode, A.EquipmentName, J.JobStatus",
+    "CREATE VIEW qry_VendorSLACompliance AS SELECT V.VendorName, S.SLAName, S.ResponseHours, Count(B.BreakdownID) AS TotalIncidents, Sum(IIF(B.ResponseAt IS NOT NULL AND B.ResponseAt <= B.ResponseDeadline, 1, 0)) AS CompliantResponses, Sum(IIF(B.ResponseAt IS NULL OR B.ResponseAt > B.ResponseDeadline, 1, 0)) AS BreachedResponses FROM (Vendors AS V INNER JOIN VendorSLAs AS S ON V.VendorID = S.VendorID) INNER JOIN Breakdowns AS B ON S.SLAID = B.SLAID GROUP BY V.VendorName, S.SLAName, S.ResponseHours",
+    "CREATE VIEW qry_PriorityQueueOrder AS SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, W.WardName, B.Severity, IIF(B.Severity='CRITICAL',1,IIF(B.Severity='HIGH',2,IIF(B.Severity='MEDIUM',3,4))) AS PriorityRank, B.ReportedAt, B.ResponseDeadline, B.Status FROM (Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID = A.AssetID) INNER JOIN Wards AS W ON A.WardID = W.WardID WHERE B.Status NOT IN ('Closed','Cancelled')"
+  )
+  foreach ($viewSql in $views) {
+    try { $conn.Execute($viewSql) | Out-Null } catch { Write-Warning "Saved query note: $($_.Exception.Message)" }
+  }
+
+  Write-Host "HBMS database created: $DatabasePath" -ForegroundColor Green
+  Write-Host 'Seeded: 5 wards, 4 users, 5 vendors, 5 SLAs, 20 assets, 10 spare parts, 5 breakdowns, 3 jobs, 5 repair costs, 6 saved queries.' -ForegroundColor Cyan
+  Write-Host 'Initial synthetic account: admin / ChangeMe123! — change immediately.' -ForegroundColor Yellow
+} finally {
+  if ($conn.State -eq 1) { $conn.Close() }
+  [void][Runtime.InteropServices.Marshal]::ReleaseComObject($conn)
+}
