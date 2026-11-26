@@ -32,3 +32,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
     Set db = CurrentDb
     lngEscalatedCount = 0
     strAlertSummary = ""
+
+    ' Identify unacknowledged Critical Care breakdowns exceeding the 4-hour response window
+    strSQL = _
+        "SELECT B.BreakdownID, B.BreakdownRef, A.AssetCode, A.EquipmentName, " & _
+        "       W.WardName, B.ReportedAt, B.ResponseDeadline " & _
+        "FROM (BreakdownLogs AS B " & _
+        "INNER JOIN Assets AS A ON B.AssetID = A.AssetID) " & _
+        "INNER JOIN Wards AS W ON A.WardID = W.WardID " & _
+        "WHERE (B.Severity = 'Critical' OR A.Criticality = 'Critical Care') " & _
+        "  AND B.ResponseAt IS NULL " & _
+        "  AND Now() > B.ResponseDeadline " & _
+        "  AND B.Status <> 'Closed' " & _
+        "  AND NOT EXISTS (" & _
+        "      SELECT E.EscalationID FROM EscalationLogs AS E " & _
+        "      WHERE E.BreakdownID = B.BreakdownID" & _
+        "  ) " & _
+        "ORDER BY B.ResponseDeadline ASC;"
