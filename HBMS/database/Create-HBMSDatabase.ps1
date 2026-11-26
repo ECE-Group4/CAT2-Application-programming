@@ -78,3 +78,21 @@ try {
     'ALTER TABLE AuditLogs ADD CONSTRAINT FK_Audit_Users FOREIGN KEY (UserID) REFERENCES Users (UserID)',
     'ALTER TABLE EscalationLogs ADD CONSTRAINT FK_Escalations_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES Breakdowns (BreakdownID)',
     'ALTER TABLE ImportedAlerts ADD CONSTRAINT FK_ImportedAlerts_Breakdowns FOREIGN KEY (BreakdownID) REFERENCES Breakdowns (BreakdownID)'
+  )
+  foreach ($relation in $relations) {
+    try { $conn.Execute($relation) | Out-Null } catch { Write-Warning "Relation note: $relation — $($_.Exception.Message)" }
+  }
+
+  # Password hash helper: PBKDF2-SHA256, 150,000 iterations
+  function New-Pbkdf2Hash([string]$pw) {
+    $salt = New-Object byte[] 16
+    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($salt)
+    $rng.Dispose()
+    $derive = New-Object Security.Cryptography.Rfc2898DeriveBytes($pw, $salt, 150000, [Security.Cryptography.HashAlgorithmName]::SHA256)
+    $hash = $derive.GetBytes(32)
+    $derive.Dispose()
+    return 'PBKDF2$150000$' + [Convert]::ToBase64String($salt) + '$' + [Convert]::ToBase64String($hash)
+  }
+
+  $defaultHash = New-Pbkdf2Hash 'ChangeMe123!'
