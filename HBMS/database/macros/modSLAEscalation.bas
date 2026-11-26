@@ -15,3 +15,21 @@ Option Explicit
 '   2. CheckLowStockSpareParts()        - Flags spare parts at or below
 '      their configured ReorderLevel threshold.
 '   3. CalculateJobTotalCost(lngJobID)  - Returns composite repair expenditure
+'      (Internal Labor + Spare Parts + External Vendor Fees) for a work order.
+'
+' Binding to MS Access Macros:
+'   - AutoExec Macro Action: RunCode -> AutoEscalateCriticalBreakdowns()
+'   - Dashboard Form Timer (TimerInterval = 60000 ms): Call AutoEscalateCriticalBreakdowns
+' =============================================================================
+
+Public Function AutoEscalateCriticalBreakdowns() As Long
+    On Error GoTo ErrHandler
+
+    Dim db As DAO.Database
+    Dim rs As DAO.Recordset
+    Dim strSQL As String
+    Dim lngEscalatedCount As Long
+    Dim strAlertSummary As String
+    Dim lngBreakdownID As Long
+    Dim strBreakdownRef As String
+    Dim strAssetCode As String
