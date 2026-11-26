@@ -180,3 +180,14 @@ try {
 
     # 3 JobSpareParts
     "INSERT INTO JobSpareParts (JobID,PartID,QuantityUsed,UnitCostAtUse,UsedAt) VALUES (1,4,1,48000,DateAdd('d',-5,Now()))",
+    "INSERT INTO JobSpareParts (JobID,PartID,QuantityUsed,UnitCostAtUse,UsedAt) VALUES (1,5,1,9500,DateAdd('d',-5,Now()))",
+    "INSERT INTO JobSpareParts (JobID,PartID,QuantityUsed,UnitCostAtUse,UsedAt) VALUES (2,7,1,12000,DateAdd('d',-3,Now()))",
+
+    # 5 RepairCosts
+    "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (1,'Internal Labor','5.75 hrs Specialist Biomedical Calibration @ KES 1,500/hr',8625,DateAdd('d',-5,Now()),2)",
+    "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (1,'Spare Parts','Expiratory Valve Assembly + HEPA Filter Kit',57500,DateAdd('d',-5,Now()),2)",
+    "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (1,'External Vendor Fee','Draeger On-Site Calibration & Safety Certification',25000,DateAdd('d',-5,Now()),2)",
+    "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (2,'Internal Labor','2.25 hrs Engineering Labor @ KES 1,500/hr',3375,DateAdd('d',-3,Now()),3)",
+    "INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (2,'Spare Parts','5-Lead ECG Trunk Cable Replacement',12000,DateAdd('d',-3,Now()),3)"
+  )
+  foreach ($statement in $seed) {
