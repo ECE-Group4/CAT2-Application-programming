@@ -44,3 +44,19 @@ if (Test-Path $DatabasePath) {
 
 $catalog = New-Object -ComObject ADOX.Catalog
 $conn = New-Object -ComObject ADODB.Connection
+if ($useJet) {
+  $connectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=$DatabasePath;Jet OLEDB:Engine Type=5;"
+} else {
+  $connectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=$DatabasePath;Jet OLEDB:Engine Type=6;"
+}
+
+$catalog.Create($connectionString) | Out-Null
+if ($catalog.ActiveConnection -and $catalog.ActiveConnection.State -eq 1) { $catalog.ActiveConnection.Close() }
+[void][Runtime.InteropServices.Marshal]::ReleaseComObject($catalog)
+$conn.Open($connectionString)
+try {
+  $sql = (Get-Content (Join-Path $PSScriptRoot 'schema.sql') | Where-Object { -not $_.Trim().StartsWith('--') }) -join [Environment]::NewLine
+  foreach ($statement in ($sql -split ';' | Where-Object { $_.Trim() })) {
+    $conn.Execute($statement.Trim()) | Out-Null
+  }
+
