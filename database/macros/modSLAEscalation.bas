@@ -100,3 +100,21 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
         MsgBox "CRITICAL CARE 4-HOUR SLA ESCALATION ALERT" & vbCrLf & vbCrLf & _
                lngEscalatedCount & " critical-care equipment breakdown(s) exceeded the 4-hour response window:" & _
                strAlertSummary & vbCrLf & vbCrLf & _
+               "Status updated to ESCALATED and logged in EscalationLogs.", _
+               vbCritical + vbOKOnly, "HBMS Automated SLA Escalation"
+    End If
+
+    AutoEscalateCriticalBreakdowns = lngEscalatedCount
+    Exit Function
+
+ErrHandler:
+    If Not rs Is Nothing Then rs.Close
+    MsgBox "HBMS Escalation Macro Error (" & Err.Number & "): " & Err.Description, _
+           vbExclamation + vbOKOnly, "HBMS SLA Escalation"
+    AutoEscalateCriticalBreakdowns = -1
+End Function
+
+Public Function CheckLowStockSpareParts() As Long
+    On Error GoTo ErrHandler
+
+    Dim db As DAO.Database
