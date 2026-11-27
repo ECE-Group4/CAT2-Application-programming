@@ -136,3 +136,21 @@ Public Function CheckLowStockSpareParts() As Long
             " (Available: " & rs!QuantityAvailable & ", Reorder Level: " & rs!ReorderLevel & ")"
         rs.MoveNext
     Loop
+
+    rs.Close
+    Set rs = Nothing
+    Set db = Nothing
+
+    If lngCount > 0 Then
+        MsgBox "SPARE PARTS REORDER ALERT" & vbCrLf & vbCrLf & _
+               lngCount & " spare part(s) at or below reorder level:" & strList, _
+               vbExclamation + vbOKOnly, "HBMS Inventory Monitor"
+    End If
+
+    CheckLowStockSpareParts = lngCount
+    Exit Function
+
+ErrHandler:
+    If Not rs Is Nothing Then rs.Close
+    CheckLowStockSpareParts = -1
+End Function
