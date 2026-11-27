@@ -30,3 +30,20 @@ Namespace HBMS.Desktop.Database
             While dir IsNot Nothing
                 If Directory.Exists(Path.Combine(dir.FullName, "database")) AndAlso Directory.Exists(Path.Combine(dir.FullName, "portal")) Then
                     Return dir.FullName
+                End If
+                Dim nested = Path.Combine(dir.FullName, "HBMS")
+                If Directory.Exists(Path.Combine(nested, "database")) AndAlso Directory.Exists(Path.Combine(nested, "portal")) Then
+                    Return nested
+                End If
+                dir = dir.Parent
+            End While
+            Return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."))
+        End Function
+
+        Public Shared Sub Initialize(path As String)
+            Dim resolved = path
+            If String.Equals(IO.Path.GetExtension(resolved), ".accdb", StringComparison.OrdinalIgnoreCase) AndAlso Not IsProviderAvailable("Microsoft.ACE.OLEDB.12.0") Then
+                Dim mdbSibling = IO.Path.ChangeExtension(resolved, ".mdb")
+                If File.Exists(mdbSibling) AndAlso IsProviderAvailable("Microsoft.Jet.OLEDB.4.0") Then
+                    resolved = mdbSibling
+                End If
