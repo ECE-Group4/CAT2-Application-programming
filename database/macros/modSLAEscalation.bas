@@ -49,3 +49,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
         "      WHERE E.BreakdownID = B.BreakdownID" & _
         "  ) " & _
         "ORDER BY B.ResponseDeadline ASC;"
+
+    Set rs = db.OpenRecordset(strSQL, dbOpenSnapshot)
+
+    Do While Not rs.EOF
+        lngBreakdownID = rs!BreakdownID
+        strBreakdownRef = Nz(rs!BreakdownRef, "")
+        strAssetCode = Nz(rs!AssetCode, "")
+        strEquipName = Nz(rs!EquipmentName, "")
+        strWardName = Nz(rs!WardName, "")
+        dtmDeadline = rs!ResponseDeadline
+        dblOverdueHours = Round((Now() - dtmDeadline) * 24#, 2)
+
+        ' 1. Insert immutable SLA breach audit record into EscalationLogs
+        Set qdfInsEsc = db.CreateQueryDef("", _
+            "PARAMETERS pBreakdownID Long, pEscalatedAt DateTime, pLevel Text(30), " & _
+            "pReason Text(150), pNotifiedTo Text(100), pStatus Text(20); " & _
+            "INSERT INTO EscalationLogs (BreakdownID, EscalatedAt, EscalationLevel, Reason, NotifiedTo, NotificationStatus) " & _
