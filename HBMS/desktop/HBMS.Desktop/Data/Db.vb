@@ -14,3 +14,19 @@ Namespace HBMS.Desktop.Database
             Try
                 Using reader = OleDbEnumerator.GetRootEnumerator()
                     While reader.Read()
+                        Dim name = TryCast(reader.GetValue(0), String)
+                        If String.Equals(name, providerName, StringComparison.OrdinalIgnoreCase) Then
+                            Return True
+                        End If
+                    End While
+                End Using
+            Catch
+            End Try
+            Return False
+        End Function
+
+        Public Shared Function ResolveHbmsRoot() As String
+            Dim dir As New DirectoryInfo(AppContext.BaseDirectory)
+            While dir IsNot Nothing
+                If Directory.Exists(Path.Combine(dir.FullName, "database")) AndAlso Directory.Exists(Path.Combine(dir.FullName, "portal")) Then
+                    Return dir.FullName
