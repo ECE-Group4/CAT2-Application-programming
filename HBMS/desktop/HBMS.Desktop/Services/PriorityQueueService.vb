@@ -30,3 +30,19 @@ Namespace HBMS.Desktop.Services
                 Dim p = (i - 1) \ 2
                 If Not Higher(_heap(i), _heap(p)) Then Exit While
                 Dim swap = _heap(i) : _heap(i) = _heap(p) : _heap(p) = swap : i = p
+            End While
+        End Sub
+
+        Public Function Dequeue() As BreakdownItem
+            If _heap.Count = 0 Then Throw New InvalidOperationException("Priority queue is empty.")
+            Dim result = _heap(0).Item
+            Dim last = _heap(_heap.Count - 1)
+            _heap.RemoveAt(_heap.Count - 1)
+            If _heap.Count > 0 Then
+                _heap(0) = last
+                Dim i = 0
+                Do
+                    Dim l = 2 * i + 1, r = l + 1, best = i
+                    If l < _heap.Count AndAlso Higher(_heap(l), _heap(best)) Then best = l
+                    If r < _heap.Count AndAlso Higher(_heap(r), _heap(best)) Then best = r
+                    If best = i Then Exit Do
