@@ -46,3 +46,20 @@ Namespace HBMS.Desktop.Services
                     If l < _heap.Count AndAlso Higher(_heap(l), _heap(best)) Then best = l
                     If r < _heap.Count AndAlso Higher(_heap(r), _heap(best)) Then best = r
                     If best = i Then Exit Do
+                    Dim swap = _heap(i) : _heap(i) = _heap(best) : _heap(best) = swap : i = best
+                Loop
+            End If
+            Return result
+        End Function
+
+        Public Function Snapshot() As IReadOnlyList(Of BreakdownItem)
+            Return _heap.OrderByDescending(Function(x) CInt(x.Item.Severity)).ThenBy(Function(x) x.Sequence).Select(Function(x) x.Item).ToList()
+        End Function
+
+        Public ReadOnly Property Count As Integer
+            Get
+                Return _heap.Count
+            End Get
+        End Property
+    End Class
+End Namespace
