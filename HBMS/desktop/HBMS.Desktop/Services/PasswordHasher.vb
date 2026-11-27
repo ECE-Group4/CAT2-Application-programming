@@ -24,3 +24,16 @@ Namespace HBMS.Desktop.Services
                 Dim expected = Convert.FromBase64String(parts(3))
                 Using derive As New Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA256)
                     Dim actual = derive.GetBytes(expected.Length)
+                    If actual.Length <> expected.Length Then Return False
+                    Dim diff As Integer = 0
+                    For i As Integer = 0 To expected.Length - 1
+                        diff = diff Or (CInt(actual(i)) Xor CInt(expected(i)))
+                    Next
+                    Return diff = 0
+                End Using
+            Catch
+                Return False
+            End Try
+        End Function
+    End Class
+End Namespace
