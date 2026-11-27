@@ -13,3 +13,19 @@ Namespace HBMS.Desktop.Domain
         Triaged
         Assigned
         Responded
+        InProgress
+        AwaitingParts
+        Repaired
+        Verified
+        Closed
+        Cancelled
+    End Enum
+
+    ' User-defined structured record types representing core domain entities in memory
+    Public Structure EquipmentRecord
+        Public AssetID As Integer
+        Public AssetCode As String
+        Public EquipmentName As String
+        Public EquipmentCategory As String
+        Public WardID As Integer
+        Public Criticality As String
