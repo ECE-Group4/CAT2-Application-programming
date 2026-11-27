@@ -118,3 +118,21 @@ Public Function CheckLowStockSpareParts() As Long
     On Error GoTo ErrHandler
 
     Dim db As DAO.Database
+    Dim rs As DAO.Recordset
+    Dim lngCount As Long
+    Dim strList As String
+
+    Set db = CurrentDb
+    Set rs = db.OpenRecordset( _
+        "SELECT PartCode, PartName, QuantityAvailable, ReorderLevel " & _
+        "FROM SpareParts WHERE QuantityAvailable <= ReorderLevel ORDER BY PartCode ASC;", dbOpenSnapshot)
+
+    lngCount = 0
+    strList = ""
+    Do While Not rs.EOF
+        lngCount = lngCount + 1
+        strList = strList & vbCrLf & _
+            " - " & rs!PartCode & ": " & rs!PartName & _
+            " (Available: " & rs!QuantityAvailable & ", Reorder Level: " & rs!ReorderLevel & ")"
+        rs.MoveNext
+    Loop
