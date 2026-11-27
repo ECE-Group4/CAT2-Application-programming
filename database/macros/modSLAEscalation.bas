@@ -83,3 +83,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
         qdfUpdBrk.Parameters("pBreakdownID") = lngBreakdownID
         qdfUpdBrk.Execute dbFailOnError
         qdfUpdBrk.Close
+
+        lngEscalatedCount = lngEscalatedCount + 1
+        strAlertSummary = strAlertSummary & vbCrLf & _
+            " - " & strBreakdownRef & " | " & strAssetCode & " (" & strEquipName & ", " & strWardName & ") " & _
+            "[Overdue by " & Format(dblOverdueHours, "0.0") & " hrs]"
+
+        rs.MoveNext
+    Loop
+
+    rs.Close
+    Set rs = Nothing
+    Set db = Nothing
+
+    If lngEscalatedCount > 0 Then
+        MsgBox "CRITICAL CARE 4-HOUR SLA ESCALATION ALERT" & vbCrLf & vbCrLf & _
+               lngEscalatedCount & " critical-care equipment breakdown(s) exceeded the 4-hour response window:" & _
+               strAlertSummary & vbCrLf & vbCrLf & _
