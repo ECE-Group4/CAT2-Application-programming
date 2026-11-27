@@ -29,3 +29,18 @@ Namespace HBMS.Desktop.Domain
         Public EquipmentCategory As String
         Public WardID As Integer
         Public Criticality As String
+        Public AssetStatus As String
+    End Structure
+
+    Public Structure BreakdownQueueRecord
+        Public BreakdownID As Integer
+        Public BreakdownRef As String
+        Public AssetCode As String
+        Public Severity As String
+        Public PriorityScore As Integer
+        Public ReportedAt As DateTime
+        Public ResponseDeadline As DateTime
+    End Structure
+
+    Public Class BreakdownItem
+        Public Property BreakdownID As Integer
