@@ -66,3 +66,20 @@ Public Function AutoEscalateCriticalBreakdowns() As Long
             "PARAMETERS pBreakdownID Long, pEscalatedAt DateTime, pLevel Text(30), " & _
             "pReason Text(150), pNotifiedTo Text(100), pStatus Text(20); " & _
             "INSERT INTO EscalationLogs (BreakdownID, EscalatedAt, EscalationLevel, Reason, NotifiedTo, NotificationStatus) " & _
+            "VALUES ([pBreakdownID], [pEscalatedAt], [pLevel], [pReason], [pNotifiedTo], [pStatus]);")
+        qdfInsEsc.Parameters("pBreakdownID") = lngBreakdownID
+        qdfInsEsc.Parameters("pEscalatedAt") = Now()
+        qdfInsEsc.Parameters("pLevel") = "Level-1 Executive Alert"
+        qdfInsEsc.Parameters("pReason") = "4-Hour Critical Response Window Exceeded by " & Format(dblOverdueHours, "0.0") & " hrs"
+        qdfInsEsc.Parameters("pNotifiedTo") = "Biomedical Director, Hospital Medical Superintendent"
+        qdfInsEsc.Parameters("pStatus") = "DISPATCHED"
+        qdfInsEsc.Execute dbFailOnError
+        qdfInsEsc.Close
+
+        ' 2. Update BreakdownLogs status to ESCALATED
+        Set qdfUpdBrk = db.CreateQueryDef("", _
+            "PARAMETERS pBreakdownID Long; " & _
+            "UPDATE BreakdownLogs SET Status = 'ESCALATED' WHERE BreakdownID = [pBreakdownID];")
+        qdfUpdBrk.Parameters("pBreakdownID") = lngBreakdownID
+        qdfUpdBrk.Execute dbFailOnError
+        qdfUpdBrk.Close
