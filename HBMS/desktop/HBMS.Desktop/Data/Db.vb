@@ -47,3 +47,19 @@ Namespace HBMS.Desktop.Database
                 If File.Exists(mdbSibling) AndAlso IsProviderAvailable("Microsoft.Jet.OLEDB.4.0") Then
                     resolved = mdbSibling
                 End If
+            End If
+            ActiveDatabasePath = resolved
+            If String.Equals(IO.Path.GetExtension(resolved), ".mdb", StringComparison.OrdinalIgnoreCase) Then
+                ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & resolved & ";Persist Security Info=False;"
+            Else
+                ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & resolved & ";Persist Security Info=False;"
+            End If
+        End Sub
+
+        Public Shared Function OpenConnection() As OleDbConnection
+            Dim c As New OleDbConnection(ConnectionString)
+            c.Open()
+            Return c
+        End Function
+        Public Shared Function Query(sql As String, ParamArray parameters As OleDbParameter()) As DataTable
+            Using c = OpenConnection(), cmd As New OleDbCommand(sql, c), da As New OleDbDataAdapter(cmd)
