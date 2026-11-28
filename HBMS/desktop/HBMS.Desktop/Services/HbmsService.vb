@@ -94,6 +94,24 @@ Namespace HBMS.Desktop.Services
         End Function
         Public Shared Function GetEscalationLogs() As DataTable
             Return Db.Query("SELECT E.EscalationID, B.BreakdownRef, A.AssetCode, A.EquipmentName, E.EscalationLevel, E.EscalatedAt, E.NotifiedTo, E.NotificationStatus, E.Reason FROM (EscalationLogs AS E INNER JOIN Breakdowns AS B ON E.BreakdownID=B.BreakdownID) INNER JOIN Assets AS A ON B.AssetID=A.AssetID ORDER BY E.EscalationID DESC")
+        End Function
+
+        Public Shared Function CreateBreakdown(assetId As Integer, reporterId As Integer, severity As String, description As String) As String
+            If String.IsNullOrWhiteSpace(description) Then Throw New ArgumentException("Describe the fault before submitting.")
+            Dim asset = Db.Query("SELECT VendorID,Criticality FROM Assets WHERE AssetID=?", Db.P("a", assetId, OleDbType.Integer))
+            If asset.Rows.Count = 0 Then Throw New InvalidOperationException("Selected asset was not found.")
+            Dim nowAt = DateTime.Now, responseHours = 4.0, resolutionHours = 24.0, selectedSlaId As Object = DBNull.Value
+            If Not IsDBNull(asset.Rows(0)("VendorID")) Then
+                Dim sla = Db.Query("SELECT TOP 1 S.SLAID,S.ResponseHours,S.ResolutionHours FROM VendorSLAs AS S INNER JOIN Assets AS A ON S.VendorID=A.VendorID WHERE A.AssetID=? AND S.IsActive=True AND S.EffectiveFrom<=? AND (S.EffectiveTo IS NULL OR S.EffectiveTo>=?) ORDER BY S.EffectiveFrom DESC", Db.P("a", assetId, OleDbType.Integer), Db.P("d1", nowAt, OleDbType.Date), Db.P("d2", nowAt, OleDbType.Date))
+                If sla.Rows.Count > 0 Then selectedSlaId = CInt(sla.Rows(0)("SLAID")) : responseHours = CDbl(sla.Rows(0)("ResponseHours")) : resolutionHours = CDbl(sla.Rows(0)("ResolutionHours"))
+            End If
+            If String.Equals(CStr(asset.Rows(0)("Criticality")), "CRITICAL_CARE", StringComparison.OrdinalIgnoreCase) Then responseHours = Math.Min(responseHours, 4.0)
+            Dim ref = "BRK-" & DateTime.Now.ToString("yyyyMMdd-HHmmss") & "-" & Guid.NewGuid().ToString("N").Substring(0, 4).ToUpperInvariant()
+            Using c = Db.OpenConnection(), tx = c.BeginTransaction()
+                Using cmd As New OleDbCommand("INSERT INTO Breakdowns (BreakdownRef,AssetID,ReportedByUserID,SLAID,ReportedAt,Severity,Description,ResponseDeadline,ResolutionDeadline,Status) VALUES (?,?,?,?,?,?,?,?,?,?)", c, tx)
+                    cmd.Parameters.AddRange({Db.P("r", ref), Db.P("a", assetId, OleDbType.Integer), Db.P("u", reporterId, OleDbType.Integer), Db.P("sla", selectedSlaId, OleDbType.Integer), Db.P("t", nowAt, OleDbType.Date), Db.P("s", severity), Db.P("d", description), Db.P("rd", nowAt.AddHours(responseHours), OleDbType.Date), Db.P("xd", nowAt.AddHours(resolutionHours), OleDbType.Date), Db.P("st", "Reported")})
+                    cmd.ExecuteNonQuery()
+                End Using
 
     End Class
 End Namespace
