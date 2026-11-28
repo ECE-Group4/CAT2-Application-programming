@@ -237,5 +237,29 @@ Namespace HBMS.Desktop.Services
         Public Shared Sub AddUser(fullName As String, username As String, password As String, roleName As String)
             If String.IsNullOrWhiteSpace(fullName) OrElse String.IsNullOrWhiteSpace(username) OrElse password.Length < 10 Then Throw New ArgumentException("Enter a name, username and password of at least 10 characters.")
             Dim existing = Db.Query("SELECT UserID FROM Users WHERE Username=?", Db.P("u", username.Trim()))
+            If existing.Rows.Count > 0 Then Throw New InvalidOperationException("That username is already in use.")
+            Db.Execute("INSERT INTO Users (FullName,Username,PasswordHash,RoleName,IsActive,CreatedAt) VALUES (?,?,?,?,?,?)", Db.P("n", fullName.Trim()), Db.P("u", username.Trim()), Db.P("p", PasswordHasher.HashPassword(password)), Db.P("r", roleName), Db.P("a", True, OleDbType.Boolean), Db.P("t", DateTime.Now, OleDbType.Date))
+        End Sub
+        Public Shared Sub AddVendor(vendorCode As String, vendorName As String, contact As String, phone As String, email As String)
+            If String.IsNullOrWhiteSpace(vendorCode) OrElse String.IsNullOrWhiteSpace(vendorName) Then Throw New ArgumentException("Vendor code and vendor name are required.")
+            Db.Execute("INSERT INTO Vendors (VendorCode,VendorName,ContactPerson,Phone,Email,IsActive) VALUES (?,?,?,?,?,?)", Db.P("c", vendorCode.Trim()), Db.P("n", vendorName.Trim()), Db.P("p", contact), Db.P("ph", phone), Db.P("e", email), Db.P("a", True, OleDbType.Boolean))
+        End Sub
+        Public Shared Sub AddAsset(assetCode As String, equipmentName As String, category As String, wardId As Integer, criticality As String, vendorId As Object)
+            If String.IsNullOrWhiteSpace(assetCode) OrElse String.IsNullOrWhiteSpace(equipmentName) Then Throw New ArgumentException("Asset code and equipment name are required.")
+            Db.Execute("INSERT INTO Assets (AssetCode,EquipmentName,EquipmentCategory,WardID,Criticality,AssetStatus,VendorID,DateCommissioned) VALUES (?,?,?,?,?,?,?,?)", Db.P("c", assetCode.Trim()), Db.P("n", equipmentName.Trim()), Db.P("cat", category), Db.P("w", wardId, OleDbType.Integer), Db.P("crit", criticality), Db.P("st", "OPERATIONAL"), Db.P("v", vendorId, OleDbType.Integer), Db.P("d", DateTime.Now, OleDbType.Date))
+        End Sub
+        Public Shared Sub AddPart(partCode As String, partName As String, quantity As Integer, reorderLevel As Integer, unitCost As Decimal)
+            If String.IsNullOrWhiteSpace(partCode) OrElse String.IsNullOrWhiteSpace(partName) OrElse quantity < 0 OrElse reorderLevel < 0 OrElse unitCost < 0 Then Throw New ArgumentException("Enter valid part details, non-negative stock and cost.")
+            Db.Execute("INSERT INTO SpareParts (PartCode,PartName,UnitName,QuantityAvailable,ReorderLevel,UnitCost,IsActive) VALUES (?,?,?,?,?,?,?)", Db.P("c", partCode.Trim()), Db.P("n", partName.Trim()), Db.P("u", "piece"), Db.P("q", quantity, OleDbType.Integer), Db.P("r", reorderLevel, OleDbType.Integer), Db.P("cost", unitCost, OleDbType.Currency), Db.P("a", True, OleDbType.Boolean))
+        End Sub
+        Public Shared Sub AddVendorSla(vendorId As Integer, slaName As String, responseHours As Double, resolutionHours As Double)
+            If String.IsNullOrWhiteSpace(slaName) Then Throw New ArgumentException("SLA name is required.")
+            If responseHours <= 0 OrElse resolutionHours <= 0 Then Throw New ArgumentException("SLA hours must be greater than zero.")
+            Db.Execute("INSERT INTO VendorSLAs (VendorID,SLAName,ResponseHours,ResolutionHours,EffectiveFrom,IsActive) VALUES (?,?,?,?,?,?)", Db.P("v", vendorId, OleDbType.Integer), Db.P("n", slaName.Trim()), Db.P("r", responseHours, OleDbType.Double), Db.P("x", resolutionHours, OleDbType.Double), Db.P("d", DateTime.Now.Date, OleDbType.Date), Db.P("a", True, OleDbType.Boolean))
+        End Sub
+
+        Public Shared Function GetExecutiveUptime() As DataTable
+            Return Db.Query("SELECT W.DepartmentName,Count(A.AssetID) AS AssetCount,Sum(IIF(A.AssetStatus='OPERATIONAL',1,0)) AS OperationalCount FROM Wards AS W INNER JOIN Assets AS A ON W.WardID=A.WardID GROUP BY W.DepartmentName ORDER BY W.DepartmentName")
+        End Function
     End Class
 End Namespace
