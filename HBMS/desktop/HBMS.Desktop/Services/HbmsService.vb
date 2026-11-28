@@ -64,3 +64,19 @@ Namespace HBMS.Desktop.Services
                 For Each col As DataColumn In rawTable.Columns
                     dest(col.ColumnName) = src(col.ColumnName)
                 Next
+                dest("PriorityRank") = rank
+                ordered.Rows.Add(dest)
+                rank += 1
+            Next
+            Return ordered
+        End Function
+
+        Public Shared Function GetAssets() As DataTable
+            Return Db.Query("SELECT A.AssetID,A.AssetCode,A.EquipmentName,A.EquipmentCategory,W.WardName,A.Criticality,A.AssetStatus FROM Assets AS A INNER JOIN Wards AS W ON A.WardID=W.WardID ORDER BY A.AssetCode")
+        End Function
+        Public Shared Function GetParts() As DataTable
+            Return Db.Query("SELECT PartID,PartCode,PartName,QuantityAvailable,ReorderLevel,UnitCost FROM SpareParts WHERE IsActive=True ORDER BY PartName")
+        End Function
+        Public Shared Function GetWards() As DataTable
+            Return Db.Query("SELECT WardID,WardCode,WardName,DepartmentName,LocationDescription FROM Wards WHERE IsActive=True ORDER BY WardName")
+        End Function
