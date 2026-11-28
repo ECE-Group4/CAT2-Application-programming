@@ -44,3 +44,19 @@ Namespace HBMS.Desktop.Forms
             AddHandler btnSignIn.Click, AddressOf SignIn
 
             Controls.AddRange({lblTitle, lblUser, lblPass, txtUser, txtPassword, btnSignIn})
+            AcceptButton = btnSignIn
+        End Sub
+
+        Private Sub SignIn(sender As Object, e As EventArgs)
+            Try
+                Dim user = HbmsService.Authenticate(txtUser.Text.Trim(), txtPassword.Text)
+                If user Is Nothing Then
+                    MessageBox.Show(
+                        "The username or password is incorrect.",
+                        "Sign in failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    )
+                    Return
+                End If
+
