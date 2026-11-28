@@ -192,6 +192,7 @@ Namespace HBMS.Desktop.Services
             Db.Execute("INSERT INTO AuditLogs (UserID,EntityName,EntityID,ActionName,Details,OccurredAt) VALUES (?,?,?,?,?,?)", Db.P("u", userId, OleDbType.Integer), Db.P("e", "Breakdown"), Db.P("id", breakdownId, OleDbType.Integer), Db.P("a", "STATUS_CHANGE"), Db.P("d", targetStatus & ": " & notes), Db.P("t", nowAt, OleDbType.Date))
         End Sub
 
+        Private Shared Function SerializeJson(payload As Object) As String
 
     End Class
 End Namespace
