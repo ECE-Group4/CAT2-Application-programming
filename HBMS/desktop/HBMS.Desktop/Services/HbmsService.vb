@@ -138,6 +138,24 @@ Namespace HBMS.Desktop.Services
             Return overdue.Rows.Count
         End Function
         Public Shared Sub AddPartUsage(jobId As Integer, partId As Integer, quantity As Integer)
+            If quantity <= 0 Then Throw New ArgumentOutOfRangeException("quantity")
+            Using c = Db.OpenConnection(), tx = c.BeginTransaction()
+                Dim unitCost As Decimal, available As Integer
+                Using cmd As New OleDbCommand("SELECT QuantityAvailable,UnitCost FROM SpareParts WHERE PartID=?", c, tx)
+                    cmd.Parameters.Add(Db.P("p", partId, OleDbType.Integer))
+                    Using rd = cmd.ExecuteReader()
+                        If Not rd.Read() Then Throw New InvalidOperationException("Part not found.")
+                        available = CInt(rd("QuantityAvailable")) : unitCost = CDec(rd("UnitCost"))
+                    End Using
+                End Using
+                If available < quantity Then Throw New InvalidOperationException("Insufficient stock. Available: " & available)
+                Using cmd As New OleDbCommand("UPDATE SpareParts SET QuantityAvailable=QuantityAvailable-? WHERE PartID=?", c, tx)
+                    cmd.Parameters.Add(Db.P("q", quantity, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("p", partId, OleDbType.Integer)) : cmd.ExecuteNonQuery()
+                End Using
+                Using cmd As New OleDbCommand("INSERT INTO JobSpareParts (JobID,PartID,QuantityUsed,UnitCostAtUse,UsedAt) VALUES (?,?,?,?,?)", c, tx)
+                    cmd.Parameters.Add(Db.P("j", jobId, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("p", partId, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("q", quantity, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("c", unitCost, OleDbType.Currency)) : cmd.Parameters.Add(Db.P("t", DateTime.Now, OleDbType.Date)) : cmd.ExecuteNonQuery()
+                End Using
+                tx.Commit()
 
     End Class
 End Namespace
