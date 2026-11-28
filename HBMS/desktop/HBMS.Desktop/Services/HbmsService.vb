@@ -47,3 +47,20 @@ Namespace HBMS.Desktop.Services
                     .BreakdownID = id,
                     .BreakdownRef = CStr(r("BreakdownRef")),
                     .AssetCode = CStr(r("AssetCode")),
+                    .EquipmentName = CStr(r("EquipmentName")),
+                    .WardName = CStr(r("WardName")),
+                    .Severity = ParseSeverity(CStr(r("Severity"))),
+                    .ReportedAt = CDate(r("ReportedAt")),
+                    .ResponseDeadline = CDate(r("ResponseDeadline")),
+                    .Status = CStr(r("Status"))
+                })
+            Next
+            Dim ordered = rawTable.Clone()
+            ordered.Columns.Add("PriorityRank", GetType(Integer))
+            Dim rank = 1
+            For Each item In pq.Snapshot()
+                Dim dest = ordered.NewRow()
+                Dim src = rowMap(item.BreakdownID)
+                For Each col As DataColumn In rawTable.Columns
+                    dest(col.ColumnName) = src(col.ColumnName)
+                Next
