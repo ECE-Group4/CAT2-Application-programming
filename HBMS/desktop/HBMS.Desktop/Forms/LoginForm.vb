@@ -13,3 +13,19 @@ Namespace HBMS.Desktop.Forms
         Public Sub New()
             Text = "HBMS | Sign in"
             StartPosition = FormStartPosition.CenterScreen
+            FormBorderStyle = FormBorderStyle.FixedDialog
+            MaximizeBox = False
+            ClientSize = New Size(390, 245)
+
+            Dim lblTitle As New Label() With {
+                .Text = "Hospital Biomedical Maintenance System",
+                .Font = New Font("Segoe UI", 13, FontStyle.Bold),
+                .AutoSize = True,
+                .Location = New Point(22, 22)
+            }
+            Dim lblUser As New Label() With {
+                .Text = "Username",
+                .Location = New Point(25, 83),
+                .AutoSize = True
+            }
+            Dim lblPass As New Label() With {
