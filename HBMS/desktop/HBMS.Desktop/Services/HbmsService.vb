@@ -80,3 +80,20 @@ Namespace HBMS.Desktop.Services
         Public Shared Function GetWards() As DataTable
             Return Db.Query("SELECT WardID,WardCode,WardName,DepartmentName,LocationDescription FROM Wards WHERE IsActive=True ORDER BY WardName")
         End Function
+        Public Shared Function GetVendors() As DataTable
+            Return Db.Query("SELECT VendorID,VendorCode,VendorName,ContactPerson,Phone,Email FROM Vendors WHERE IsActive=True ORDER BY VendorName")
+        End Function
+        Public Shared Function GetVendorSlas() As DataTable
+            Return Db.Query("SELECT S.SLAID,V.VendorName,S.SLAName,S.ResponseHours,S.ResolutionHours,S.EffectiveFrom FROM VendorSLAs AS S INNER JOIN Vendors AS V ON S.VendorID=V.VendorID WHERE S.IsActive=True ORDER BY S.SLAID")
+        End Function
+        Public Shared Function GetMaintenanceJobs() As DataTable
+            Return Db.Query("SELECT J.JobID, B.BreakdownRef & ' | ' & A.AssetCode & ' (' & J.JobStatus & ')' AS JobLabel, J.JobStatus FROM (MaintenanceJobs AS J INNER JOIN Breakdowns AS B ON J.BreakdownID=B.BreakdownID) INNER JOIN Assets AS A ON B.AssetID=A.AssetID ORDER BY J.JobID DESC")
+        End Function
+        Public Shared Function GetRepairCostsSummary() As DataTable
+            Return Db.Query("SELECT C.CostID, B.BreakdownRef, C.CostType, C.Description, C.Amount, C.RecordedAt FROM (RepairCosts AS C INNER JOIN MaintenanceJobs AS J ON C.JobID=J.JobID) INNER JOIN Breakdowns AS B ON J.BreakdownID=B.BreakdownID ORDER BY C.CostID DESC")
+        End Function
+        Public Shared Function GetEscalationLogs() As DataTable
+            Return Db.Query("SELECT E.EscalationID, B.BreakdownRef, A.AssetCode, A.EquipmentName, E.EscalationLevel, E.EscalatedAt, E.NotifiedTo, E.NotificationStatus, E.Reason FROM (EscalationLogs AS E INNER JOIN Breakdowns AS B ON E.BreakdownID=B.BreakdownID) INNER JOIN Assets AS A ON B.AssetID=A.AssetID ORDER BY E.EscalationID DESC")
+
+    End Class
+End Namespace
