@@ -219,5 +219,23 @@ Namespace HBMS.Desktop.Services
             Dim payload = New With {.generatedAt = DateTimeOffset.Now.ToString("o"), .reportingDefinition = "Current asset status snapshot; not time-weighted uptime.", .departments = departments}
             Dim json = SerializeJson(payload)
             Dim directory = IO.Path.GetDirectoryName(outputPath)
+            If Not String.IsNullOrWhiteSpace(directory) Then IO.Directory.CreateDirectory(directory)
+            Dim utf8NoBom As New UTF8Encoding(False)
+            File.WriteAllText(outputPath, json, utf8NoBom)
+            ' Also emit JS global wrapper for file:// browser compatibility and live-snapshot.json
+            Dim jsPath = Path.Combine(directory, "uptime.js")
+            File.WriteAllText(jsPath, "window.HBMS_UPTIME_DATA = " & json & ";", utf8NoBom)
+            Dim portalRoot = Path.GetDirectoryName(directory)
+            If Not String.IsNullOrWhiteSpace(portalRoot) AndAlso String.Equals(Path.GetFileName(directory), "data", StringComparison.OrdinalIgnoreCase) AndAlso File.Exists(Path.Combine(portalRoot, "index.html")) Then
+                Dim overdueCnt = CInt(Db.Query("SELECT Count(*) FROM EscalationLogs").Rows(0)(0))
+                Dim pct = If(total = 0, 0.0, Math.Round(100.0 * operational / total, 1))
+                Dim livePayload = New With {.generatedAt = DateTimeOffset.UtcNow.ToString("o"), .activeBreakdowns = totalOpen, .overdueCritical = overdueCnt, .operationalAssets = operational, .totalAssets = total, .uptimePercentage = pct}
+                File.WriteAllText(Path.Combine(portalRoot, "live-snapshot.json"), SerializeJson(livePayload), utf8NoBom)
+            End If
+        End Sub
+
+        Public Shared Sub AddUser(fullName As String, username As String, password As String, roleName As String)
+            If String.IsNullOrWhiteSpace(fullName) OrElse String.IsNullOrWhiteSpace(username) OrElse password.Length < 10 Then Throw New ArgumentException("Enter a name, username and password of at least 10 characters.")
+            Dim existing = Db.Query("SELECT UserID FROM Users WHERE Username=?", Db.P("u", username.Trim()))
     End Class
 End Namespace
