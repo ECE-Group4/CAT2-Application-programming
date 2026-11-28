@@ -31,3 +31,19 @@ Namespace HBMS.Desktop.Services
                 Case Else : Return Severity.Low
             End Select
         End Function
+
+        Public Shared Function GetBreakdowns(Optional openOnly As Boolean = True) As DataTable
+            Dim sql = "SELECT B.BreakdownID,B.BreakdownRef,A.AssetCode,A.EquipmentName,W.WardName,B.Severity,B.ReportedAt,B.ResponseDeadline,B.Status FROM (Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID=A.AssetID) INNER JOIN Wards AS W ON A.WardID=W.WardID"
+            If openOnly Then sql &= " WHERE B.Status NOT IN ('Closed','Cancelled')"
+            sql &= " ORDER BY B.ReportedAt ASC"
+            Dim rawTable = Db.Query(sql)
+            ' Rank active breakdowns through the in-memory PriorityQueueService binary max-heap
+            Dim pq As New PriorityQueueService()
+            Dim rowMap As New Dictionary(Of Integer, DataRow)()
+            For Each r As DataRow In rawTable.Rows
+                Dim id = CInt(r("BreakdownID"))
+                rowMap(id) = r
+                pq.Enqueue(New BreakdownItem With {
+                    .BreakdownID = id,
+                    .BreakdownRef = CStr(r("BreakdownRef")),
+                    .AssetCode = CStr(r("AssetCode")),
