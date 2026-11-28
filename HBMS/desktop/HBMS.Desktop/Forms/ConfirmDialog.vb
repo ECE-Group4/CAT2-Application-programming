@@ -24,3 +24,16 @@ Namespace HBMS.Desktop.Forms
                 .Location = New Point(185, 100),
                 .Width = 85
             }
+            Dim btnCancel As New Button() With {
+                .Text = "Cancel",
+                .DialogResult = DialogResult.No,
+                .Location = New Point(280, 100),
+                .Width = 85
+            }
+
+            Controls.AddRange({lblMessage, btnConfirm, btnCancel})
+            AcceptButton = btnConfirm
+            CancelButton = btnCancel
+        End Sub
+    End Class
+End Namespace
