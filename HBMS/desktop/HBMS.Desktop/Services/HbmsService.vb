@@ -193,6 +193,13 @@ Namespace HBMS.Desktop.Services
         End Sub
 
         Private Shared Function SerializeJson(payload As Object) As String
+#If NETFRAMEWORK Then
+            Dim ser As New JavaScriptSerializer()
+            Return ser.Serialize(payload)
+#Else
+            Return System.Text.Json.JsonSerializer.Serialize(payload, New System.Text.Json.JsonSerializerOptions With {.WriteIndented = True})
+#End If
+        End Function
 
     End Class
 End Namespace
