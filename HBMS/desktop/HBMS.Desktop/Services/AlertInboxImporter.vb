@@ -41,3 +41,18 @@ Namespace HBMS.Desktop.Services
 #End If
                     Dim duplicate = Db.Query("SELECT ImportedAlertID FROM ImportedAlerts WHERE MessageID=?", Db.P("m", messageId))
                     If duplicate.Rows.Count > 0 Then Continue For
+                    Dim asset = Db.Query("SELECT AssetID FROM Assets WHERE AssetCode=?", Db.P("a", assetCode))
+                    If asset.Rows.Count = 0 Then Throw New InvalidOperationException("Unknown asset code: " & assetCode)
+                    Dim ref = HbmsService.CreateBreakdown(CInt(asset.Rows(0)("AssetID")), userId, severity, "[WARD NETWORK ALERT " & messageId & "] " & description)
+                    Dim b = Db.Query("SELECT BreakdownID FROM Breakdowns WHERE BreakdownRef=?", Db.P("r", ref))
+                    Db.Execute("INSERT INTO ImportedAlerts (MessageID,BreakdownID,ImportedAt,ImportStatus) VALUES (?,?,?,?)", Db.P("m", messageId), Db.P("b", CInt(b.Rows(0)("BreakdownID")), System.Data.OleDb.OleDbType.Integer), Db.P("t", DateTime.Now, System.Data.OleDb.OleDbType.Date), Db.P("s", "IMPORTED"))
+                    imported += 1
+                Catch ex As Exception
+                    ' Keep the source line untouched. Failed records can be corrected/retried; surface the error to the operator.
+                    Throw New InvalidOperationException("Alert inbox import failed for message " & If(messageId, "(unknown)") & ": " & ex.Message, ex)
+                End Try
+            Next
+            Return imported
+        End Function
+    End Class
+End Namespace
