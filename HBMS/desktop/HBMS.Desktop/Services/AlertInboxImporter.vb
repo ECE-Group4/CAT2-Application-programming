@@ -27,3 +27,17 @@ Namespace HBMS.Desktop.Services
                     Dim dict = ser.Deserialize(Of Dictionary(Of String, Object))(line)
                     If dict Is Nothing Then Continue For
                     messageId = Convert.ToString(dict("messageId"))
+                    assetCode = Convert.ToString(dict("assetCode"))
+                    severity = Convert.ToString(dict("severity")).ToUpperInvariant()
+                    description = Convert.ToString(dict("description"))
+#Else
+                    Using doc = JsonDocument.Parse(line)
+                        Dim root = doc.RootElement
+                        messageId = root.GetProperty("messageId").GetString()
+                        assetCode = root.GetProperty("assetCode").GetString()
+                        severity = root.GetProperty("severity").GetString().ToUpperInvariant()
+                        description = root.GetProperty("description").GetString()
+                    End Using
+#End If
+                    Dim duplicate = Db.Query("SELECT ImportedAlertID FROM ImportedAlerts WHERE MessageID=?", Db.P("m", messageId))
+                    If duplicate.Rows.Count > 0 Then Continue For
