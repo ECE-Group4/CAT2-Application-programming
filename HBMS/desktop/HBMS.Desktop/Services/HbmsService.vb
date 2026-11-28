@@ -174,6 +174,24 @@ Namespace HBMS.Desktop.Services
                     Db.Execute("UPDATE Breakdowns SET Status='InProgress' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
                 Case "Repaired"
                     Db.Execute("UPDATE MaintenanceJobs SET CompletedAt=?,JobStatus=?,WorkPerformed=? WHERE JobID=?", Db.P("t", nowAt, OleDbType.Date), Db.P("s", targetStatus), Db.P("n", notes), Db.P("j", jobId, OleDbType.Integer))
+                    Db.Execute("UPDATE Breakdowns SET Status='Repaired' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
+                Case "Verified"
+                    If String.IsNullOrWhiteSpace(notes) Then Throw New ArgumentException("Verification notes are required.")
+                    Db.Execute("UPDATE MaintenanceJobs SET JobStatus=?,VerificationNotes=? WHERE JobID=?", Db.P("s", targetStatus), Db.P("n", notes), Db.P("j", jobId, OleDbType.Integer))
+                    Db.Execute("UPDATE Breakdowns SET Status='Verified' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
+                    Db.Execute("UPDATE Assets SET AssetStatus='OPERATIONAL' WHERE AssetID IN (SELECT AssetID FROM Breakdowns WHERE BreakdownID=?)", Db.P("b", breakdownId, OleDbType.Integer))
+                Case "Closed"
+                    Dim verification = Db.Query("SELECT VerificationNotes FROM MaintenanceJobs WHERE JobID=?", Db.P("j", jobId, OleDbType.Integer))
+                    If verification.Rows.Count = 0 OrElse IsDBNull(verification.Rows(0)("VerificationNotes")) OrElse String.IsNullOrWhiteSpace(CStr(verification.Rows(0)("VerificationNotes"))) Then Throw New InvalidOperationException("Record verification before closing the breakdown.")
+                    Db.Execute("UPDATE MaintenanceJobs SET JobStatus='Closed' WHERE JobID=?", Db.P("j", jobId, OleDbType.Integer))
+                    Db.Execute("UPDATE Breakdowns SET Status='Closed',ClosedAt=? WHERE BreakdownID=?", Db.P("t", nowAt, OleDbType.Date), Db.P("b", breakdownId, OleDbType.Integer))
+                    Db.Execute("UPDATE Assets SET AssetStatus='OPERATIONAL' WHERE AssetID IN (SELECT AssetID FROM Breakdowns WHERE BreakdownID=?)", Db.P("b", breakdownId, OleDbType.Integer))
+                Case Else
+                    Throw New ArgumentException("Unsupported maintenance status.")
+            End Select
+            Db.Execute("INSERT INTO AuditLogs (UserID,EntityName,EntityID,ActionName,Details,OccurredAt) VALUES (?,?,?,?,?,?)", Db.P("u", userId, OleDbType.Integer), Db.P("e", "Breakdown"), Db.P("id", breakdownId, OleDbType.Integer), Db.P("a", "STATUS_CHANGE"), Db.P("d", targetStatus & ": " & notes), Db.P("t", nowAt, OleDbType.Date))
+        End Sub
+
 
     End Class
 End Namespace
