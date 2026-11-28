@@ -201,5 +201,23 @@ Namespace HBMS.Desktop.Services
 #End If
         End Function
 
+        Public Shared Sub PublishUptimeSnapshot(outputPath As String)
+            Dim rows = GetExecutiveUptime()
+            Dim openRows = Db.Query("SELECT W.DepartmentName, Count(B.BreakdownID) AS OpenCount FROM (Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID=A.AssetID) INNER JOIN Wards AS W ON A.WardID=W.WardID WHERE B.Status NOT IN ('Closed','Cancelled') GROUP BY W.DepartmentName")
+            Dim openByDept As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase)
+            For Each r As DataRow In openRows.Rows
+                openByDept(CStr(r("DepartmentName"))) = CInt(r("OpenCount"))
+            Next
+            Dim departments As New List(Of Object)(), total = 0, operational = 0, totalOpen = 0
+            For Each r As DataRow In rows.Rows
+                Dim dept = CStr(r("DepartmentName"))
+                Dim count = CInt(r("AssetCount")), active = If(IsDBNull(r("OperationalCount")), 0, CInt(r("OperationalCount")))
+                Dim openCnt = If(openByDept.ContainsKey(dept), openByDept(dept), 0)
+                total += count : operational += active : totalOpen += openCnt
+                departments.Add(New With {.department = dept, .assets = count, .operational = active, .openBreakdowns = openCnt})
+            Next
+            Dim payload = New With {.generatedAt = DateTimeOffset.Now.ToString("o"), .reportingDefinition = "Current asset status snapshot; not time-weighted uptime.", .departments = departments}
+            Dim json = SerializeJson(payload)
+            Dim directory = IO.Path.GetDirectoryName(outputPath)
     End Class
 End Namespace
