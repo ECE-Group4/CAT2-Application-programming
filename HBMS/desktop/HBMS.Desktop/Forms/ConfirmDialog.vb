@@ -11,3 +11,16 @@ Namespace HBMS.Desktop.Forms
             FormBorderStyle = FormBorderStyle.FixedDialog
             MinimizeBox = False
             MaximizeBox = False
+            ClientSize = New Size(390, 155)
+
+            Dim lblMessage As New Label() With {
+                .Text = message,
+                .Location = New Point(18, 18),
+                .Size = New Size(350, 65)
+            }
+            Dim btnConfirm As New Button() With {
+                .Text = "Confirm",
+                .DialogResult = DialogResult.Yes,
+                .Location = New Point(185, 100),
+                .Width = 85
+            }
