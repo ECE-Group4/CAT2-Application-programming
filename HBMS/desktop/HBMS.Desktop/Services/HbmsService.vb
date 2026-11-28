@@ -156,6 +156,24 @@ Namespace HBMS.Desktop.Services
                     cmd.Parameters.Add(Db.P("j", jobId, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("p", partId, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("q", quantity, OleDbType.Integer)) : cmd.Parameters.Add(Db.P("c", unitCost, OleDbType.Currency)) : cmd.Parameters.Add(Db.P("t", DateTime.Now, OleDbType.Date)) : cmd.ExecuteNonQuery()
                 End Using
                 tx.Commit()
+            End Using
+        End Sub
+        Public Shared Sub AddRepairCost(jobId As Integer, costType As String, description As String, amount As Decimal, userId As Integer)
+            If amount < 0 Then Throw New ArgumentOutOfRangeException("amount")
+            If String.IsNullOrWhiteSpace(description) Then Throw New ArgumentException("Enter a description for this repair cost.")
+            Db.Execute("INSERT INTO RepairCosts (JobID,CostType,Description,Amount,RecordedAt,RecordedByUserID) VALUES (?,?,?,?,?,?)", Db.P("j", jobId, OleDbType.Integer), Db.P("t", costType), Db.P("d", description), Db.P("a", amount, OleDbType.Currency), Db.P("r", DateTime.Now, OleDbType.Date), Db.P("u", userId, OleDbType.Integer))
+        End Sub
+
+        Public Shared Sub AdvanceMaintenance(breakdownId As Integer, targetStatus As String, notes As String, userId As Integer)
+            Dim job = Db.Query("SELECT TOP 1 JobID FROM MaintenanceJobs WHERE BreakdownID=? ORDER BY JobID DESC", Db.P("b", breakdownId, OleDbType.Integer))
+            If job.Rows.Count = 0 Then Throw New InvalidOperationException("Assign an engineer before updating maintenance progress.")
+            Dim jobId = CInt(job.Rows(0)("JobID")), nowAt = DateTime.Now
+            Select Case targetStatus
+                Case "InProgress"
+                    Db.Execute("UPDATE MaintenanceJobs SET StartedAt=?,JobStatus=?,Diagnosis=? WHERE JobID=?", Db.P("t", nowAt, OleDbType.Date), Db.P("s", targetStatus), Db.P("n", notes), Db.P("j", jobId, OleDbType.Integer))
+                    Db.Execute("UPDATE Breakdowns SET Status='InProgress' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
+                Case "Repaired"
+                    Db.Execute("UPDATE MaintenanceJobs SET CompletedAt=?,JobStatus=?,WorkPerformed=? WHERE JobID=?", Db.P("t", nowAt, OleDbType.Date), Db.P("s", targetStatus), Db.P("n", notes), Db.P("j", jobId, OleDbType.Integer))
 
     End Class
 End Namespace
