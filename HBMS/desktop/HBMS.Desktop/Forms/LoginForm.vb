@@ -60,3 +60,19 @@ Namespace HBMS.Desktop.Forms
                     Return
                 End If
 
+                Hide()
+                Using main As New MainForm(CInt(user("UserID")), CStr(user("FullName")), CStr(user("RoleName")))
+                    main.ShowDialog()
+                End Using
+                Close()
+            Catch ex As Exception
+                MessageBox.Show(
+                    "Unable to sign in. Confirm the database is configured and available." & Environment.NewLine & ex.Message,
+                    "HBMS",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                )
+            End Try
+        End Sub
+    End Class
+End Namespace
