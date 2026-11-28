@@ -29,3 +29,18 @@ Namespace HBMS.Desktop.Forms
                 .AutoSize = True
             }
             Dim lblPass As New Label() With {
+                .Text = "Password",
+                .Location = New Point(25, 125),
+                .AutoSize = True
+            }
+            txtUser.Location = New Point(120, 78)
+            txtPassword.Location = New Point(120, 120)
+
+            Dim btnSignIn As New Button() With {
+                .Text = "Sign in",
+                .Location = New Point(120, 168),
+                .Width = 110
+            }
+            AddHandler btnSignIn.Click, AddressOf SignIn
+
+            Controls.AddRange({lblTitle, lblUser, lblPass, txtUser, txtPassword, btnSignIn})
