@@ -130,6 +130,14 @@ Namespace HBMS.Desktop.Services
             Db.Execute("INSERT INTO MaintenanceJobs (BreakdownID,EngineerUserID,AssignedAt,JobStatus) VALUES (?,?,?,?)", Db.P("b", breakdownId, OleDbType.Integer), Db.P("u", engineerId, OleDbType.Integer), Db.P("t", DateTime.Now, OleDbType.Date), Db.P("s", "Assigned"))
             Db.Execute("UPDATE Breakdowns SET Status='Assigned' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
         End Sub
+        Public Shared Function RunEscalations() As Integer
+            Dim overdue = Db.Query("SELECT B.BreakdownID,B.BreakdownRef FROM Breakdowns AS B INNER JOIN Assets AS A ON B.AssetID=A.AssetID WHERE A.Criticality='CRITICAL_CARE' AND B.ResponseAt IS NULL AND B.ResponseDeadline<Now() AND B.Status NOT IN ('Closed','Cancelled') AND NOT EXISTS (SELECT E.EscalationID FROM EscalationLogs AS E WHERE E.BreakdownID=B.BreakdownID AND E.EscalationLevel='FOUR_HOUR_RESPONSE')")
+            For Each r As DataRow In overdue.Rows
+                Db.Execute("INSERT INTO EscalationLogs (BreakdownID,EscalatedAt,EscalationLevel,Reason,NotifiedTo,NotificationStatus) VALUES (?,?,?,?,?,?)", Db.P("b", CInt(r("BreakdownID")), OleDbType.Integer), Db.P("t", DateTime.Now, OleDbType.Date), Db.P("l", "FOUR_HOUR_RESPONSE"), Db.P("r", "Critical-care response window exceeded without recorded response."), Db.P("n", "Biomedical Supervisor"), Db.P("s", "DISPLAYED"))
+            Next
+            Return overdue.Rows.Count
+        End Function
+        Public Shared Sub AddPartUsage(jobId As Integer, partId As Integer, quantity As Integer)
 
     End Class
 End Namespace
