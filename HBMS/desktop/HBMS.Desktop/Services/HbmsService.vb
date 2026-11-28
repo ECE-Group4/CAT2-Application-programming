@@ -112,6 +112,24 @@ Namespace HBMS.Desktop.Services
                     cmd.Parameters.AddRange({Db.P("r", ref), Db.P("a", assetId, OleDbType.Integer), Db.P("u", reporterId, OleDbType.Integer), Db.P("sla", selectedSlaId, OleDbType.Integer), Db.P("t", nowAt, OleDbType.Date), Db.P("s", severity), Db.P("d", description), Db.P("rd", nowAt.AddHours(responseHours), OleDbType.Date), Db.P("xd", nowAt.AddHours(resolutionHours), OleDbType.Date), Db.P("st", "Reported")})
                     cmd.ExecuteNonQuery()
                 End Using
+                Using cmd As New OleDbCommand("UPDATE Assets SET AssetStatus='UNDER_MAINTENANCE' WHERE AssetID=?", c, tx)
+                    cmd.Parameters.Add(Db.P("a", assetId, OleDbType.Integer))
+                    cmd.ExecuteNonQuery()
+                End Using
+                Using cmd As New OleDbCommand("INSERT INTO AuditLogs (UserID,EntityName,ActionName,Details,OccurredAt) VALUES (?,?,?,?,?)", c, tx)
+                    cmd.Parameters.AddRange({Db.P("u", reporterId, OleDbType.Integer), Db.P("e", "Breakdown"), Db.P("a", "CREATE"), Db.P("d", ref & " reported"), Db.P("t", nowAt, OleDbType.Date)}) : cmd.ExecuteNonQuery()
+                End Using
+                tx.Commit()
+            End Using
+            Return ref
+        End Function
+        Public Shared Sub RecordResponse(breakdownId As Integer, userId As Integer)
+            Db.Execute("UPDATE Breakdowns SET ResponseAt=?,ResponseByUserID=?,Status='Responded' WHERE BreakdownID=? AND ResponseAt IS NULL", Db.P("t", DateTime.Now, OleDbType.Date), Db.P("u", userId, OleDbType.Integer), Db.P("b", breakdownId, OleDbType.Integer))
+        End Sub
+        Public Shared Sub AssignEngineer(breakdownId As Integer, engineerId As Integer)
+            Db.Execute("INSERT INTO MaintenanceJobs (BreakdownID,EngineerUserID,AssignedAt,JobStatus) VALUES (?,?,?,?)", Db.P("b", breakdownId, OleDbType.Integer), Db.P("u", engineerId, OleDbType.Integer), Db.P("t", DateTime.Now, OleDbType.Date), Db.P("s", "Assigned"))
+            Db.Execute("UPDATE Breakdowns SET Status='Assigned' WHERE BreakdownID=?", Db.P("b", breakdownId, OleDbType.Integer))
+        End Sub
 
     End Class
 End Namespace
