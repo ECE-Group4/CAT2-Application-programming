@@ -47,3 +47,20 @@ Namespace HBMS.Desktop.Forms
         Private Sub SaveBreakdown(sender As Object, e As EventArgs)
             Try
                 If cboAsset.SelectedValue Is Nothing Then
+                    Throw New InvalidOperationException("Register at least one equipment asset before logging a breakdown.")
+                End If
+                Dim ref = HbmsService.CreateBreakdown(
+                    CInt(cboAsset.SelectedValue),
+                    _userId,
+                    CStr(cboSeverity.SelectedItem),
+                    txtDescription.Text.Trim()
+                )
+                MessageBox.Show("Breakdown registered: " & ref, "Report saved", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                DialogResult = DialogResult.OK
+                Close()
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Unable to save breakdown", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End Try
+        End Sub
+    End Class
+End Namespace
