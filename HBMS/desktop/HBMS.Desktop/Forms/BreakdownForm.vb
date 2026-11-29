@@ -14,3 +14,20 @@ Namespace HBMS.Desktop.Forms
 
         Public Sub New(userId As Integer)
             _userId = userId
+            Text = "Report equipment breakdown"
+            StartPosition = FormStartPosition.CenterParent
+            ClientSize = New Size(510, 330)
+
+            cboAsset.DataSource = HbmsService.GetAssets()
+            cboAsset.DisplayMember = "AssetCode"
+            cboAsset.ValueMember = "AssetID"
+
+            cboSeverity.Items.AddRange({"CRITICAL", "HIGH", "MEDIUM", "LOW"})
+            cboSeverity.SelectedIndex = 0
+
+            AddField("Equipment asset", cboAsset, 25)
+            AddField("Severity", cboSeverity, 75)
+            AddField("Fault description", txtDescription, 125)
+
+            Dim btnSave As New Button() With {
+                .Text = "Submit breakdown",
