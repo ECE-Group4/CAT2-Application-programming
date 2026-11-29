@@ -142,5 +142,23 @@ Namespace HBMS.Desktop.Forms
             cboCategory.Items.AddRange({"Ventilator", "Patient Monitor", "Infusion Pump", "X-Ray"})
             cboCategory.SelectedIndex = 0
 
+            cboWard.DataSource = HbmsService.GetWards()
+            cboWard.DisplayMember = "WardName"
+            cboWard.ValueMember = "WardID"
+
+            cboCrit.Items.AddRange({"CRITICAL_CARE", "HIGH", "STANDARD"})
+            cboCrit.SelectedIndex = 0
+
+            Dim vendors = Database.Db.Query("SELECT VendorID,VendorName FROM Vendors WHERE IsActive=True ORDER BY VendorName")
+            Dim vendorTable As DataTable = vendors.Copy()
+            Dim noneRow = vendorTable.NewRow()
+            noneRow("VendorID") = 0
+            noneRow("VendorName") = "No assigned vendor"
+            vendorTable.Rows.InsertAt(noneRow, 0)
+
+            cboVendor.DataSource = vendorTable
+            cboVendor.DisplayMember = "VendorName"
+            cboVendor.ValueMember = "VendorID"
+
     End Class
 End Namespace
