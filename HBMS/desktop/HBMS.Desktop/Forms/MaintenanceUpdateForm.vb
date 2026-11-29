@@ -27,3 +27,17 @@ Namespace HBMS.Desktop.Forms
             Controls.Add(cboStatus)
 
             Controls.Add(New Label() With {.Text = "Work / verification notes", .Location = New Point(20, 75), .AutoSize = True})
+            txtNotes.Location = New Point(135, 70)
+            Controls.Add(txtNotes)
+
+            Dim btnSave As New Button() With {
+                .Text = "Save update",
+                .Location = New Point(165, 195),
+                .Width = 120
+            }
+            AddHandler btnSave.Click, AddressOf SaveUpdate
+            Controls.Add(btnSave)
+        End Sub
+
+        Private Sub SaveUpdate(sender As Object, e As EventArgs)
+            Try
