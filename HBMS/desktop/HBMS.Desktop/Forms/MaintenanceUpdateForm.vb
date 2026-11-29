@@ -41,3 +41,18 @@ Namespace HBMS.Desktop.Forms
 
         Private Sub SaveUpdate(sender As Object, e As EventArgs)
             Try
+                HbmsService.AdvanceMaintenance(
+                    _breakdownId,
+                    CStr(cboStatus.SelectedItem),
+                    txtNotes.Text.Trim(),
+                    _userId
+                )
+                MessageBox.Show("Maintenance status updated.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                DialogResult = DialogResult.OK
+                Close()
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Unable to update maintenance", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End Try
+        End Sub
+    End Class
+End Namespace
