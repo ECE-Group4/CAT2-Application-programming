@@ -178,5 +178,10 @@ Namespace HBMS.Desktop.Forms
                 End Sub,
                 Sub() grid.DataSource = HbmsService.GetAssets()
             )
+            Return page
+        End Function
+
+        Private Function BuildPartTab() As TabPage
+
     End Class
 End Namespace
