@@ -50,3 +50,21 @@ Namespace HBMS.Desktop.Forms
             Try
                 If cboJob.SelectedValue Is Nothing Then
                     Throw New InvalidOperationException("Assign an engineer to a breakdown first to create a maintenance job.")
+                End If
+
+                HbmsService.AddRepairCost(
+                    CInt(cboJob.SelectedValue),
+                    CStr(cboType.SelectedItem),
+                    txtDescription.Text.Trim(),
+                    numAmount.Value,
+                    _userId
+                )
+                MessageBox.Show("Repair cost saved.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                DialogResult = DialogResult.OK
+                Close()
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Unable to save cost", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End Try
+        End Sub
+    End Class
+End Namespace
