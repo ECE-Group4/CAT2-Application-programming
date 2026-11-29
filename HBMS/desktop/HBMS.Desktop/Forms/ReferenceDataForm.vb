@@ -76,3 +76,19 @@ Namespace HBMS.Desktop.Forms
         Private Function BuildWardTab() As TabPage
             Dim page = NewTab("Wards")
             Dim grid = AddGrid(page, AddressOf HbmsService.GetWards)
+            grid.Location = New Point(20, 20)
+            grid.Size = New Size(850, 470)
+            Return page
+        End Function
+
+        Private Function BuildUserTab() As TabPage
+            Dim page = NewTab("Staff accounts")
+            Dim txtName As New TextBox()
+            Dim txtUser As New TextBox()
+            Dim txtPassword As New TextBox() With {.UseSystemPasswordChar = True}
+            Dim cboRole As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList}
+            cboRole.Items.AddRange({"ADMIN", "SUPERVISOR", "ENGINEER", "WARD_REPORTER", "STORE", "EXECUTIVE"})
+            cboRole.SelectedIndex = 2
+
+            AddInput(page, "Full name", txtName, 35)
+            AddInput(page, "Username", txtUser, 85)
