@@ -160,5 +160,23 @@ Namespace HBMS.Desktop.Forms
             cboVendor.DisplayMember = "VendorName"
             cboVendor.ValueMember = "VendorID"
 
+            AddInput(page, "Asset code", txtCode, 25)
+            AddInput(page, "Equipment name", txtName, 75)
+            AddInput(page, "Category", cboCategory, 125)
+            AddInput(page, "Ward", cboWard, 175)
+            AddInput(page, "Criticality", cboCrit, 225)
+            AddInput(page, "Service vendor", cboVendor, 275)
+
+            Dim grid = AddGrid(page, AddressOf HbmsService.GetAssets)
+            AddSave(
+                page,
+                "Register asset",
+                Sub()
+                    If cboWard.SelectedValue Is Nothing Then Throw New InvalidOperationException("Select a valid ward.")
+                    Dim selectedVendor As Object = If(CInt(cboVendor.SelectedValue) = 0, DBNull.Value, CObj(CInt(cboVendor.SelectedValue)))
+                    HbmsService.AddAsset(txtCode.Text, txtName.Text, cboCategory.Text, CInt(cboWard.SelectedValue), CStr(cboCrit.SelectedItem), selectedVendor)
+                End Sub,
+                Sub() grid.DataSource = HbmsService.GetAssets()
+            )
     End Class
 End Namespace
