@@ -60,3 +60,19 @@ Namespace HBMS.Desktop.Forms
                 .Height = 32
             }
             AddHandler btn.Click,
+                Sub()
+                    Try
+                        action()
+                        If refresh IsNot Nothing Then refresh()
+                        MessageBox.Show("Record saved.", "HBMS", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Catch ex As Exception
+                        MessageBox.Show(ex.Message, "Unable to save record", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End Try
+                End Sub
+            page.Controls.Add(btn)
+            Return btn
+        End Function
+
+        Private Function BuildWardTab() As TabPage
+            Dim page = NewTab("Wards")
+            Dim grid = AddGrid(page, AddressOf HbmsService.GetWards)
