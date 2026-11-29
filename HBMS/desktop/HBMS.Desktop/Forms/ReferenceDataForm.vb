@@ -29,3 +29,19 @@ Namespace HBMS.Desktop.Forms
         End Function
 
         Private Sub AddInput(page As TabPage, label As String, control As Control, y As Integer)
+            page.Controls.Add(New Label() With {.Text = label, .Location = New Point(20, y + 4), .AutoSize = True})
+            control.Location = New Point(175, y)
+            control.Width = 260
+            page.Controls.Add(control)
+        End Sub
+
+        Private Function AddGrid(page As TabPage, loader As Func(Of DataTable)) As DataGridView
+            Dim grid As New DataGridView() With {
+                .Location = New Point(455, 20),
+                .Size = New Size(415, 470),
+                .Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right,
+                .ReadOnly = True,
+                .AllowUserToAddRows = False,
+                .AllowUserToDeleteRows = False,
+                .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                .SelectionMode = DataGridViewSelectionMode.FullRowSelect,
