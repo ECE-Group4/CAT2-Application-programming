@@ -30,3 +30,19 @@ Namespace HBMS.Desktop.Forms
 
             Dim btnSave As New Button() With {
                 .Text = "Record usage",
+                .Location = New Point(150, 175),
+                .Width = 130
+            }
+            AddHandler btnSave.Click, AddressOf SaveUsage
+            Controls.Add(btnSave)
+        End Sub
+
+        Private Sub AddField(label As String, control As Control, y As Integer)
+            Controls.Add(New Label() With {.Text = label, .Location = New Point(20, y), .AutoSize = True})
+            control.Location = New Point(145, y - 4)
+            Controls.Add(control)
+        End Sub
+
+        Private Sub SaveUsage(sender As Object, e As EventArgs)
+            Try
+                If cboJob.SelectedValue Is Nothing Then
