@@ -12,3 +12,18 @@ Namespace HBMS.Desktop.Forms
         Private ReadOnly cboStatus As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList, .Width = 210}
         Private ReadOnly txtNotes As New TextBox() With {.Multiline = True, .Width = 320, .Height = 100, .ScrollBars = ScrollBars.Vertical}
 
+        Public Sub New(breakdownId As Integer, userId As Integer)
+            _breakdownId = breakdownId
+            _userId = userId
+            Text = "Update maintenance progress"
+            StartPosition = FormStartPosition.CenterParent
+            ClientSize = New Size(480, 270)
+
+            cboStatus.Items.AddRange({"InProgress", "Repaired", "Verified", "Closed"})
+            cboStatus.SelectedIndex = 0
+
+            Controls.Add(New Label() With {.Text = "New status", .Location = New Point(20, 30), .AutoSize = True})
+            cboStatus.Location = New Point(135, 25)
+            Controls.Add(cboStatus)
+
+            Controls.Add(New Label() With {.Text = "Work / verification notes", .Location = New Point(20, 75), .AutoSize = True})
