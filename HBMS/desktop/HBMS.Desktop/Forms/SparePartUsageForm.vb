@@ -46,3 +46,19 @@ Namespace HBMS.Desktop.Forms
         Private Sub SaveUsage(sender As Object, e As EventArgs)
             Try
                 If cboJob.SelectedValue Is Nothing Then
+                    Throw New InvalidOperationException("Assign an engineer to a breakdown first to create a maintenance job.")
+                End If
+                If cboPart.SelectedValue Is Nothing Then
+                    Throw New InvalidOperationException("Register at least one spare part before recording usage.")
+                End If
+
+                HbmsService.AddPartUsage(CInt(cboJob.SelectedValue), CInt(cboPart.SelectedValue), CInt(numQty.Value))
+                MessageBox.Show("Part usage recorded and stock updated.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                DialogResult = DialogResult.OK
+                Close()
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Unable to record usage", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End Try
+        End Sub
+    End Class
+End Namespace
