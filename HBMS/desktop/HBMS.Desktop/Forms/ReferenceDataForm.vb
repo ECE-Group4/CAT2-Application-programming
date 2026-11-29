@@ -45,3 +45,18 @@ Namespace HBMS.Desktop.Forms
                 .AllowUserToDeleteRows = False,
                 .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 .SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                .BackgroundColor = Color.White,
+                .DataSource = loader()
+            }
+            page.Controls.Add(grid)
+            Return grid
+        End Function
+
+        Private Function AddSave(page As TabPage, caption As String, action As Action, Optional refresh As Action = Nothing) As Button
+            Dim btn As New Button() With {
+                .Text = caption,
+                .Location = New Point(175, 360),
+                .Width = 150,
+                .Height = 32
+            }
+            AddHandler btn.Click,
