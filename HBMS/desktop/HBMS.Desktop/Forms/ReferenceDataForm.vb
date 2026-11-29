@@ -124,5 +124,23 @@ Namespace HBMS.Desktop.Forms
             AddSave(
                 page,
                 "Add vendor",
+                Sub() HbmsService.AddVendor(txtCode.Text, txtName.Text, txtContact.Text, txtPhone.Text, txtEmail.Text),
+                Sub() grid.DataSource = HbmsService.GetVendors()
+            )
+            Return page
+        End Function
+
+        Private Function BuildAssetTab() As TabPage
+            Dim page = NewTab("Equipment assets")
+            Dim txtCode As New TextBox()
+            Dim txtName As New TextBox()
+            Dim cboCategory As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDown}
+            Dim cboWard As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList}
+            Dim cboCrit As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList}
+            Dim cboVendor As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList}
+
+            cboCategory.Items.AddRange({"Ventilator", "Patient Monitor", "Infusion Pump", "X-Ray"})
+            cboCategory.SelectedIndex = 0
+
     End Class
 End Namespace
