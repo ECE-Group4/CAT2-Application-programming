@@ -106,5 +106,23 @@ Namespace HBMS.Desktop.Forms
             Return page
         End Function
 
+        Private Function BuildVendorTab() As TabPage
+            Dim page = NewTab("Vendors")
+            Dim txtCode As New TextBox()
+            Dim txtName As New TextBox()
+            Dim txtContact As New TextBox()
+            Dim txtPhone As New TextBox()
+            Dim txtEmail As New TextBox()
+
+            AddInput(page, "Vendor code", txtCode, 35)
+            AddInput(page, "Vendor name", txtName, 85)
+            AddInput(page, "Contact person", txtContact, 135)
+            AddInput(page, "Phone", txtPhone, 185)
+            AddInput(page, "Email", txtEmail, 235)
+
+            Dim grid = AddGrid(page, AddressOf HbmsService.GetVendors)
+            AddSave(
+                page,
+                "Add vendor",
     End Class
 End Namespace
