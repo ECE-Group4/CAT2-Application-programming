@@ -92,3 +92,19 @@ Namespace HBMS.Desktop.Forms
 
             AddInput(page, "Full name", txtName, 35)
             AddInput(page, "Username", txtUser, 85)
+            AddInput(page, "Password (10+ chars)", txtPassword, 135)
+            AddInput(page, "Role", cboRole, 185)
+
+            Dim loadUsers = Function() Database.Db.Query("SELECT UserID,FullName,Username,RoleName,IsActive FROM Users ORDER BY UserID")
+            Dim grid = AddGrid(page, loadUsers)
+            AddSave(
+                page,
+                "Create account",
+                Sub() HbmsService.AddUser(txtName.Text, txtUser.Text, txtPassword.Text, CStr(cboRole.SelectedItem)),
+                Sub() grid.DataSource = loadUsers()
+            )
+            Return page
+        End Function
+
+    End Class
+End Namespace
