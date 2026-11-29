@@ -15,3 +15,21 @@ Namespace HBMS.Desktop.Forms
 
         Public Sub New(userId As Integer)
             _userId = userId
+            Text = "Record repair cost"
+            StartPosition = FormStartPosition.CenterParent
+            ClientSize = New Size(480, 270)
+
+            cboJob.DataSource = HbmsService.GetMaintenanceJobs()
+            cboJob.DisplayMember = "JobLabel"
+            cboJob.ValueMember = "JobID"
+
+            cboType.Items.AddRange({"Internal Labor", "Spare Parts", "External Vendor Fee", "Other"})
+            cboType.SelectedIndex = 0
+
+            AddField("Maintenance job", cboJob, 30)
+            AddField("Cost category", cboType, 75)
+            AddField("Description", txtDescription, 120)
+            AddField("Amount (KES)", numAmount, 165)
+
+            Dim btnSave As New Button() With {
+                .Text = "Save cost",
