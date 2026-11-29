@@ -33,3 +33,20 @@ Namespace HBMS.Desktop.Forms
 
             Dim btnSave As New Button() With {
                 .Text = "Save cost",
+                .Location = New Point(155, 215),
+                .Width = 120
+            }
+            AddHandler btnSave.Click, AddressOf SaveCost
+            Controls.Add(btnSave)
+        End Sub
+
+        Private Sub AddField(label As String, control As Control, y As Integer)
+            Controls.Add(New Label() With {.Text = label, .Location = New Point(20, y), .AutoSize = True})
+            control.Location = New Point(150, y - 4)
+            Controls.Add(control)
+        End Sub
+
+        Private Sub SaveCost(sender As Object, e As EventArgs)
+            Try
+                If cboJob.SelectedValue Is Nothing Then
+                    Throw New InvalidOperationException("Assign an engineer to a breakdown first to create a maintenance job.")
