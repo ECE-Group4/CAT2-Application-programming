@@ -31,3 +31,19 @@ Namespace HBMS.Desktop.Forms
 
             Dim btnSave As New Button() With {
                 .Text = "Submit breakdown",
+                .Location = New Point(155, 260),
+                .Width = 150
+            }
+            AddHandler btnSave.Click, AddressOf SaveBreakdown
+            Controls.Add(btnSave)
+        End Sub
+
+        Private Sub AddField(label As String, control As Control, y As Integer)
+            Controls.Add(New Label() With {.Text = label, .Location = New Point(25, y), .AutoSize = True})
+            control.Location = New Point(155, y - 4)
+            Controls.Add(control)
+        End Sub
+
+        Private Sub SaveBreakdown(sender As Object, e As EventArgs)
+            Try
+                If cboAsset.SelectedValue Is Nothing Then
