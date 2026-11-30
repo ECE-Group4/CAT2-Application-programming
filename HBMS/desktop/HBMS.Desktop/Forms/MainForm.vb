@@ -322,6 +322,24 @@ Namespace HBMS.Desktop.Forms
                 f.AcceptButton = btnOk
                 If f.ShowDialog(Me) = DialogResult.OK Then
                     HbmsService.AssignEngineer(id.Value, CInt(cbo.SelectedValue))
+                End If
+            End Using
+            RefreshBreakdowns()
+        End Sub
+
+        Private Sub UpdateMaintenance()
+            Dim id = SelectedBreakdownId()
+            If Not id.HasValue Then
+                MessageBox.Show("Select a breakdown first.")
+                Return
+            End If
+            Using f As New MaintenanceUpdateForm(id.Value, _userId)
+                If f.ShowDialog(Me) = DialogResult.OK Then RefreshAll()
+            End Using
+        End Sub
+
+        Private Sub PublishPortalData()
+            Try
 
     End Class
 End Namespace
