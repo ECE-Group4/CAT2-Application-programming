@@ -207,5 +207,31 @@ Namespace HBMS.Desktop.Forms
 
         Private Function BuildSlaTab() As TabPage
             Dim page = NewTab("Vendor SLAs")
+            Dim cboVendor As New ComboBox() With {.DropDownStyle = ComboBoxStyle.DropDownList}
+            Dim txtName As New TextBox() With {.Text = "Standard SLA"}
+            Dim numResponse As New NumericUpDown() With {.Maximum = 720, .Minimum = 0.25D, .DecimalPlaces = 2, .Value = 4}
+            Dim numResolution As New NumericUpDown() With {.Maximum = 2000, .Minimum = 0.5D, .DecimalPlaces = 2, .Value = 24}
+
+            cboVendor.DataSource = Database.Db.Query("SELECT VendorID,VendorName FROM Vendors WHERE IsActive=True ORDER BY VendorName")
+            cboVendor.DisplayMember = "VendorName"
+            cboVendor.ValueMember = "VendorID"
+
+            AddInput(page, "Vendor", cboVendor, 45)
+            AddInput(page, "SLA name", txtName, 95)
+            AddInput(page, "Response hours", numResponse, 145)
+            AddInput(page, "Resolution hours", numResolution, 195)
+
+            Dim grid = AddGrid(page, AddressOf HbmsService.GetVendorSlas)
+            AddSave(
+                page,
+                "Add SLA",
+                Sub()
+                    If cboVendor.SelectedValue Is Nothing Then Throw New InvalidOperationException("Register a vendor before adding an SLA.")
+                    HbmsService.AddVendorSla(CInt(cboVendor.SelectedValue), txtName.Text, CDbl(numResponse.Value), CDbl(numResolution.Value))
+                End Sub,
+                Sub() grid.DataSource = HbmsService.GetVendorSlas()
+            )
+            Return page
+        End Function
     End Class
 End Namespace
