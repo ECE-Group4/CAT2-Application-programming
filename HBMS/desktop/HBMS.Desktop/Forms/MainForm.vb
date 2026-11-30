@@ -30,3 +30,20 @@ Namespace HBMS.Desktop.Forms
             WindowState = FormWindowState.Maximized
             MinimumSize = New Size(1000, 650)
 
+            Dim header As New Panel() With {
+                .Dock = DockStyle.Top,
+                .Height = 66,
+                .BackColor = Color.FromArgb(25, 53, 72)
+            }
+            header.Controls.Add(New Label() With {
+                .Text = "HOSPITAL BIOMEDICAL MAINTENANCE",
+                .ForeColor = Color.White,
+                .Font = New Font("Segoe UI", 15, FontStyle.Bold),
+                .Location = New Point(18, 8),
+                .AutoSize = True
+            })
+            header.Controls.Add(New Label() With {
+                .Text = _fullName & "  |  " & _role,
+                .ForeColor = Color.WhiteSmoke,
+                .Location = New Point(20, 39),
+                .AutoSize = True
