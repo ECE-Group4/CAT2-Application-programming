@@ -80,3 +80,19 @@ Namespace HBMS.Desktop.Forms
             AddButton(toolbar, "Record response", AddressOf RecordResponse)
             AddButton(toolbar, "Assign engineer", AddressOf AssignEngineer)
             AddButton(toolbar, "Update maintenance", AddressOf UpdateMaintenance)
+            AddButton(toolbar, "Import ward alerts", AddressOf ImportAlerts)
+            AddButton(toolbar, "Publish portal data", AddressOf PublishPortalData)
+            AddButton(toolbar, "Refresh", Sub() RefreshBreakdowns())
+
+            ConfigureGrid(gridBreakdowns)
+            page.Controls.Add(gridBreakdowns)
+            page.Controls.Add(toolbar)
+            Return page
+        End Function
+
+        Private Function BuildGridTab(caption As String, grid As DataGridView, refresh As Action) As TabPage
+            Dim page As New TabPage(caption)
+            Dim toolbar As New FlowLayoutPanel() With {
+                .Dock = DockStyle.Top,
+                .Height = 45,
+                .Padding = New Padding(6)
