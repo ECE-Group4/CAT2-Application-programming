@@ -189,5 +189,23 @@ Namespace HBMS.Desktop.Forms
             Dim numReorder As New NumericUpDown() With {.Maximum = 100000}
             Dim numCost As New NumericUpDown() With {.Maximum = 100000000, .DecimalPlaces = 2}
 
+            AddInput(page, "Part code", txtCode, 45)
+            AddInput(page, "Part name", txtName, 95)
+            AddInput(page, "Opening quantity", numQty, 145)
+            AddInput(page, "Reorder level", numReorder, 195)
+            AddInput(page, "Unit cost (KES)", numCost, 245)
+
+            Dim grid = AddGrid(page, AddressOf HbmsService.GetParts)
+            AddSave(
+                page,
+                "Add spare part",
+                Sub() HbmsService.AddPart(txtCode.Text, txtName.Text, CInt(numQty.Value), CInt(numReorder.Value), numCost.Value),
+                Sub() grid.DataSource = HbmsService.GetParts()
+            )
+            Return page
+        End Function
+
+        Private Function BuildSlaTab() As TabPage
+            Dim page = NewTab("Vendor SLAs")
     End Class
 End Namespace
