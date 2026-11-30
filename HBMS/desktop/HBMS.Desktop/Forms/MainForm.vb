@@ -180,5 +180,23 @@ Namespace HBMS.Desktop.Forms
             End Try
         End Sub
 
+        Private Sub RefreshAssets()
+            gridAssets.DataSource = HbmsService.GetAssets()
+            If gridAssets.Columns.Contains("AssetID") Then
+                gridAssets.Columns("AssetID").Visible = False
+            End If
+        End Sub
+
+        Private Sub RefreshParts()
+            gridParts.DataSource = HbmsService.GetParts()
+            If gridParts.Columns.Contains("PartID") Then
+                gridParts.Columns("PartID").Visible = False
+            End If
+        End Sub
+
+        Private Sub RefreshCosts()
+            Dim costs = HbmsService.GetRepairCostsSummary()
+            gridCosts.DataSource = costs
+
     End Class
 End Namespace
