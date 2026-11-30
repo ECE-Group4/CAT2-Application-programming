@@ -47,3 +47,19 @@ Namespace HBMS.Desktop.Forms
                 .ForeColor = Color.WhiteSmoke,
                 .Location = New Point(20, 39),
                 .AutoSize = True
+            })
+
+            Dim tabs As New TabControl() With {.Dock = DockStyle.Fill}
+            tabs.TabPages.Add(BuildBreakdownTab())
+            tabs.TabPages.Add(BuildGridTab("Equipment assets", gridAssets, AddressOf RefreshAssets))
+            tabs.TabPages.Add(BuildGridTab("Spare parts", gridParts, AddressOf RefreshParts))
+            tabs.TabPages.Add(BuildGridTab("Repair costs", gridCosts, AddressOf RefreshCosts))
+            tabs.TabPages.Add(BuildGridTab("SLA escalations", gridEscalations, AddressOf RefreshEscalations))
+            tabs.TabPages.Add(BuildGridTab("Department uptime", gridUptime, AddressOf RefreshUptime))
+
+            status.Items.Add(New ToolStripStatusLabel("Ready"))
+
+            Controls.Add(tabs)
+            Controls.Add(header)
+            Controls.Add(status)
+
