@@ -129,3 +129,20 @@ Namespace HBMS.Desktop.Forms
                 .Text = caption,
                 .AutoSize = True,
                 .Height = 30,
+                .Margin = New Padding(4)
+            }
+            AddHandler btn.Click, Sub() action()
+            parent.Controls.Add(btn)
+        End Sub
+
+        Private Function SelectedBreakdownId() As Integer?
+            If gridBreakdowns.CurrentRow Is Nothing Then Return Nothing
+            Return Convert.ToInt32(gridBreakdowns.CurrentRow.Cells("BreakdownID").Value)
+        End Function
+
+        Private Sub RefreshAll()
+            Try
+                Dim newlyEscalated = HbmsService.RunEscalations()
+
+    End Class
+End Namespace
