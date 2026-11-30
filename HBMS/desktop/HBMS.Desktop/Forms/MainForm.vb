@@ -143,6 +143,24 @@ Namespace HBMS.Desktop.Forms
         Private Sub RefreshAll()
             Try
                 Dim newlyEscalated = HbmsService.RunEscalations()
+                RefreshBreakdowns()
+                RefreshAssets()
+                RefreshParts()
+                RefreshCosts()
+                RefreshEscalations()
+                RefreshUptime()
+
+                Dim overdue = Database.Db.Query("SELECT Count(*) AS C FROM EscalationLogs WHERE NotificationStatus='DISPLAYED'")
+                If overdue.Rows.Count > 0 AndAlso CInt(overdue.Rows(0)("C")) > 0 Then
+                    status.Items(0).Text = "Attention: critical-care 4-hour SLA escalations are recorded (" & CInt(overdue.Rows(0)("C")) & "). Review the queue."
+                End If
+
+                If newlyEscalated > 0 Then
+                    Using dlg As New ConfirmDialog(
+                        "Critical Care 4-Hour SLA Escalation",
+                        newlyEscalated & " critical-care breakdown(s) exceeded the 4-hour response window and were escalated. Review the priority queue now?"
+                    )
+                        dlg.ShowDialog(Me)
 
     End Class
 End Namespace
