@@ -197,6 +197,24 @@ Namespace HBMS.Desktop.Forms
         Private Sub RefreshCosts()
             Dim costs = HbmsService.GetRepairCostsSummary()
             gridCosts.DataSource = costs
+            If gridCosts.Columns.Contains("CostID") Then
+                gridCosts.Columns("CostID").Visible = False
+            End If
+            Dim total As Decimal = 0D
+            For Each r As DataRow In costs.Rows
+                If Not IsDBNull(r("Amount")) Then
+                    total += Convert.ToDecimal(r("Amount"))
+                End If
+            Next
+            status.Items(0).Text = "Recorded maintenance expenditure: KES " & total.ToString("N2")
+        End Sub
+
+        Private Sub RefreshEscalations()
+            gridEscalations.DataSource = HbmsService.GetEscalationLogs()
+            If gridEscalations.Columns.Contains("EscalationID") Then
+                gridEscalations.Columns("EscalationID").Visible = False
+            End If
+        End Sub
 
     End Class
 End Namespace
