@@ -250,6 +250,24 @@ Namespace HBMS.Desktop.Forms
                 Dim total = CInt(r("AssetCount"))
                 Dim operational = If(IsDBNull(r("OperationalCount")), 0, CInt(r("OperationalCount")))
                 r("UptimePercent") = If(total = 0, "N/A", (100.0 * operational / total).ToString("0.0") & "%")
+            Next
+            gridUptime.DataSource = t
+        End Sub
+
+        Private Sub ManageRegisters()
+            If _role <> "ADMIN" AndAlso _role <> "SUPERVISOR" Then
+                MessageBox.Show(
+                    "Only administrators and supervisors can manage reference data.",
+                    "Access restricted",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                )
+                Return
+            End If
+            Using f As New ReferenceDataForm()
+                f.ShowDialog(Me)
+            End Using
+            RefreshAll()
 
     End Class
 End Namespace
