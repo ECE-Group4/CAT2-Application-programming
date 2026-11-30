@@ -96,3 +96,20 @@ Namespace HBMS.Desktop.Forms
                 .Dock = DockStyle.Top,
                 .Height = 45,
                 .Padding = New Padding(6)
+            }
+            AddButton(toolbar, "Refresh", Sub() refresh())
+            If caption = "Spare parts" Then
+                AddButton(toolbar, "Record part usage", AddressOf RecordPartUsage)
+                AddButton(toolbar, "Record repair cost", AddressOf RecordRepairCost)
+            ElseIf caption = "Repair costs" Then
+                AddButton(toolbar, "Record repair cost", AddressOf RecordRepairCost)
+            ElseIf caption = "SLA escalations" Then
+                AddButton(toolbar, "Run 4-hour escalation check", AddressOf RunEscalationCheckNow)
+            End If
+
+            ConfigureGrid(grid)
+            page.Controls.Add(grid)
+            page.Controls.Add(toolbar)
+            Return page
+        End Function
+
