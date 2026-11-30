@@ -233,6 +233,23 @@ Namespace HBMS.Desktop.Forms
                         "No new overdue critical-care 4-hour SLA breaches detected.",
                         "SLA Escalation Monitor",
                         MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    )
+                End If
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Escalation check failed", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
+
+        Private Sub RefreshUptime()
+            Dim t = HbmsService.GetExecutiveUptime()
+            If Not t.Columns.Contains("UptimePercent") Then
+                t.Columns.Add("UptimePercent", GetType(String))
+            End If
+            For Each r As DataRow In t.Rows
+                Dim total = CInt(r("AssetCount"))
+                Dim operational = If(IsDBNull(r("OperationalCount")), 0, CInt(r("OperationalCount")))
+                r("UptimePercent") = If(total = 0, "N/A", (100.0 * operational / total).ToString("0.0") & "%")
 
     End Class
 End Namespace
