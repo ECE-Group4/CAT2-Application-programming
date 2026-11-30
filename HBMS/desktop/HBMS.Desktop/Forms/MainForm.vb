@@ -353,5 +353,23 @@ Namespace HBMS.Desktop.Forms
             End Try
         End Sub
 
+        Private Sub RecordPartUsage()
+            Using f As New SparePartUsageForm()
+                If f.ShowDialog(Me) = DialogResult.OK Then RefreshParts()
+            End Using
+        End Sub
+
+        Private Sub RecordRepairCost()
+            Using f As New RepairCostForm(_userId)
+                If f.ShowDialog(Me) = DialogResult.OK Then RefreshCosts()
+            End Using
+        End Sub
+
+        Private Sub ImportAlerts()
+            Try
+                Dim inbox = Environment.GetEnvironmentVariable("HBMS_ALERT_INBOX")
+                If String.IsNullOrWhiteSpace(inbox) Then
+                    inbox = Path.Combine(Database.Db.ResolveHbmsRoot(), "integration", "inbox", "alerts.jsonl")
+                End If
     End Class
 End Namespace
