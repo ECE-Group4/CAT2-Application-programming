@@ -340,6 +340,9 @@ Namespace HBMS.Desktop.Forms
 
         Private Sub PublishPortalData()
             Try
+                Dim output = Path.Combine(Database.Db.ResolveHbmsRoot(), "portal", "data", "uptime.json")
+                HbmsService.PublishUptimeSnapshot(output)
+                MessageBox.Show(
 
     End Class
 End Namespace
