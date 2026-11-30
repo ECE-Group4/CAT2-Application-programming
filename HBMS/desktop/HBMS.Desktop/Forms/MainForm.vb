@@ -216,5 +216,23 @@ Namespace HBMS.Desktop.Forms
             End If
         End Sub
 
+        Private Sub RunEscalationCheckNow()
+            Try
+                Dim newlyEscalated = HbmsService.RunEscalations()
+                RefreshEscalations()
+                RefreshBreakdowns()
+                If newlyEscalated > 0 Then
+                    Using dlg As New ConfirmDialog(
+                        "Critical Care 4-Hour SLA Escalation",
+                        newlyEscalated & " critical-care breakdown(s) exceeded the 4-hour response window and were escalated."
+                    )
+                        dlg.ShowDialog(Me)
+                    End Using
+                Else
+                    MessageBox.Show(
+                        "No new overdue critical-care 4-hour SLA breaches detected.",
+                        "SLA Escalation Monitor",
+                        MessageBoxButtons.OK,
+
     End Class
 End Namespace
