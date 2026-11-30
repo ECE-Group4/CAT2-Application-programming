@@ -182,6 +182,12 @@ Namespace HBMS.Desktop.Forms
         End Function
 
         Private Function BuildPartTab() As TabPage
+            Dim page = NewTab("Spare parts")
+            Dim txtCode As New TextBox()
+            Dim txtName As New TextBox()
+            Dim numQty As New NumericUpDown() With {.Maximum = 100000}
+            Dim numReorder As New NumericUpDown() With {.Maximum = 100000}
+            Dim numCost As New NumericUpDown() With {.Maximum = 100000000, .DecimalPlaces = 2}
 
     End Class
 End Namespace
