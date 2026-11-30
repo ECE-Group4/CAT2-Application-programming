@@ -63,3 +63,20 @@ Namespace HBMS.Desktop.Forms
             Controls.Add(header)
             Controls.Add(status)
 
+            AddHandler refreshTimer.Tick, AddressOf OnTimerTick
+            refreshTimer.Start()
+            AddHandler Shown, Sub() RefreshAll()
+        End Sub
+
+        Private Function BuildBreakdownTab() As TabPage
+            Dim page As New TabPage("Breakdown queue")
+            Dim toolbar As New FlowLayoutPanel() With {
+                .Dock = DockStyle.Top,
+                .Height = 48,
+                .Padding = New Padding(6)
+            }
+            AddButton(toolbar, "Log breakdown", AddressOf LogBreakdown)
+            AddButton(toolbar, "Manage registers", AddressOf ManageRegisters)
+            AddButton(toolbar, "Record response", AddressOf RecordResponse)
+            AddButton(toolbar, "Assign engineer", AddressOf AssignEngineer)
+            AddButton(toolbar, "Update maintenance", AddressOf UpdateMaintenance)
