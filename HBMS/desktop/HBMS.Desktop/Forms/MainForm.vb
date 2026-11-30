@@ -113,3 +113,19 @@ Namespace HBMS.Desktop.Forms
             Return page
         End Function
 
+        Private Sub ConfigureGrid(grid As DataGridView)
+            grid.Dock = DockStyle.Fill
+            grid.ReadOnly = True
+            grid.AllowUserToAddRows = False
+            grid.AllowUserToDeleteRows = False
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            grid.MultiSelect = False
+            grid.BackgroundColor = Color.White
+        End Sub
+
+        Private Sub AddButton(parent As FlowLayoutPanel, caption As String, action As Action)
+            Dim btn As New Button() With {
+                .Text = caption,
+                .AutoSize = True,
+                .Height = 30,
