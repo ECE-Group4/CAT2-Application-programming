@@ -161,6 +161,24 @@ Namespace HBMS.Desktop.Forms
                         newlyEscalated & " critical-care breakdown(s) exceeded the 4-hour response window and were escalated. Review the priority queue now?"
                     )
                         dlg.ShowDialog(Me)
+                    End Using
+                End If
+            Catch ex As Exception
+                status.Items(0).Text = "Refresh warning: " & ex.Message
+            End Try
+        End Sub
+
+        Private Sub RefreshBreakdowns()
+            Try
+                gridBreakdowns.DataSource = HbmsService.GetBreakdowns()
+                If gridBreakdowns.Columns.Contains("BreakdownID") Then
+                    gridBreakdowns.Columns("BreakdownID").Visible = False
+                End If
+                status.Items(0).Text = "Queue refreshed at " & DateTime.Now.ToString("HH:mm:ss")
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Queue refresh failed", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
 
     End Class
 End Namespace
