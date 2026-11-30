@@ -286,6 +286,24 @@ Namespace HBMS.Desktop.Forms
                 If dlg.ShowDialog(Me) <> DialogResult.Yes Then Return
             End Using
             HbmsService.RecordResponse(id.Value, _userId)
+            RefreshBreakdowns()
+        End Sub
+
+        Private Sub AssignEngineer()
+            Dim id = SelectedBreakdownId()
+            If Not id.HasValue Then
+                MessageBox.Show("Select a breakdown first.")
+                Return
+            End If
+            Dim users = Database.Db.Query("SELECT UserID,FullName FROM Users WHERE IsActive=True AND RoleName IN ('ENGINEER','SUPERVISOR','ADMIN') ORDER BY FullName")
+            If users.Rows.Count = 0 Then
+                MessageBox.Show("Create an engineer account first.")
+                Return
+            End If
+            Using f As New Form() With {
+                .Text = "Assign maintenance job",
+                .StartPosition = FormStartPosition.CenterParent,
+                .ClientSize = New Size(380, 130)
 
     End Class
 End Namespace
