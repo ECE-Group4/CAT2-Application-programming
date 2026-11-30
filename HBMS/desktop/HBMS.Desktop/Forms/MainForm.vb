@@ -343,6 +343,15 @@ Namespace HBMS.Desktop.Forms
                 Dim output = Path.Combine(Database.Db.ResolveHbmsRoot(), "portal", "data", "uptime.json")
                 HbmsService.PublishUptimeSnapshot(output)
                 MessageBox.Show(
+                    "Executive snapshot published to:" & Environment.NewLine & output,
+                    "Portal data",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                )
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Unable to publish portal data", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        End Sub
 
     End Class
 End Namespace
