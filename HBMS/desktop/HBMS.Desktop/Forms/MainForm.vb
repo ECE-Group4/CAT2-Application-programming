@@ -268,6 +268,24 @@ Namespace HBMS.Desktop.Forms
                 f.ShowDialog(Me)
             End Using
             RefreshAll()
+        End Sub
+
+        Private Sub LogBreakdown()
+            Using f As New BreakdownForm(_userId)
+                If f.ShowDialog(Me) = DialogResult.OK Then RefreshAll()
+            End Using
+        End Sub
+
+        Private Sub RecordResponse()
+            Dim id = SelectedBreakdownId()
+            If Not id.HasValue Then
+                MessageBox.Show("Select a breakdown first.")
+                Return
+            End If
+            Using dlg As New ConfirmDialog("Confirm response", "Record that the engineering team has responded to this breakdown?")
+                If dlg.ShowDialog(Me) <> DialogResult.Yes Then Return
+            End Using
+            HbmsService.RecordResponse(id.Value, _userId)
 
     End Class
 End Namespace
