@@ -304,6 +304,24 @@ Namespace HBMS.Desktop.Forms
                 .Text = "Assign maintenance job",
                 .StartPosition = FormStartPosition.CenterParent,
                 .ClientSize = New Size(380, 130)
+            }
+                Dim cbo As New ComboBox() With {
+                    .DataSource = users,
+                    .DisplayMember = "FullName",
+                    .ValueMember = "UserID",
+                    .DropDownStyle = ComboBoxStyle.DropDownList,
+                    .Location = New Point(20, 20),
+                    .Width = 330
+                }
+                Dim btnOk As New Button() With {
+                    .Text = "Assign",
+                    .DialogResult = DialogResult.OK,
+                    .Location = New Point(140, 70)
+                }
+                f.Controls.AddRange({cbo, btnOk})
+                f.AcceptButton = btnOk
+                If f.ShowDialog(Me) = DialogResult.OK Then
+                    HbmsService.AssignEngineer(id.Value, CInt(cbo.SelectedValue))
 
     End Class
 End Namespace
