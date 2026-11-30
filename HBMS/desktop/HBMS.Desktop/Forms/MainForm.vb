@@ -371,5 +371,29 @@ Namespace HBMS.Desktop.Forms
                 If String.IsNullOrWhiteSpace(inbox) Then
                     inbox = Path.Combine(Database.Db.ResolveHbmsRoot(), "integration", "inbox", "alerts.jsonl")
                 End If
+                Dim count = AlertInboxImporter.ImportPending(inbox, _userId)
+                MessageBox.Show(count & " new ward alert(s) imported.", "Alert import", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                RefreshAll()
+            Catch ex As Exception
+                MessageBox.Show(ex.Message, "Alert import needs attention", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End Try
+        End Sub
+
+        Private Sub OnTimerTick(sender As Object, e As EventArgs)
+            Try
+                HbmsService.RunEscalations()
+                Dim overdue = Database.Db.Query("SELECT Count(*) AS C FROM EscalationLogs WHERE NotificationStatus='DISPLAYED'")
+                If overdue.Rows.Count > 0 AndAlso CInt(overdue.Rows(0)("C")) > 0 Then
+                    status.Items(0).Text = "Attention: response escalations are recorded. Review the queue."
+                End If
+            Catch ex As Exception
+                status.Items(0).Text = "Escalation check failed: " & ex.Message
+            End Try
+        End Sub
+
+        Protected Overrides Sub OnFormClosed(e As FormClosedEventArgs)
+            refreshTimer.Stop()
+            MyBase.OnFormClosed(e)
+        End Sub
     End Class
 End Namespace
