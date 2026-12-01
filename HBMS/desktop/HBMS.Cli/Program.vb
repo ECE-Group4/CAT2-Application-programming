@@ -108,6 +108,24 @@ Namespace HBMS.Cli
                 Next
                 Console.WriteLine(String.Format("  Escalation Check Completed: {0} critical breach(es) flagged.", overdueCount))
 
+                ' 5. Repair Cost Calculation Rollup
+                Console.WriteLine(vbCrLf & "[Step 5] Work Order Repair Cost Accounting:")
+                Dim laborHours As Double = 5.75
+                Dim laborRate As Decimal = 1500.0D
+                Dim laborCost As Decimal = CDec(laborHours) * laborRate
+                Dim sparePartCost As Decimal = 57500.0D ' Expiratory Valve + HEPA Filter
+                Dim vendorFee As Decimal = 25000.0D     ' Draeger Calibration
+                Dim totalCost As Decimal = laborCost + sparePartCost + vendorFee
+
+                Console.WriteLine("  Work Order #1 (BRK-2026-001) Final Billing:")
+                Console.WriteLine(String.Format("    - Internal Labor ({0} hrs @ KES {1:N2}/hr): KES {2:N2}", laborHours, laborRate, laborCost))
+                Console.WriteLine(String.Format("    - Replacement Spare Parts                   : KES {0:N2}", sparePartCost))
+                Console.WriteLine(String.Format("    - External Specialist Vendor Fee           : KES {0:N2}", vendorFee))
+                Console.WriteLine("    -------------------------------------------------------")
+                Console.WriteLine(String.Format("    TOTAL REPAIR EXPENDITURE                    : KES {0:N2}", totalCost))
+
+                ' 6. Export Portal Status Snapshot (Optional)
+                Try
                 Return 0
             Catch ex As Exception
                 Return 1
