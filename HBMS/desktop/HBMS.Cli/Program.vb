@@ -67,3 +67,20 @@ Namespace HBMS.Cli
                     .WardName = "Emergency Department (ED)",
                     .Severity = Severity.High,
                     .ReportedAt = now.AddMinutes(-45),
+                    .ResponseDeadline = now.AddMinutes(195),
+                    .Status = "Pending"
+                }
+
+                Dim b3 As New BreakdownItem With {
+                    .BreakdownID = 103,
+                    .BreakdownRef = "BRK-2026-005",
+                    .AssetCode = "ASSET-PUMP-004",
+                    .EquipmentName = "Emergency Resuscitation Syringe Driver",
+                    .WardName = "Emergency Department (ED)",
+                    .Severity = Severity.Medium,
+                    .ReportedAt = now.AddHours(-5),
+                    .ResponseDeadline = now.AddHours(7),
+                    .Status = "InProgress"
+                }
+
+                pq.Enqueue(b2)
