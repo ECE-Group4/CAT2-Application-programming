@@ -84,3 +84,21 @@ Namespace HBMS.Cli
                 }
 
                 pq.Enqueue(b2)
+                pq.Enqueue(b3)
+                pq.Enqueue(b1)
+
+                Console.WriteLine(String.Format("  Enqueued 3 active incidents. Total in queue: {0}", pq.Count))
+                Dim snapshot = pq.Snapshot()
+                For i As Integer = 0 To snapshot.Count - 1
+                    Dim item = snapshot(i)
+                    Console.WriteLine(String.Format("  Rank #{0}: [{1,-8}] Ref: {2} | {3} | Deadline: {4:yyyy-MM-dd HH:mm:ss}", i + 1, item.Severity, item.BreakdownRef, item.EquipmentName, item.ResponseDeadline))
+                Next
+
+
+                Return 0
+            Catch ex As Exception
+                Return 1
+            End Try
+        End Function
+    End Module
+End Namespace
