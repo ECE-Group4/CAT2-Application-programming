@@ -136,5 +136,23 @@ Namespace HBMS.Tests
             Dim pastClosed As New BreakdownItem With {
                 .BreakdownID = 503,
                 .Status = "Closed",
+                .ResponseDeadline = DateTime.Now.AddHours(-5)
+            }
+            Assert(Not pastClosed.IsOverdue, "Closed item must not be overdue regardless of deadline timestamp.")
+
+            Dim pastCancelled As New BreakdownItem With {
+                .BreakdownID = 504,
+                .Status = "Cancelled",
+                .ResponseDeadline = DateTime.Now.AddHours(-5)
+            }
+            Assert(Not pastCancelled.IsOverdue, "Cancelled item must not be overdue regardless of deadline timestamp.")
+        End Sub
+
+        Private Sub TestPriorityQueueEmptyGuard()
+            Dim pq As New PriorityQueueService()
+            Dim threw As Boolean = False
+            Try
+                pq.Dequeue()
+            Catch ex As InvalidOperationException
     End Module
 End Namespace
