@@ -116,6 +116,7 @@ Namespace HBMS.Tests
             Assert(Not PasswordHasher.Verify("WrongPassword!123", hash), "PasswordHasher must reject invalid password.")
             Assert(Not PasswordHasher.Verify("", hash), "PasswordHasher must reject empty password.")
             Assert(Not PasswordHasher.Verify(rawPassword, "INVALID_FORMAT_STRING"), "PasswordHasher must safely reject malformed hash strings.")
+        End Sub
 
     End Module
 End Namespace
