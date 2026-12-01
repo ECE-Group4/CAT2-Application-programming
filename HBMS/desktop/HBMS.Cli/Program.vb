@@ -32,3 +32,21 @@ Namespace HBMS.Cli
                 ' 2. Biomedical Asset Inventory Ingestion
                 Console.WriteLine(vbCrLf & "[Step 2] Biomedical Equipment Asset Inventory:")
                 Dim assets As New List(Of EquipmentRecord) From {
+                    New EquipmentRecord With {.AssetID = 1, .AssetCode = "ASSET-VENT-001", .EquipmentName = "ICU Mechanical Ventilator", .EquipmentCategory = "Ventilators", .WardID = 1, .Criticality = "Critical Care", .AssetStatus = "Operational"},
+                    New EquipmentRecord With {.AssetID = 4, .AssetCode = "ASSET-VENT-004", .EquipmentName = "Anaesthesia Ventilator Unit", .EquipmentCategory = "Ventilators", .WardID = 2, .Criticality = "Critical Care", .AssetStatus = "Under Maintenance"},
+                    New EquipmentRecord With {.AssetID = 8, .AssetCode = "ASSET-MON-003", .EquipmentName = "Emergency Trauma Bedside Monitor", .EquipmentCategory = "Patient Monitors", .WardID = 3, .Criticality = "Critical Care", .AssetStatus = "Under Maintenance"},
+                    New EquipmentRecord With {.AssetID = 14, .AssetCode = "ASSET-PUMP-004", .EquipmentName = "Emergency Resuscitation Syringe Driver", .EquipmentCategory = "Infusion Pumps", .WardID = 3, .Criticality = "General Care", .AssetStatus = "Under Maintenance"},
+                    New EquipmentRecord With {.AssetID = 17, .AssetCode = "ASSET-XRAY-002", .EquipmentName = "Operating Theatre C-Arm Fluoroscopy", .EquipmentCategory = "X-Ray Units", .WardID = 2, .Criticality = "Critical Care", .AssetStatus = "Operational"}
+                }
+                For Each a In assets
+                    Console.WriteLine(String.Format("  [{0}] {1,-38} | Cat: {2,-15} | Status: {3}", a.AssetCode, a.EquipmentName, a.EquipmentCategory, a.AssetStatus))
+                Next
+
+                ' 3. Priority Queue Triage (Binary Max-Heap)
+                Console.WriteLine(vbCrLf & "[Step 3] Priority Queue Binary Max-Heap Triage:")
+                Dim pq As New PriorityQueueService()
+                Dim now = DateTime.Now
+
+                Dim b1 As New BreakdownItem With {
+                    .BreakdownID = 101,
+                    .BreakdownRef = "BRK-2026-003",
