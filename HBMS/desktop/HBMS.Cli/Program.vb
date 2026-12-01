@@ -50,3 +50,20 @@ Namespace HBMS.Cli
                 Dim b1 As New BreakdownItem With {
                     .BreakdownID = 101,
                     .BreakdownRef = "BRK-2026-003",
+                    .AssetCode = "ASSET-VENT-004",
+                    .EquipmentName = "Anaesthesia Ventilator Unit",
+                    .WardName = "Operating Theatre (OT)",
+                    .Severity = Severity.Critical,
+                    .ReportedAt = now.AddHours(-6),
+                    .ResponseDeadline = now.AddHours(-2),
+                    .Status = "ESCALATED"
+                }
+
+                Dim b2 As New BreakdownItem With {
+                    .BreakdownID = 102,
+                    .BreakdownRef = "BRK-2026-004",
+                    .AssetCode = "ASSET-MON-003",
+                    .EquipmentName = "Emergency Trauma Bedside Monitor",
+                    .WardName = "Emergency Department (ED)",
+                    .Severity = Severity.High,
+                    .ReportedAt = now.AddMinutes(-45),
