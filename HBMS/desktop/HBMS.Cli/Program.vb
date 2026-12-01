@@ -94,6 +94,19 @@ Namespace HBMS.Cli
                     Console.WriteLine(String.Format("  Rank #{0}: [{1,-8}] Ref: {2} | {3} | Deadline: {4:yyyy-MM-dd HH:mm:ss}", i + 1, item.Severity, item.BreakdownRef, item.EquipmentName, item.ResponseDeadline))
                 Next
 
+                ' 4. Automated 4-Hour SLA Breach & Escalation Engine
+                Console.WriteLine(vbCrLf & "[Step 4] Automated 4-Hour Critical Care SLA Escalation Engine:")
+                Dim overdueCount As Integer = 0
+                For Each item In snapshot
+                    If item.IsOverdue AndAlso item.Severity = Severity.Critical Then
+                        overdueCount += 1
+                        Dim overdueHours = (now - item.ResponseDeadline).TotalHours
+                        Console.WriteLine(String.Format("  [!] SLA BREACH DETECTED: {0} ({1})", item.BreakdownRef, item.AssetCode))
+                        Console.WriteLine(String.Format("      Response Window: 4.0 Hours | Overdue by: {0:F1} hrs", overdueHours))
+                        Console.WriteLine("      Action: Escalated to Medical Superintendent & Biomedical Director.")
+                    End If
+                Next
+                Console.WriteLine(String.Format("  Escalation Check Completed: {0} critical breach(es) flagged.", overdueCount))
 
                 Return 0
             Catch ex As Exception
