@@ -32,3 +32,20 @@ Namespace HBMS.Tests
         End Function
 
         Private Sub RunTest(name As String, action As Action)
+            Try
+                action()
+                Console.WriteLine("  [PASS] " & name)
+                _passedTests += 1
+            Catch ex As Exception
+                Console.WriteLine("  [FAIL] " & name & " - Reason: " & ex.Message)
+                _failedTests += 1
+            End Try
+        End Sub
+
+        Private Sub Assert(condition As Boolean, message As String)
+            If Not condition Then
+                Throw New InvalidOperationException("Assertion Failed: " & message)
+            End If
+        End Sub
+
+        Private Sub TestPriorityQueueOrdering()
