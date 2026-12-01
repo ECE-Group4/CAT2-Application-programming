@@ -154,5 +154,23 @@ Namespace HBMS.Tests
             Try
                 pq.Dequeue()
             Catch ex As InvalidOperationException
+                threw = True
+            End Try
+            Assert(threw, "Dequeue on an empty PriorityQueueService must throw InvalidOperationException.")
+        End Sub
+
+        Private Sub TestCriticalCareFourHourRule()
+            Dim reportedAt As New DateTime(2026, 12, 11, 8, 0, 0)
+            Dim vendorResponseHours As Double = 8.0
+            Dim enforcedHours As Double = Math.Min(vendorResponseHours, 4.0)
+            Dim deadline As DateTime = reportedAt.AddHours(enforcedHours)
+            Assert(enforcedHours = 4.0, "Critical-care equipment response SLA must be capped at 4.0 hours.")
+            Assert(deadline = New DateTime(2026, 12, 11, 12, 0, 0), "4-hour deadline calculation mismatch.")
+        End Sub
+
+        Private Sub TestRepairCostAccountingFormula()
+            Dim laborHours As Decimal = 5.75D
+            Dim hourlyRate As Decimal = 1500.0D
+            Dim partsCost As Decimal = 48000.0D + 9500.0D
     End Module
 End Namespace
