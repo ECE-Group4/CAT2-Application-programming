@@ -84,3 +84,20 @@ Namespace HBMS.Tests
 
             Assert(pq.Dequeue().BreakdownRef = "CRIT-001", "FIFO ordering broken on 1st element.")
             Assert(pq.Dequeue().BreakdownRef = "CRIT-002", "FIFO ordering broken on 2nd element.")
+            Assert(pq.Dequeue().BreakdownRef = "CRIT-003", "FIFO ordering broken on 3rd element.")
+        End Sub
+
+        Private Sub TestPriorityQueueSnapshot()
+            Dim pq As New PriorityQueueService()
+            pq.Enqueue(New BreakdownItem With {.BreakdownID = 1, .Severity = Severity.Medium})
+            pq.Enqueue(New BreakdownItem With {.BreakdownID = 2, .Severity = Severity.Critical})
+            pq.Enqueue(New BreakdownItem With {.BreakdownID = 3, .Severity = Severity.High})
+
+            Dim snapshot = pq.Snapshot()
+            Assert(snapshot.Count = 3, "Snapshot must have 3 items.")
+            Assert(snapshot(0).Severity = Severity.Critical, "Snapshot first item must be Critical.")
+            Assert(snapshot(1).Severity = Severity.High, "Snapshot second item must be High.")
+            Assert(snapshot(2).Severity = Severity.Medium, "Snapshot third item must be Medium.")
+            Assert(pq.Count = 3, "Snapshot must not mutate or drain the priority queue.")
+        End Sub
+
