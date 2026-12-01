@@ -15,3 +15,20 @@ Namespace HBMS.Tests
 
             RunTest("PriorityQueue - Strict Max-Heap Ordering (Critical > High > Medium > Low)", AddressOf TestPriorityQueueOrdering)
             RunTest("PriorityQueue - Secondary FIFO Ordering for Identical Severity", AddressOf TestPriorityQueueFIFO)
+            RunTest("PriorityQueue - Non-destructive Snapshot Inspection", AddressOf TestPriorityQueueSnapshot)
+            RunTest("PriorityQueue - Empty Queue Guard Raises InvalidOperationException", AddressOf TestPriorityQueueEmptyGuard)
+            RunTest("PasswordHasher - PBKDF2/SHA-256 Hashing and Positive Verification", AddressOf TestPasswordHasherValid)
+            RunTest("PasswordHasher - Constant-time Rejection for Invalid Password", AddressOf TestPasswordHasherInvalid)
+            RunTest("BreakdownItem - Overdue SLA Evaluation for Open, Closed, and Cancelled States", AddressOf TestBreakdownOverdueEvaluation)
+            RunTest("Domain Records - Structured Value Types Integrity", AddressOf TestDomainRecordStructures)
+            RunTest("SLA Rule - Critical Care 4-Hour Response Window Cap", AddressOf TestCriticalCareFourHourRule)
+            RunTest("Cost Accounting - Composite Maintenance Job Expenditure Formula", AddressOf TestRepairCostAccountingFormula)
+
+            Console.WriteLine("--------------------------------------------------------------------------------")
+            Console.WriteLine(String.Format("Total Tests: {0} | Passed: {1} | Failed: {2}", _passedTests + _failedTests, _passedTests, _failedTests))
+            Console.WriteLine("================================================================================")
+
+            Return If(_failedTests = 0, 0, 1)
+        End Function
+
+        Private Sub RunTest(name As String, action As Action)
