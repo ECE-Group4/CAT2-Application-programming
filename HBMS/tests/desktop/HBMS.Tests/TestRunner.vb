@@ -67,3 +67,20 @@ Namespace HBMS.Tests
             Assert(second.Severity = Severity.High, "2nd dequeued must be High.")
             Dim third = pq.Dequeue()
             Assert(third.Severity = Severity.Medium, "3rd dequeued must be Medium.")
+            Dim fourth = pq.Dequeue()
+            Assert(fourth.Severity = Severity.Low, "4th dequeued must be Low.")
+            Assert(pq.Count = 0, "Queue must be empty after 4 dequeues.")
+        End Sub
+
+        Private Sub TestPriorityQueueFIFO()
+            Dim pq As New PriorityQueueService()
+            Dim crit1 As New BreakdownItem With {.BreakdownID = 101, .BreakdownRef = "CRIT-001", .Severity = Severity.Critical}
+            Dim crit2 As New BreakdownItem With {.BreakdownID = 102, .BreakdownRef = "CRIT-002", .Severity = Severity.Critical}
+            Dim crit3 As New BreakdownItem With {.BreakdownID = 103, .BreakdownRef = "CRIT-003", .Severity = Severity.Critical}
+
+            pq.Enqueue(crit1)
+            pq.Enqueue(crit2)
+            pq.Enqueue(crit3)
+
+            Assert(pq.Dequeue().BreakdownRef = "CRIT-001", "FIFO ordering broken on 1st element.")
+            Assert(pq.Dequeue().BreakdownRef = "CRIT-002", "FIFO ordering broken on 2nd element.")
