@@ -49,3 +49,21 @@ Namespace HBMS.Tests
         End Sub
 
         Private Sub TestPriorityQueueOrdering()
+            Dim pq As New PriorityQueueService()
+            Dim lowItem As New BreakdownItem With {.BreakdownID = 1, .BreakdownRef = "BRK-LOW", .Severity = Severity.Low}
+            Dim critItem As New BreakdownItem With {.BreakdownID = 2, .BreakdownRef = "BRK-CRIT", .Severity = Severity.Critical}
+            Dim medItem As New BreakdownItem With {.BreakdownID = 3, .BreakdownRef = "BRK-MED", .Severity = Severity.Medium}
+            Dim highItem As New BreakdownItem With {.BreakdownID = 4, .BreakdownRef = "BRK-HIGH", .Severity = Severity.High}
+
+            pq.Enqueue(lowItem)
+            pq.Enqueue(critItem)
+            pq.Enqueue(medItem)
+            pq.Enqueue(highItem)
+
+            Assert(pq.Count = 4, "Queue count must be 4.")
+            Dim first = pq.Dequeue()
+            Assert(first.Severity = Severity.Critical, "1st dequeued must be Critical.")
+            Dim second = pq.Dequeue()
+            Assert(second.Severity = Severity.High, "2nd dequeued must be High.")
+            Dim third = pq.Dequeue()
+            Assert(third.Severity = Severity.Medium, "3rd dequeued must be Medium.")
