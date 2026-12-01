@@ -172,5 +172,36 @@ Namespace HBMS.Tests
             Dim laborHours As Decimal = 5.75D
             Dim hourlyRate As Decimal = 1500.0D
             Dim partsCost As Decimal = 48000.0D + 9500.0D
+            Dim vendorFee As Decimal = 25000.0D
+            Dim total As Decimal = (laborHours * hourlyRate) + partsCost + vendorFee
+            Assert(total = 91125.0D, "Composite repair cost must equal KES 91,125.00.")
+        End Sub
+
+        Private Sub TestDomainRecordStructures()
+            Dim equip As EquipmentRecord
+            equip.AssetID = 42
+            equip.AssetCode = "EQ-ICU-001"
+            equip.EquipmentName = "Mindray SV300 Ventilator"
+            equip.EquipmentCategory = "Ventilators"
+            equip.WardID = 1
+            equip.Criticality = "Critical"
+            equip.AssetStatus = "Operational"
+
+            Assert(equip.AssetID = 42, "AssetID mismatch.")
+            Assert(equip.AssetCode = "EQ-ICU-001", "AssetCode mismatch.")
+            Assert(equip.EquipmentName = "Mindray SV300 Ventilator", "EquipmentName mismatch.")
+
+            Dim queueRec As BreakdownQueueRecord
+            queueRec.BreakdownID = 88
+            queueRec.BreakdownRef = "BRK-2026-0088"
+            queueRec.AssetCode = "EQ-ICU-001"
+            queueRec.Severity = "Critical"
+            queueRec.PriorityScore = 100
+            queueRec.ReportedAt = New DateTime(2026, 11, 23, 8, 0, 0)
+            queueRec.ResponseDeadline = New DateTime(2026, 11, 23, 12, 0, 0)
+
+            Assert(queueRec.PriorityScore = 100, "PriorityScore mismatch.")
+            Assert((queueRec.ResponseDeadline - queueRec.ReportedAt).TotalHours = 4.0, "Critical SLA response window must be 4.0 hours.")
+        End Sub
     End Module
 End Namespace
