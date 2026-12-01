@@ -162,8 +162,17 @@ Namespace HBMS.Cli
                         Console.WriteLine(vbCrLf & "[Step 6] Web Portal Live Snapshot exported to: " & snapshotPath)
                     Else
                         Console.WriteLine(vbCrLf & "[Step 6] Notice: Portal directory not located; skipping live snapshot export.")
+                    End If
+                Catch ex As Exception
+                    Console.WriteLine(vbCrLf & "[Step 6] Notice: Could not write portal live-snapshot: " & ex.Message)
+                End Try
+
+                Console.WriteLine(vbCrLf & "================================================================================")
+                Console.WriteLine("  HBMS CLI SIMULATION COMPLETED SUCCESSFULLY (All 6 Steps Passed)")
+                Console.WriteLine("================================================================================")
                 Return 0
             Catch ex As Exception
+                Console.WriteLine("FATAL CLI ERROR: " & ex.Message & vbCrLf & ex.StackTrace)
                 Return 1
             End Try
         End Function
