@@ -101,3 +101,21 @@ Namespace HBMS.Tests
             Assert(pq.Count = 3, "Snapshot must not mutate or drain the priority queue.")
         End Sub
 
+        Private Sub TestPasswordHasherValid()
+            Dim rawPassword As String = "BiomedicalAdmin@2026!"
+            Dim hash = PasswordHasher.HashPassword(rawPassword)
+
+            Assert(hash.StartsWith("PBKDF2$150000$"), "Password hash format must follow PBKDF2$150000$<salt>$<hash>.")
+            Assert(PasswordHasher.Verify(rawPassword, hash), "PasswordHasher must successfully verify matching password.")
+        End Sub
+
+        Private Sub TestPasswordHasherInvalid()
+            Dim rawPassword As String = "BiomedicalAdmin@2026!"
+            Dim hash = PasswordHasher.HashPassword(rawPassword)
+
+            Assert(Not PasswordHasher.Verify("WrongPassword!123", hash), "PasswordHasher must reject invalid password.")
+            Assert(Not PasswordHasher.Verify("", hash), "PasswordHasher must reject empty password.")
+            Assert(Not PasswordHasher.Verify(rawPassword, "INVALID_FORMAT_STRING"), "PasswordHasher must safely reject malformed hash strings.")
+
+    End Module
+End Namespace
