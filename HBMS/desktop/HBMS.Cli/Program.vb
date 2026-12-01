@@ -126,6 +126,24 @@ Namespace HBMS.Cli
 
                 ' 6. Export Portal Status Snapshot (Optional)
                 Try
+                    Dim searchDir = New DirectoryInfo(AppContext.BaseDirectory)
+                    Dim portalDir As DirectoryInfo = Nothing
+                    While searchDir IsNot Nothing
+                        Dim cand = Path.Combine(searchDir.FullName, "HBMS", "portal")
+                        If Directory.Exists(cand) Then
+                            portalDir = New DirectoryInfo(cand)
+                            Exit While
+                        End If
+                        Dim cand2 = Path.Combine(searchDir.FullName, "portal")
+                        If Directory.Exists(cand2) AndAlso File.Exists(Path.Combine(cand2, "index.html")) Then
+                            portalDir = New DirectoryInfo(cand2)
+                            Exit While
+                        End If
+                        searchDir = searchDir.Parent
+                    End While
+
+                    If portalDir IsNot Nothing Then
+                        Dim snapshotPath = Path.Combine(portalDir.FullName, "live-snapshot.json")
                 Return 0
             Catch ex As Exception
                 Return 1
