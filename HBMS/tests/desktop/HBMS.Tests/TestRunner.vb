@@ -118,5 +118,23 @@ Namespace HBMS.Tests
             Assert(Not PasswordHasher.Verify(rawPassword, "INVALID_FORMAT_STRING"), "PasswordHasher must safely reject malformed hash strings.")
         End Sub
 
+        Private Sub TestBreakdownOverdueEvaluation()
+            Dim overdueOpen As New BreakdownItem With {
+                .BreakdownID = 501,
+                .Status = "Reported",
+                .ResponseDeadline = DateTime.Now.AddHours(-2)
+            }
+            Assert(overdueOpen.IsOverdue, "Open item with past deadline must be overdue.")
+
+            Dim notOverdueOpen As New BreakdownItem With {
+                .BreakdownID = 502,
+                .Status = "Reported",
+                .ResponseDeadline = DateTime.Now.AddHours(2)
+            }
+            Assert(Not notOverdueOpen.IsOverdue, "Open item with future deadline must not be overdue.")
+
+            Dim pastClosed As New BreakdownItem With {
+                .BreakdownID = 503,
+                .Status = "Closed",
     End Module
 End Namespace
