@@ -43,4 +43,22 @@ public record AlertMessage(String messageId, String assetCode, String ward, Stri
         );
     }
 
+    private static Map<String, String> parseSimpleJsonObject(String json) {
+        Map<String, String> map = new HashMap<>();
+        String trimmed = json.trim();
+        if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+            throw new IllegalArgumentException("JSON must be enclosed in braces");
+        }
+        int i = 1;
+        int len = trimmed.length() - 1;
+        while (i < len) {
+            while (i < len && (Character.isWhitespace(trimmed.charAt(i)) || trimmed.charAt(i) == ',')) i++;
+            if (i >= len) break;
+            if (trimmed.charAt(i) != '"') throw new IllegalArgumentException("Expected string key in JSON at index " + i);
+            i++;
+            StringBuilder key = new StringBuilder();
+            while (i < len && trimmed.charAt(i) != '"') {
+                if (trimmed.charAt(i) == '\\' && i + 1 < len) i++;
+                key.append(trimmed.charAt(i++));
+            }
 }
