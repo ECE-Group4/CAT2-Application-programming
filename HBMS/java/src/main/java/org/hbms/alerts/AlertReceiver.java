@@ -158,4 +158,22 @@ public final class AlertReceiver implements AutoCloseable {
     public void close() throws IOException {
         running = false;
         for (Subscriber sub : subscribers) {
+            sub.closeQuietly();
+        }
+        subscribers.clear();
+        if (server != null) server.close();
+        clients.shutdownNow();
+    }
+
+    private static final class Subscriber {
+        private final Socket socket;
+        private final BufferedWriter writer;
+
+        Subscriber(Socket socket, BufferedWriter writer) {
+            this.socket = socket;
+            this.writer = writer;
+        }
+
+        synchronized boolean sendLine(String line) {
+            try {
 }
