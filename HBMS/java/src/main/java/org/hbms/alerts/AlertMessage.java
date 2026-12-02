@@ -28,3 +28,19 @@ public record AlertMessage(String messageId, String assetCode, String ward, Stri
              + "\"severity\":\"" + escapeJson(severity) + "\","
              + "\"reportedAt\":\"" + escapeJson(reportedAt) + "\","
              + "\"description\":\"" + escapeJson(description) + "\"}";
+    }
+
+    public static AlertMessage fromJson(String json) {
+        if (json == null || json.isBlank()) throw new IllegalArgumentException("empty json");
+        Map<String, String> map = parseSimpleJsonObject(json);
+        return new AlertMessage(
+            map.get("messageId"),
+            map.get("assetCode"),
+            map.get("ward"),
+            map.get("severity"),
+            map.get("reportedAt"),
+            map.get("description")
+        );
+    }
+
+}
