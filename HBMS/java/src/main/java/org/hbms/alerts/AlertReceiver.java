@@ -140,4 +140,22 @@ public final class AlertReceiver implements AutoCloseable {
 
     private static byte[] readFrame(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int b;
+        while ((b = in.read()) != -1) {
+            if (b == '\n') break;
+            if (out.size() >= MAX_FRAME) throw new IOException("frame exceeds 8192 bytes");
+            if (b != '\r') out.write(b);
+        }
+        if (out.size() == 0 && b == -1) return null;
+        return out.toByteArray();
+    }
+
+    private static String safe(String s) {
+        return s == null ? "invalid request" : s.replace('\n', ' ').replace('\r', ' ');
+    }
+
+    @Override
+    public void close() throws IOException {
+        running = false;
+        for (Subscriber sub : subscribers) {
 }
