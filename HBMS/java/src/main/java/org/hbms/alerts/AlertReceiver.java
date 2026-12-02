@@ -130,4 +130,14 @@ public final class AlertReceiver implements AutoCloseable {
     }
 
     private void broadcast(String jsonLine) {
+        for (Subscriber sub : subscribers) {
+            if (!sub.sendLine(jsonLine)) {
+                subscribers.remove(sub);
+                sub.closeQuietly();
+            }
+        }
+    }
+
+    private static byte[] readFrame(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
 }
