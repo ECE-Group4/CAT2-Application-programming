@@ -79,4 +79,22 @@ public record AlertMessage(String messageId, String assetCode, String ward, Stri
                         else val.append(c);
                     } else {
                         val.append(trimmed.charAt(i));
+                    }
+                    i++;
+                }
+                i++; // skip closing quote
+            } else {
+                while (i < len && trimmed.charAt(i) != ',' && trimmed.charAt(i) != '}') {
+                    val.append(trimmed.charAt(i++));
+                }
+            }
+            map.put(key.toString(), val.toString());
+        }
+        return map;
+    }
+
+    public static String escapeJson(String s) {
+        if (s == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
 }
