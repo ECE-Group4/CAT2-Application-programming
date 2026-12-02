@@ -94,4 +94,22 @@ public final class AlertReceiver implements AutoCloseable {
 
                     String ack = "{\"messageId\":\"" + AlertMessage.escapeJson(message.messageId()) + "\",\"status\":\"RECEIVED\"}";
                     output.write(ack);
+                    output.newLine();
+                    output.flush();
+                } catch (Exception ex) {
+                    String rejected = "{\"status\":\"REJECTED\",\"reason\":\"" + AlertMessage.escapeJson(safe(ex.getMessage())) + "\"}";
+                    output.write(rejected);
+                    output.newLine();
+                    output.flush();
+                }
+            }
+        } catch (IOException ex) {
+            if (running) System.err.println("Client connection ended: " + ex.getMessage());
+        }
+    }
+
+    private void handleSubscriber(Socket socket, BufferedWriter output) {
+        Subscriber sub = new Subscriber(socket, output);
+        try {
+            socket.setSoTimeout(0);
 }
