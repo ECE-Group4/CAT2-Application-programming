@@ -13,3 +13,19 @@ public final class AlertReceiver implements AutoCloseable {
     private final int port;
     private final Path inbox;
     private static final Object INBOX_LOCK = new Object();
+    private final ExecutorService clients = Executors.newCachedThreadPool();
+    private final List<Subscriber> subscribers = new CopyOnWriteArrayList<>();
+    private final CountDownLatch boundLatch = new CountDownLatch(1);
+    private volatile boolean running;
+    private volatile int boundPort = -1;
+    private ServerSocket server;
+
+    public AlertReceiver(String host, int port, Path inbox) {
+        this.host = host;
+        this.port = port;
+        this.inbox = inbox;
+    }
+
+    public int awaitBoundPort(long timeout, TimeUnit unit) throws InterruptedException {
+        if (!boundLatch.await(timeout, unit)) {
+            throw new IllegalStateException("Timed out waiting for AlertReceiver socket bind");
