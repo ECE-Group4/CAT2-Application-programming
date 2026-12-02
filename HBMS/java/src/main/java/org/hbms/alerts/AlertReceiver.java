@@ -61,3 +61,19 @@ public final class AlertReceiver implements AutoCloseable {
 
     private void handle(Socket socket) {
         try {
+            BufferedInputStream input = new BufferedInputStream(socket.getInputStream());
+            BufferedWriter output = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8));
+            byte[] frame = readFrame(input);
+            if (frame == null) {
+                socket.close();
+                return;
+            }
+            String frameStr = new String(frame, StandardCharsets.UTF_8).trim();
+            if ("SUBSCRIBE".equalsIgnoreCase(frameStr)) {
+                handleSubscriber(socket, output);
+                return;
+            }
+            try (socket; input; output) {
+                try {
+                    AlertMessage message = AlertMessage.fromJson(frameStr);
+}
