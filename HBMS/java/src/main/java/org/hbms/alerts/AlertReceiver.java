@@ -176,4 +176,22 @@ public final class AlertReceiver implements AutoCloseable {
 
         synchronized boolean sendLine(String line) {
             try {
+                writer.write(line);
+                writer.newLine();
+                writer.flush();
+                return true;
+            } catch (IOException ex) {
+                return false;
+            }
+        }
+
+        void closeQuietly() {
+            try { socket.close(); } catch (IOException ignored) {}
+        }
+    }
+
+    private static final class FileChannelAppend implements AutoCloseable {
+        private final java.nio.channels.FileChannel channel;
+        FileChannelAppend(Path path) throws IOException {
+            channel = java.nio.channels.FileChannel.open(path, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.APPEND);
 }
