@@ -76,4 +76,22 @@ public final class AlertReceiver implements AutoCloseable {
             try (socket; input; output) {
                 try {
                     AlertMessage message = AlertMessage.fromJson(frameStr);
+                    message.validate();
+
+                    // Append one complete line and force it to stable storage before acknowledging receipt.
+                    String canonicalJson = message.toJson();
+                    byte[] line = (canonicalJson + System.lineSeparator()).getBytes(StandardCharsets.UTF_8);
+                    synchronized (INBOX_LOCK) {
+                        try (FileChannelAppend append = new FileChannelAppend(inbox)) {
+                            append.write(line);
+                        }
+                    }
+
+                    // Broadcast urgent alert to workshop console and all connected workshop monitor clients.
+                    System.out.printf("[WORKSHOP BROADCAST] %s | Asset: %s | Ward: %s | %s%n",
+                            message.severity(), message.assetCode(), message.ward(), message.description());
+                    broadcast(canonicalJson);
+
+                    String ack = "{\"messageId\":\"" + AlertMessage.escapeJson(message.messageId()) + "\",\"status\":\"RECEIVED\"}";
+                    output.write(ack);
 }
