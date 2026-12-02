@@ -61,4 +61,22 @@ public record AlertMessage(String messageId, String assetCode, String ward, Stri
                 if (trimmed.charAt(i) == '\\' && i + 1 < len) i++;
                 key.append(trimmed.charAt(i++));
             }
+            i++; // skip closing quote
+            while (i < len && (Character.isWhitespace(trimmed.charAt(i)) || trimmed.charAt(i) == ':')) i++;
+            if (i >= len) throw new IllegalArgumentException("Missing value for key: " + key);
+            StringBuilder val = new StringBuilder();
+            if (trimmed.charAt(i) == '"') {
+                i++;
+                while (i < len && trimmed.charAt(i) != '"') {
+                    if (trimmed.charAt(i) == '\\' && i + 1 < len) {
+                        i++;
+                        char c = trimmed.charAt(i);
+                        if (c == '"') val.append('"');
+                        else if (c == '\\') val.append('\\');
+                        else if (c == 'n') val.append('\n');
+                        else if (c == 'r') val.append('\r');
+                        else if (c == 't') val.append('\t');
+                        else val.append(c);
+                    } else {
+                        val.append(trimmed.charAt(i));
 }
