@@ -29,3 +29,19 @@ public final class AlertReceiver implements AutoCloseable {
     public int awaitBoundPort(long timeout, TimeUnit unit) throws InterruptedException {
         if (!boundLatch.await(timeout, unit)) {
             throw new IllegalStateException("Timed out waiting for AlertReceiver socket bind");
+        }
+        return boundPort;
+    }
+
+    public int getBoundPort() {
+        return boundPort;
+    }
+
+    public void start() throws IOException {
+        Path parent = inbox.toAbsolutePath().getParent();
+        if (parent != null) Files.createDirectories(parent);
+        server = new ServerSocket();
+        server.setReuseAddress(true);
+        server.bind(new InetSocketAddress(host, port));
+        boundPort = server.getLocalPort();
+        running = true;
