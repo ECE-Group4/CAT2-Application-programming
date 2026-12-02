@@ -45,3 +45,19 @@ public final class AlertReceiver implements AutoCloseable {
         server.bind(new InetSocketAddress(host, port));
         boundPort = server.getLocalPort();
         running = true;
+        boundLatch.countDown();
+        System.out.printf("HBMS biomedical workshop alert server listening on %s:%d; inbox=%s%n",
+                host, boundPort, inbox.toAbsolutePath());
+        while (running) {
+            try {
+                Socket socket = server.accept();
+                socket.setSoTimeout(10000);
+                clients.submit(() -> handle(socket));
+            } catch (SocketException ex) {
+                if (running) throw ex;
+            }
+        }
+    }
+
+    private void handle(Socket socket) {
+        try {
