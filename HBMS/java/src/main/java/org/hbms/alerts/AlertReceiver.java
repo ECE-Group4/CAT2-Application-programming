@@ -112,4 +112,22 @@ public final class AlertReceiver implements AutoCloseable {
         Subscriber sub = new Subscriber(socket, output);
         try {
             socket.setSoTimeout(0);
+            synchronized (sub) {
+                output.write("{\"status\":\"SUBSCRIBED\"}");
+                output.newLine();
+                output.flush();
+            }
+            subscribers.add(sub);
+            // Keep subscriber registered until remote peer disconnects or server shuts down.
+            while (running && socket.getInputStream().read() != -1) {
+                // ignore keepalive bytes
+            }
+        } catch (IOException ignored) {
+        } finally {
+            subscribers.remove(sub);
+            sub.closeQuietly();
+        }
+    }
+
+    private void broadcast(String jsonLine) {
 }
