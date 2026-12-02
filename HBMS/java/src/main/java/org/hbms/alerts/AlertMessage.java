@@ -13,3 +13,18 @@ public record AlertMessage(String messageId, String assetCode, String ward, Stri
         require(ward, 80, "ward");
         require(description, 1000, "description");
         if (!severity.matches("CRITICAL|HIGH|MEDIUM|LOW")) throw new IllegalArgumentException("invalid severity");
+        try { OffsetDateTime.parse(reportedAt); } catch (Exception ex) { throw new IllegalArgumentException("reportedAt must be ISO-8601 with offset"); }
+    }
+
+    private static void require(String value, int max, String field) {
+        if (value == null || value.isBlank() || value.length() > max || value.contains("\n") || value.contains("\r"))
+            throw new IllegalArgumentException("invalid " + field);
+    }
+
+    public String toJson() {
+        return "{\"messageId\":\"" + escapeJson(messageId) + "\","
+             + "\"assetCode\":\"" + escapeJson(assetCode) + "\","
+             + "\"ward\":\"" + escapeJson(ward) + "\","
+             + "\"severity\":\"" + escapeJson(severity) + "\","
+             + "\"reportedAt\":\"" + escapeJson(reportedAt) + "\","
+             + "\"description\":\"" + escapeJson(description) + "\"}";
