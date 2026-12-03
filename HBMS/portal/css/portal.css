@@ -61,3 +61,19 @@ body {
 .nav a {
   display: block;
   color: #1d4a62;
+  text-decoration: none;
+  padding: 11px 10px;
+  border-bottom: 1px solid #d3dde2;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  background: #dce7ec;
+}
+
+.nav-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #647782;
+  margin: 25px 8px;
+}
