@@ -49,3 +49,21 @@ public final class AlertApplication {
         String v = o.get(key);
         if (v == null || v.isBlank()) throw new IllegalArgumentException("Missing --" + key);
         return v;
+    }
+
+    private static Map<String,String> parse(String[] args) {
+        Map<String,String> map = new HashMap<>();
+        for (int i = 0; i < args.length; i++) {
+            String a = args[i];
+            if (!a.startsWith("--")) continue;
+            String k = a.substring(2);
+            if (k.equals("server") || k.equals("send") || k.equals("listen")) {
+                map.put(k, "true");
+            } else {
+                if (i + 1 >= args.length) throw new IllegalArgumentException("Missing value for " + a);
+                map.put(k, args[++i]);
+            }
+        }
+        return map;
+    }
+}
