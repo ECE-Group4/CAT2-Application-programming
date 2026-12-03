@@ -32,3 +32,20 @@ public final class AlertApplication {
     private static void listenForBroadcasts(String host, int port) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(host, port), 5000);
+            try (BufferedWriter out = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8));
+                 BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8))) {
+                out.write("SUBSCRIBE");
+                out.newLine();
+                out.flush();
+                String line;
+                while ((line = in.readLine()) != null) {
+                    System.out.println(line);
+                }
+            }
+        }
+    }
+
+    private static String required(Map<String,String> o, String key) {
+        String v = o.get(key);
+        if (v == null || v.isBlank()) throw new IllegalArgumentException("Missing --" + key);
+        return v;
