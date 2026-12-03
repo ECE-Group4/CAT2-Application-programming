@@ -28,3 +28,18 @@ class AlertMessageTest {
         AlertMessage m = new AlertMessage(valid().messageId(), "ASSET-VENT-001", "ICU", "URGENT",
                 valid().reportedAt(), "Failure");
         assertThrows(IllegalArgumentException.class, m::validate);
+    }
+    @Test void rejectsInvalidTimestamp() {
+        AlertMessage m = new AlertMessage(valid().messageId(), "ASSET-VENT-001", "ICU", "CRITICAL", "yesterday", "Failure");
+        assertThrows(IllegalArgumentException.class, m::validate);
+    }
+    @Test void rejectsBlankAssetCode() {
+        AlertMessage m = new AlertMessage(valid().messageId(), " ", "ICU", "CRITICAL", valid().reportedAt(), "Failure");
+        assertThrows(IllegalArgumentException.class, m::validate);
+    }
+    @Test void rejectsOversizedDescription() {
+        AlertMessage m = new AlertMessage(valid().messageId(), "ASSET-VENT-001", "ICU", "CRITICAL", valid().reportedAt(), "x".repeat(1001));
+        assertThrows(IllegalArgumentException.class, m::validate);
+    }
+    @Test void tcpServerPersistsAndBroadcastsAlert() throws Exception {
+        Path dir = Files.createTempDirectory("hbms-junit-alerts");
