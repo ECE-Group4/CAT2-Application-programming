@@ -28,5 +28,23 @@ public final class AlertMessageSmokeTest {
         // 2. Live TCP Client-Server + Durable Inbox + Real-Time Workshop Broadcast Checks
         Path tmpDir = Files.createTempDirectory("hbms-java-socket-test");
         Path inbox = tmpDir.resolve("alerts.jsonl");
+        try (AlertReceiver receiver = new AlertReceiver("127.0.0.1", 0, inbox)) {
+            Thread serverThread = new Thread(() -> {
+                try {
+                    receiver.start();
+                } catch (IOException ignored) {
+                }
+            }, "hbms-test-server");
+            serverThread.setDaemon(true);
+            serverThread.start();
+
+            int port = receiver.awaitBoundPort(5, TimeUnit.SECONDS);
+            check(port > 0, "TCP alert receiver bound to ephemeral port");
+
+            // Connect a workshop monitor subscriber to verify real-time alert broadcasting
+            try (Socket subSocket = new Socket("127.0.0.1", port)) {
+                subSocket.setSoTimeout(5000);
+                BufferedWriter subOut = new BufferedWriter(new OutputStreamWriter(subSocket.getOutputStream(), StandardCharsets.UTF_8));
+                BufferedReader subIn = new BufferedReader(new InputStreamReader(subSocket.getInputStream(), StandardCharsets.UTF_8));
     }
 }
