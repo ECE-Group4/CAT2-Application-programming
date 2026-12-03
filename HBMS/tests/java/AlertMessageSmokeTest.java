@@ -14,3 +14,19 @@ public final class AlertMessageSmokeTest {
         AlertMessage valid = new AlertMessage("123e4567-e89b-12d3-a456-426614174000", "ASSET-VENT-001", "ICU",
                 "CRITICAL", "2026-12-11T10:00:00+03:00", "Ventilator failed power-on self-test");
         valid.validate();
+        check(true, "valid alert accepted");
+
+        AlertMessage roundTrip = AlertMessage.fromJson(valid.toJson());
+        check(valid.equals(roundTrip), "JSON serialization round-trip preserves all fields");
+
+        expectInvalid(new AlertMessage("bad", "ASSET-VENT-001", "ICU", "CRITICAL", valid.reportedAt(), "Failure"), "invalid UUID rejected");
+        expectInvalid(new AlertMessage(valid.messageId(), "ASSET-VENT-001", "ICU", "URGENT", valid.reportedAt(), "Failure"), "unknown severity rejected");
+        expectInvalid(new AlertMessage(valid.messageId(), " ", "ICU", "CRITICAL", valid.reportedAt(), "Failure"), "blank asset rejected");
+        expectInvalid(new AlertMessage(valid.messageId(), "ASSET-VENT-001", "ICU", "CRITICAL", "yesterday", "Failure"), "invalid timestamp rejected");
+        expectInvalid(new AlertMessage(valid.messageId(), "ASSET-VENT-001", "ICU", "CRITICAL", valid.reportedAt(), "x".repeat(1001)), "oversized description rejected");
+
+        // 2. Live TCP Client-Server + Durable Inbox + Real-Time Workshop Broadcast Checks
+        Path tmpDir = Files.createTempDirectory("hbms-java-socket-test");
+        Path inbox = tmpDir.resolve("alerts.jsonl");
+    }
+}
