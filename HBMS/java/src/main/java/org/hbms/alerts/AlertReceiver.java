@@ -194,4 +194,12 @@ public final class AlertReceiver implements AutoCloseable {
         private final java.nio.channels.FileChannel channel;
         FileChannelAppend(Path path) throws IOException {
             channel = java.nio.channels.FileChannel.open(path, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.APPEND);
+        }
+        void write(byte[] data) throws IOException {
+            java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(data);
+            while (buffer.hasRemaining()) channel.write(buffer);
+            channel.force(true);
+        }
+        public void close() throws IOException { channel.close(); }
+    }
 }
