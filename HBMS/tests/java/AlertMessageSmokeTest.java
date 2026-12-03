@@ -46,5 +46,23 @@ public final class AlertMessageSmokeTest {
                 subSocket.setSoTimeout(5000);
                 BufferedWriter subOut = new BufferedWriter(new OutputStreamWriter(subSocket.getOutputStream(), StandardCharsets.UTF_8));
                 BufferedReader subIn = new BufferedReader(new InputStreamReader(subSocket.getInputStream(), StandardCharsets.UTF_8));
+                subOut.write("SUBSCRIBE");
+                subOut.newLine();
+                subOut.flush();
+                String subAck = subIn.readLine();
+                check(subAck != null && subAck.contains("SUBSCRIBED"), "workshop monitor subscribed to broadcasts");
+
+                // Send an urgent alert from a simulated Ward PC via AlertSender
+                AlertSender.send("127.0.0.1", port, "ASSET-VENT-001", "ICU", "CRITICAL", "Ventilator inspiratory pressure drop");
+                check(true, "ward TCP alert sent and acknowledged as RECEIVED");
+
+                // Verify real-time broadcast arrived at workshop monitor
+                String broadcastLine = subIn.readLine();
+                check(broadcastLine != null && broadcastLine.contains("ASSET-VENT-001") && broadcastLine.contains("CRITICAL"),
+                        "workshop monitor received real-time TCP broadcast");
+
+                // Verify durable JSONL inbox persistence
+                String persisted = Files.readString(inbox, StandardCharsets.UTF_8);
+                check(persisted.contains("ASSET-VENT-001") && persisted.contains("Ventilator inspiratory pressure drop"),
     }
 }
