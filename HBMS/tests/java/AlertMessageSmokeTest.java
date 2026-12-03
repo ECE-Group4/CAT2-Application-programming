@@ -64,5 +64,23 @@ public final class AlertMessageSmokeTest {
                 // Verify durable JSONL inbox persistence
                 String persisted = Files.readString(inbox, StandardCharsets.UTF_8);
                 check(persisted.contains("ASSET-VENT-001") && persisted.contains("Ventilator inspiratory pressure drop"),
+                        "alert durably persisted to alerts.jsonl inbox");
+            }
+
+            // Verify malformed packet returns REJECTED over TCP
+            try (Socket badSocket = new Socket("127.0.0.1", port)) {
+                badSocket.setSoTimeout(5000);
+                BufferedWriter out = new BufferedWriter(new OutputStreamWriter(badSocket.getOutputStream(), StandardCharsets.UTF_8));
+                BufferedReader in = new BufferedReader(new InputStreamReader(badSocket.getInputStream(), StandardCharsets.UTF_8));
+                out.write("{\"messageId\":\"not-a-uuid\",\"assetCode\":\"ASSET-VENT-001\",\"ward\":\"ICU\",\"severity\":\"INVALID\",\"reportedAt\":\"bad\",\"description\":\"test\"}");
+                out.newLine();
+                out.flush();
+                String resp = in.readLine();
+                check(resp != null && resp.contains("REJECTED"), "invalid TCP packet rejected cleanly");
+            }
+        } finally {
+            Files.deleteIfExists(inbox);
+            Files.deleteIfExists(tmpDir);
+        }
     }
 }
