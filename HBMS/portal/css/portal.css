@@ -45,3 +45,19 @@ body {
 
 /* Sidebar Navigation Frame */
 .nav {
+  background: #e8eef1;
+  min-height: 100vh;
+  padding: 20px 15px;
+}
+
+.nav h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #5b707c;
+  margin: 0 0 12px;
+}
+
+.nav a {
+  display: block;
+  color: #1d4a62;
