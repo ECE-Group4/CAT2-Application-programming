@@ -43,3 +43,18 @@ class AlertMessageTest {
     }
     @Test void tcpServerPersistsAndBroadcastsAlert() throws Exception {
         Path dir = Files.createTempDirectory("hbms-junit-alerts");
+        Path inbox = dir.resolve("alerts.jsonl");
+        try (AlertReceiver receiver = new AlertReceiver("127.0.0.1", 0, inbox)) {
+            Thread t = new Thread(() -> {
+                try { receiver.start(); } catch (IOException ignored) {}
+            });
+            t.setDaemon(true);
+            t.start();
+            int port = receiver.awaitBoundPort(5, TimeUnit.SECONDS);
+
+            try (Socket sub = new Socket("127.0.0.1", port)) {
+                sub.setSoTimeout(5000);
+                BufferedWriter out = new BufferedWriter(new OutputStreamWriter(sub.getOutputStream(), StandardCharsets.UTF_8));
+                BufferedReader in = new BufferedReader(new InputStreamReader(sub.getInputStream(), StandardCharsets.UTF_8));
+                out.write("SUBSCRIBE");
+                out.newLine();
