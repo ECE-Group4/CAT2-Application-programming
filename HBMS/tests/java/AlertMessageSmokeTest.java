@@ -82,5 +82,21 @@ public final class AlertMessageSmokeTest {
             Files.deleteIfExists(inbox);
             Files.deleteIfExists(tmpDir);
         }
+
+        System.out.println("Java alert validation & live TCP socket broadcast checks passed: " + checks);
+    }
+
+    private static void expectInvalid(AlertMessage m, String label) {
+        try {
+            m.validate();
+            throw new AssertionError(label);
+        } catch (IllegalArgumentException expected) {
+            check(true, label);
+        }
+    }
+
+    private static void check(boolean ok, String label) {
+        if (!ok) throw new AssertionError(label);
+        checks++;
     }
 }
