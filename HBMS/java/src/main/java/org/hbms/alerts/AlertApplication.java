@@ -15,3 +15,20 @@ public final class AlertApplication {
             Path inbox = Path.of(options.getOrDefault("inbox", "../integration/inbox/alerts.jsonl"));
             new AlertReceiver(host, port, inbox).start();
         } else if (options.containsKey("send")) {
+            AlertSender.send(required(options,"host"), Integer.parseInt(options.getOrDefault("port","5055")),
+                    required(options,"asset"), required(options,"ward"), required(options,"severity"), required(options,"description"));
+        } else if (options.containsKey("listen")) {
+            String host = options.getOrDefault("host", "127.0.0.1");
+            int port = Integer.parseInt(options.getOrDefault("port", "5055"));
+            listenForBroadcasts(host, port);
+        } else {
+            System.out.println("HBMS Alert Service\n"
+                    + "Server  : --server [--host 0.0.0.0] [--port 5055] [--inbox path]\n"
+                    + "Sender  : --send --host <workshop> [--port 5055] --asset <code> --ward <ward> --severity <level> --description <text>\n"
+                    + "Listener: --listen [--host 127.0.0.1] [--port 5055]");
+        }
+    }
+
+    private static void listenForBroadcasts(String host, int port) throws IOException {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress(host, port), 5000);
