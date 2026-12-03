@@ -58,3 +58,18 @@ class AlertMessageTest {
                 BufferedReader in = new BufferedReader(new InputStreamReader(sub.getInputStream(), StandardCharsets.UTF_8));
                 out.write("SUBSCRIBE");
                 out.newLine();
+                out.flush();
+                assertTrue(in.readLine().contains("SUBSCRIBED"));
+
+                AlertSender.send("127.0.0.1", port, "ASSET-VENT-001", "ICU", "CRITICAL", "Oxygen pressure failure");
+                String broadcasted = in.readLine();
+                assertNotNull(broadcasted);
+                assertTrue(broadcasted.contains("ASSET-VENT-001"));
+                assertTrue(Files.readString(inbox, StandardCharsets.UTF_8).contains("Oxygen pressure failure"));
+            }
+        } finally {
+            Files.deleteIfExists(inbox);
+            Files.deleteIfExists(dir);
+        }
+    }
+}
