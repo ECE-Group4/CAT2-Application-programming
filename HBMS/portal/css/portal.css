@@ -13,3 +13,19 @@
 * {
   box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+}
+
+/* Header Frame */
+.header {
+  height: 78px;
+  background: #19364b;
+  color: #ffffff;
+  padding: 12px 22px;
+}
+
+.header strong {
+  font-size: 25px;
+  letter-spacing: 1px;
