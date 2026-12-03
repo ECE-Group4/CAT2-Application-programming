@@ -29,3 +29,19 @@ body {
 .header strong {
   font-size: 25px;
   letter-spacing: 1px;
+}
+
+.header span {
+  margin-left: 16px;
+  font-size: 15px;
+  color: #d5e0e6;
+}
+
+.header small {
+  display: block;
+  margin-top: 4px;
+  color: #b9cbd4;
+}
+
+/* Sidebar Navigation Frame */
+.nav {
