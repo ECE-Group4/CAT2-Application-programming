@@ -165,3 +165,21 @@ hr.divider {
 /* Department Availability Bars */
 .bar-row {
   margin: 16px 0;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.bar {
+  height: 9px;
+  background: #e7eef1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
