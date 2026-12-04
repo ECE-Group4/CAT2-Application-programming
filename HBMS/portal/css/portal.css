@@ -147,3 +147,21 @@ hr.divider {
   display: block;
   color: #667983;
   font-size: 13px;
+}
+
+.metrics strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 9px;
+  color: #1d4a62;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+
+/* Department Availability Bars */
+.bar-row {
+  margin: 16px 0;
