@@ -234,3 +234,21 @@ hr.divider {
 }
 
 .badge-critical {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.badge-neutral {
+  background: #edf2f4;
+  color: #465b66;
+}
+
+/* Cards, Interactive Ward Map & Workflow Timeline */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.cards article p {
