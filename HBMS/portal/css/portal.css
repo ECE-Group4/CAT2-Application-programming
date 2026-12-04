@@ -270,3 +270,21 @@ hr.divider {
 }
 
 .timeline li {
+  padding: 18px 18px 18px 25px;
+  margin: 12px 0;
+  background: #ffffff;
+  border-left: 4px solid #4f8295;
+  border-radius: 4px;
+}
+
+.timeline b,
+.timeline span {
+  display: block;
+}
+
+.timeline span {
+  margin-top: 7px;
+  color: #687982;
+}
+
+@media (max-width: 850px) {
