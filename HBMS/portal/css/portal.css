@@ -111,3 +111,21 @@ h2 {
   max-width: 800px;
   margin: 0 0 25px;
 }
+
+a {
+  color: #1d4a62;
+}
+
+hr.divider {
+  border: 0;
+  border-top: 1px solid #dfe7eb;
+  margin: 16px 0;
+}
+
+/* KPI Metric Cards & Panels */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
