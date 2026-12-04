@@ -288,3 +288,21 @@ hr.divider {
 }
 
 @media (max-width: 850px) {
+  main {
+    padding: 20px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .header span {
+    display: block;
+    margin: 2px 0;
+  }
+}
