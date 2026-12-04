@@ -129,3 +129,21 @@ hr.divider {
   gap: 14px;
   margin: 25px 0;
 }
+
+.metrics section,
+.panel,
+.cards article {
+  background: #ffffff;
+  border: 1px solid #dfe7eb;
+  border-radius: 7px;
+  padding: 20px;
+}
+
+.panel-spaced {
+  margin-top: 18px;
+}
+
+.metrics span {
+  display: block;
+  color: #667983;
+  font-size: 13px;
