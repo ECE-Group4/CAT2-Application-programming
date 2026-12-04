@@ -198,3 +198,21 @@ hr.divider {
 /* Data Tables & Status Badges */
 .panel table {
   width: 100%;
+  border-collapse: collapse;
+}
+
+.panel th,
+.panel td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e6ecef;
+}
+
+.panel th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #647985;
+}
+
+.badge {
+  display: inline-block;
