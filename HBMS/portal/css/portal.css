@@ -183,3 +183,18 @@ hr.divider {
 
 .bar i {
   display: block;
+  height: 100%;
+  background: #4f8295;
+}
+
+.footnote,
+.source-note {
+  font-size: 12px;
+  color: #73838b;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+/* Data Tables & Status Badges */
+.panel table {
+  width: 100%;
