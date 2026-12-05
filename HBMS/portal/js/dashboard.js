@@ -26,3 +26,17 @@
     if (response.ok) {
       data = await response.json();
     }
+  } catch (_) {
+    // file:// browsing uses window.HBMS_UPTIME_DATA from data/uptime.js
+  }
+
+  const rows = Array.isArray(data.departments) ? data.departments : [];
+  const totalAssets = rows.reduce((sum, row) => sum + Number(row.assets || 0), 0);
+  const operationalAssets = rows.reduce((sum, row) => sum + Number(row.operational || 0), 0);
+  const openBreakdowns = rows.reduce((sum, row) => sum + Number(row.openBreakdowns || 0), 0);
+  const averagePct = totalAssets ? (100 * operationalAssets) / totalAssets : 0;
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
