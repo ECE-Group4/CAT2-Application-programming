@@ -49,3 +49,20 @@
       <article>
         <h2><a href="equipment.html#workshop">Biomedical Engineering</a></h2>
         <p>Central Workshop &mdash; Fault triage, calibration, spare-part stock, and repair verification.</p>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const img = document.getElementById('ward-map-img');
+      const areas = document.querySelectorAll('map[name="hospital-map"] area');
+
+      function rescale() {
+        if (!img || !img.clientWidth) return;
+        const sx = img.clientWidth / 760;
+        const sy = img.clientHeight / 340;
+        areas.forEach((area) => {
+          const base = (area.getAttribute('data-coords') || '').split(',').map(Number);
+          if (base.length === 4) {
+            area.coords = [
