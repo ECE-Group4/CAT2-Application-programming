@@ -53,4 +53,22 @@
   const listEl = document.getElementById('uptime-list');
   if (listEl) {
     listEl.innerHTML = rows
+      .map((row) => {
+        const pct = row.assets ? (100 * row.operational) / row.assets : 0;
+        return (
+          `<div class="bar-row">` +
+          `<div class="bar-label"><span>${escapeHtml(row.department)}</span><b>${pct.toFixed(1)}%</b></div>` +
+          `<div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>` +
+          `</div>`
+        );
+      })
+      .join('');
+  }
+
+  const tableEl = document.getElementById('uptime-table');
+  if (tableEl) {
+    tableEl.innerHTML = rows
+      .map((row) => {
+        const unavailable = Number(row.assets) - Number(row.operational);
+        const pct = row.assets ? (100 * row.operational) / row.assets : 0;
 })();
