@@ -12,3 +12,17 @@
       { department: 'Emergency Medicine', assets: 4, operational: 3, openBreakdowns: 1 },
       { department: 'Imaging', assets: 3, operational: 3, openBreakdowns: 0 },
       { department: 'Surgical Services', assets: 5, operational: 4, openBreakdowns: 1 },
+      { department: 'Inpatient Services', assets: 6, operational: 5, openBreakdowns: 1 }
+    ]
+  };
+
+  let data =
+    typeof window !== 'undefined' && window.HBMS_UPTIME_DATA
+      ? window.HBMS_UPTIME_DATA
+      : fallbackData;
+
+  try {
+    const response = await fetch('data/uptime.json', { cache: 'no-store' });
+    if (response.ok) {
+      data = await response.json();
+    }
