@@ -66,3 +66,21 @@
           const base = (area.getAttribute('data-coords') || '').split(',').map(Number);
           if (base.length === 4) {
             area.coords = [
+              Math.round(base[0] * sx),
+              Math.round(base[1] * sy),
+              Math.round(base[2] * sx),
+              Math.round(base[3] * sy)
+            ].join(',');
+          }
+        });
+      }
+
+      window.addEventListener('resize', rescale);
+      if (img) {
+        img.addEventListener('load', rescale);
+        rescale();
+      }
+    })();
+  </script>
+</body>
+</html>
