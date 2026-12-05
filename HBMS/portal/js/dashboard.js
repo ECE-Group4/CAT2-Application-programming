@@ -1,0 +1,14 @@
+/* ============================================================================
+ * HBMS Executive Portal Client Dashboard Script
+ * Loads department availability snapshots from data/uptime.json (HTTP) with
+ * automatic fallback to window.HBMS_UPTIME_DATA (data/uptime.js for file://).
+ * ============================================================================ */
+
+(async function renderExecutiveDashboard() {
+  const fallbackData = {
+    generatedAt: 'Synthetic demonstration snapshot',
+    departments: [
+      { department: 'Critical Care', assets: 2, operational: 2, openBreakdowns: 0 },
+      { department: 'Emergency Medicine', assets: 4, operational: 3, openBreakdowns: 1 },
+      { department: 'Imaging', assets: 3, operational: 3, openBreakdowns: 0 },
+      { department: 'Surgical Services', assets: 5, operational: 4, openBreakdowns: 1 },
