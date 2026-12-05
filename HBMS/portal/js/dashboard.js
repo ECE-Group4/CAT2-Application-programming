@@ -40,3 +40,17 @@
     const el = document.getElementById(id);
     if (el) el.textContent = value;
   };
+
+  setText('asset-total', String(totalAssets));
+  setText('asset-operational', String(operationalAssets));
+  setText('uptime-average', totalAssets ? `${averagePct.toFixed(1)}%` : 'N/A');
+  setText('open-breakdowns', String(openBreakdowns));
+  setText(
+    'snapshot-note',
+    `Snapshot generated: ${data.generatedAt || 'not specified'}. Values are illustrative unless replaced by an authorised operational export.`
+  );
+
+  const listEl = document.getElementById('uptime-list');
+  if (listEl) {
+    listEl.innerHTML = rows
+})();
