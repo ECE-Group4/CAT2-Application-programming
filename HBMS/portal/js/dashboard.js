@@ -71,4 +71,22 @@
       .map((row) => {
         const unavailable = Number(row.assets) - Number(row.operational);
         const pct = row.assets ? (100 * row.operational) / row.assets : 0;
+        const badgeClass = pct >= 90 ? 'badge-ok' : 'badge-warn';
+        return (
+          `<tr>` +
+          `<td>${escapeHtml(row.department)}</td>` +
+          `<td>${row.assets}</td>` +
+          `<td>${row.operational}</td>` +
+          `<td>${unavailable}</td>` +
+          `<td><span class="badge ${badgeClass}">${pct.toFixed(1)}%</span></td>` +
+          `</tr>`
+        );
+      })
+      .join('');
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
 })();
