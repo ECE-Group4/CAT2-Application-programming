@@ -41,3 +41,18 @@ A report can also be marked `Cancelled` by an authorised supervisor with a reaso
 - Vendor-specific SLA values may override the default response/resolution targets when an applicable vendor SLA is assigned.
 - All timestamps are stored as local workstation timestamps in this prototype. Production deployments should standardise on UTC and display local time zones explicitly.
 
+## 6. Data and privacy boundaries
+Use synthetic data only. Do not store patient names, patient identifiers, diagnoses or clinical records. Store only equipment, maintenance, staff-account and vendor operational data.
+
+## 7. Non-functional design
+- Referential integrity and uniqueness constraints for key identifiers.
+- Role-based UI access and password hashing.
+- Input validation at UI and service boundaries.
+- Explicit database transactions for stock usage and cost recording.
+- Durable alert inbox and duplicate-message detection.
+- Clear error messages without leaking credentials or database details.
+- Backups and restore procedures documented for deployment.
+- Responsive static portal layout and accessible semantic labels.
+
+## 8. Explicit release boundaries
+This release is a single-site departmental prototype using Access as its data store. It does not provide a vendor self-service portal, patient data integration, medical-device telemetry, automated clinical decisions, mobile app, enterprise identity federation or high-availability database cluster.
