@@ -16,3 +16,21 @@ Access SQL type conventions: `AUTOINCREMENT` primary key, `LONG` foreign key, `T
 | RepairCosts | CostID PK; JobID FK; RecordedByUserID FK | Labour, parts, vendor and other costs |
 | EscalationLogs | EscalationID PK; BreakdownID FK | SLA escalation audit history |
 | AuditLogs | AuditID PK; UserID FK | User actions and important data changes |
+| ImportedAlerts | ImportedAlertID PK; MessageID unique; BreakdownID FK | Idempotency and import tracking for Java alerts |
+| NotificationLogs | NotificationID PK; BreakdownID FK | Notification delivery audit |
+
+## Controlled vocabularies
+- Severity: `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`.
+- Asset criticality: `CRITICAL_CARE`, `HIGH`, `STANDARD`.
+- Asset status: `OPERATIONAL`, `UNDER_MAINTENANCE`, `OUT_OF_SERVICE`, `RETIRED`.
+- Breakdown status: `Reported`, `Triaged`, `Assigned`, `Responded`, `InProgress`, `AwaitingParts`, `Repaired`, `Verified`, `Closed`, `Cancelled`.
+- User roles: `ADMIN`, `SUPERVISOR`, `ENGINEER`, `WARD_REPORTER`, `STORE`, `EXECUTIVE`.
+- Cost types: `LABOUR`, `PARTS`, `VENDOR`, `OTHER`.
+
+## Data integrity
+- All unique identifiers use unique indexes.
+- Foreign keys are created by the Windows bootstrapper where supported by the installed ACE provider.
+- Monetary values use Access `CURRENCY` to avoid floating-point rounding.
+- Quantities must be positive for usage and non-negative in stock.
+- Passwords are salted PBKDF2-SHA256 hashes; plaintext is never persisted.
+- Synthetic data only; no patient-identifiable or clinical data is stored.
