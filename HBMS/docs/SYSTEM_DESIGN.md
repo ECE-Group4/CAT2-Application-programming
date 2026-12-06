@@ -30,3 +30,19 @@ flowchart TB
   P3 <--> D5[(D5 Parts and stock)]
   P3 --> D6[(D6 Repair costs)]
   P3 --> D4
+  P3 --> D2
+  P4((4.0 Monitor SLA and escalate)) <--> D2
+  P4 <--> D7[(D7 SLA and escalation logs)]
+  P4 --> Sup[Biomedical supervisor]
+  P5((5.0 Publish executive metrics)) --> D8[(D8 Aggregate snapshot)]
+  D1 --> P5
+  D2 --> P5
+  D4 --> P5
+  D7 --> P5
+  D8 --> Exec[Executive portal]
+  Ward --> Java[Java TCP alert receiver]
+  Java --> Inbox[(Durable alert inbox)]
+  Inbox --> P1
+```
+
+## Deployment view
