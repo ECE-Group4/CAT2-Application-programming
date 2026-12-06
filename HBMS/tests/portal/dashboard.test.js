@@ -48,3 +48,20 @@ test('frameset entry point references header, navigation and content frames', ()
 test('navigation frame links to all six executive dashboard views', () => {
   const nav = fs.readFileSync(path.join(root, 'navigation.html'), 'utf8');
   for (const page of ['overview.html', 'uptime.html', 'wards.html', 'equipment.html', 'sla.html', 'maintenance.html']) {
+    assert.match(nav, new RegExp(page.replace('.', '\\.'), 'i'), `navigation missing link to ${page}`);
+  }
+});
+
+test('ward directory provides interactive HTML image map with all six ward hotspots', () => {
+  const wards = fs.readFileSync(path.join(root, 'wards.html'), 'utf8');
+  assert.match(wards, /usemap="#hospital-map"/i);
+  assert.match(wards, /<map\s+name="hospital-map">/i);
+  for (const anchor of ['#icu', '#emergency', '#radiology', '#theatre', '#general', '#workshop']) {
+    assert.match(wards, new RegExp(`equipment\\.html${anchor}`, 'i'), `ward map missing hotspot for ${anchor}`);
+  }
+});
+
+test('equipment register lists all 20 biomedical assets and ward anchor targets', () => {
+  const equipment = fs.readFileSync(path.join(root, 'equipment.html'), 'utf8');
+  for (const id of ['icu', 'emergency', 'radiology', 'theatre', 'general', 'workshop']) {
+    assert.match(equipment, new RegExp(`id="${id}"`, 'i'), `equipment.html missing anchor #${id}`);
