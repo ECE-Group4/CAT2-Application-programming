@@ -100,3 +100,21 @@ test('live HTTP server serves all frontend routes and dashboard.js renders live 
     // Verify every frontend page, stylesheet, script, SVG map, and JSON snapshot returns HTTP 200
     for (const resource of required) {
       const resp = await fetch(`${baseUrl}/${resource}`);
+      assert.equal(resp.status, 200, `expected HTTP 200 for /${resource}, got ${resp.status}`);
+      const text = await resp.text();
+      assert.ok(text.length > 0, `expected non-empty body for /${resource}`);
+    }
+
+    // Execute dashboard.js against live HTTP endpoint and simulated DOM elements
+    const elements = {
+      'asset-total': { textContent: '' },
+      'asset-operational': { textContent: '' },
+      'uptime-average': { textContent: '' },
+      'open-breakdowns': { textContent: '' },
+      'snapshot-note': { textContent: '' },
+      'uptime-list': { innerHTML: '' },
+      'uptime-table': { innerHTML: '' }
+    };
+    const dashboardCode = fs.readFileSync(path.join(root, 'js/dashboard.js'), 'utf8');
+    const context = {
+      window: {},
