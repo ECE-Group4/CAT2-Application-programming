@@ -118,3 +118,20 @@ test('live HTTP server serves all frontend routes and dashboard.js renders live 
     const dashboardCode = fs.readFileSync(path.join(root, 'js/dashboard.js'), 'utf8');
     const context = {
       window: {},
+      document: { getElementById: (id) => elements[id] || null },
+      fetch: (relUrl, opts) => fetch(`${baseUrl}/${relUrl}`, opts)
+    };
+    await vm.runInNewContext(dashboardCode, context);
+
+    assert.equal(elements['asset-total'].textContent, '20');
+    assert.equal(elements['asset-operational'].textContent, '17');
+    assert.equal(elements['uptime-average'].textContent, '85.0%');
+    assert.equal(elements['open-breakdowns'].textContent, '3');
+    assert.match(elements['uptime-list'].innerHTML, /Critical Care/);
+    assert.match(elements['uptime-list'].innerHTML, /Emergency Medicine/);
+    assert.match(elements['uptime-table'].innerHTML, /Surgical Services/);
+    assert.match(elements['uptime-table'].innerHTML, /Inpatient Services/);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
