@@ -27,3 +27,17 @@ HBMS coordinates biomedical equipment maintenance from first fault report throug
 12. Controlled import of Java alerts into the authoritative Access database.
 13. Executive portal showing department uptime and ward map navigation.
 14. Audit records, validation, exception handling and operational reports.
+
+## 4. Breakdown lifecycle
+`Reported → Triaged → Assigned → Acknowledged/Responded → In Progress → Awaiting Parts (optional) → Repaired → Verified → Closed`
+
+A report can also be marked `Cancelled` by an authorised supervisor with a reason. Response and repair completion are distinct events. Acknowledgement does not imply repair completion. A job cannot be closed without verification notes and a recorded completion time.
+
+## 5. SLA semantics
+- **Response target:** time from report registration to the first recorded response/acknowledgement.
+- **Resolution target:** time from report registration to verified repair completion.
+- **Critical-care four-hour rule:** a critical-care asset breakdown is escalated once the response deadline is exceeded and no response timestamp exists.
+- The four-hour response rule is not a four-hour repair guarantee.
+- Vendor-specific SLA values may override the default response/resolution targets when an applicable vendor SLA is assigned.
+- All timestamps are stored as local workstation timestamps in this prototype. Production deployments should standardise on UTC and display local time zones explicitly.
+
