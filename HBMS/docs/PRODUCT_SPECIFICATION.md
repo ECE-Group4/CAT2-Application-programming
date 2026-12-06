@@ -12,3 +12,18 @@ HBMS coordinates biomedical equipment maintenance from first fault report throug
 - **Hospital executive:** read-only access to uptime, downtime, workload and SLA performance.
 - **Vendor contact:** represented as an SLA/vendor record; vendor portal access is outside this release.
 
+## 3. Core capabilities
+1. Asset register with ward, department, equipment class, criticality and lifecycle status.
+2. Ward and department directory.
+3. Vendor directory and effective-dated response/resolution SLA definitions.
+4. Breakdown registration with severity, narrative, report time, response deadline and status history.
+5. Priority queue ordered by severity (Critical, High, Medium, Low), then oldest report first.
+6. Assignment and maintenance-job tracking with diagnosis, work performed, verification and timestamps.
+7. Spare-parts inventory, usage transactions and stock decrement.
+8. Repair-cost ledger with labour, parts, vendor and other cost categories.
+9. Four-hour response escalation for critical-care equipment when no response has been recorded by the deadline.
+10. Escalation audit trail and duplicate-escalation prevention.
+11. Java TCP urgent-alert receiver for ward clients, with durable inbox and acknowledgement.
+12. Controlled import of Java alerts into the authoritative Access database.
+13. Executive portal showing department uptime and ward map navigation.
+14. Audit records, validation, exception handling and operational reports.
