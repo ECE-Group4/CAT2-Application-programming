@@ -14,3 +14,19 @@ flowchart LR
   Ward -->|TCP JSON alert| Java[Java alert receiver]
   Java -->|Durable JSONL inbox| HBMS
 ```
+
+## Level-1 data-flow view
+
+```mermaid
+flowchart TB
+  Ward[Ward reporter] --> P1((1.0 Register and triage breakdown))
+  P1 <--> D1[(D1 Asset and ward register)]
+  P1 --> D2[(D2 Breakdown records)]
+  P1 --> P2((2.0 Prioritise and assign work))
+  P2 <--> D3[(D3 Users and engineer records)]
+  P2 --> D4[(D4 Maintenance jobs)]
+  P2 --> Eng[Biomedical engineer]
+  Eng --> P3((3.0 Perform maintenance))
+  P3 <--> D5[(D5 Parts and stock)]
+  P3 --> D6[(D6 Repair costs)]
+  P3 --> D4
