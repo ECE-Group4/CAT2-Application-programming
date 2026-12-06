@@ -82,3 +82,21 @@ test('SLA and maintenance pages include 4-hour escalation policy and repair cost
 test('live HTTP server serves all frontend routes and dashboard.js renders live KPIs and department tables', async () => {
   const server = http.createServer((req, res) => {
     const cleanPath = (req.url || '/').split('?')[0].replace(/^\/+/, '') || 'index.html';
+    const fullPath = path.join(root, cleanPath);
+    if (!fullPath.startsWith(root) || !fs.existsSync(fullPath)) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    res.writeHead(200);
+    fs.createReadStream(fullPath).pipe(res);
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  try {
+    // Verify every frontend page, stylesheet, script, SVG map, and JSON snapshot returns HTTP 200
+    for (const resource of required) {
+      const resp = await fetch(`${baseUrl}/${resource}`);
