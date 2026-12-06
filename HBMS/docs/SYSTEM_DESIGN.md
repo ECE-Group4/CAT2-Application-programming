@@ -63,3 +63,21 @@ flowchart TB
   Desktop --> Inbox
   Desktop <--> Access
  end
+ subgraph Executive_Network[Executive/admin network]
+  Browser[Browser]
+  Portal[Static HTML portal]
+  Snapshot[(Published uptime JSON)]
+  Browser --> Portal --> Snapshot
+ end
+ Sender -->|TCP / JSON line| Receiver
+ Desktop -->|Publish aggregate snapshot| Snapshot
+```
+
+## Entity relationship view
+
+```mermaid
+erDiagram
+ WARDS ||--o{ ASSETS : contains
+ VENDORS ||--o{ ASSETS : services
+ VENDORS ||--o{ VENDOR_SLAS : defines
+ ASSETS ||--o{ BREAKDOWNS : experiences
