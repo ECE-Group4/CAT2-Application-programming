@@ -81,3 +81,21 @@ erDiagram
  VENDORS ||--o{ ASSETS : services
  VENDORS ||--o{ VENDOR_SLAS : defines
  ASSETS ||--o{ BREAKDOWNS : experiences
+ USERS ||--o{ BREAKDOWNS : reports
+ USERS ||--o{ BREAKDOWNS : responds_to
+ BREAKDOWNS ||--o{ MAINTENANCE_JOBS : creates
+ USERS ||--o{ MAINTENANCE_JOBS : assigned_to
+ MAINTENANCE_JOBS ||--o{ JOB_SPARE_PARTS : consumes
+ SPARE_PARTS ||--o{ JOB_SPARE_PARTS : used_as
+ MAINTENANCE_JOBS ||--o{ REPAIR_COSTS : incurs
+ BREAKDOWNS ||--o{ ESCALATION_LOGS : triggers
+ BREAKDOWNS ||--o{ NOTIFICATION_LOGS : notifies
+ BREAKDOWNS ||--o{ IMPORTED_ALERTS : originates_from
+```
+
+## Use-case catalogue
+| ID | Actor | Use case | Outcome |
+|---|---|---|---|
+| UC-01 | Ward reporter | Register breakdown | Unique report and response deadline |
+| UC-02 | Supervisor | Review priority queue | Critical/highest-priority work visible first |
+| UC-03 | Supervisor | Assign engineer | Maintenance job linked to breakdown |
