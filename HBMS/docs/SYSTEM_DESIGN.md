@@ -46,3 +46,20 @@ flowchart TB
 ```
 
 ## Deployment view
+
+```mermaid
+flowchart TB
+ subgraph Ward_Network[Ward network]
+  WardPC[Ward workstation]
+  Sender[Java alert sender]
+  WardPC --> Sender
+ end
+ subgraph Workshop_Network[Biomedical workshop]
+  Receiver[Java TCP receiver :5055]
+  Inbox[(JSONL alert inbox)]
+  Desktop[VB.NET WinForms client]
+  Access[(Microsoft Access / ACE database)]
+  Receiver --> Inbox
+  Desktop --> Inbox
+  Desktop <--> Access
+ end
