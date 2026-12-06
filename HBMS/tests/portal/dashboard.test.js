@@ -31,3 +31,20 @@ test('portal uptime snapshot is valid and clearly synthetic', () => {
     assert.ok(Number.isFinite(row.operational));
     assert.ok(row.assets >= 0 && row.operational >= 0 && row.operational <= row.assets);
     totalAssets += row.assets;
+    totalOperational += row.operational;
+  }
+  assert.equal(totalAssets, 20);
+  assert.equal(totalOperational, 17);
+});
+
+test('frameset entry point references header, navigation and content frames', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /frameset/i);
+  assert.match(html, /header\.html/i);
+  assert.match(html, /navigation\.html/i);
+  assert.match(html, /overview\.html/i);
+});
+
+test('navigation frame links to all six executive dashboard views', () => {
+  const nav = fs.readFileSync(path.join(root, 'navigation.html'), 'utf8');
+  for (const page of ['overview.html', 'uptime.html', 'wards.html', 'equipment.html', 'sla.html', 'maintenance.html']) {
