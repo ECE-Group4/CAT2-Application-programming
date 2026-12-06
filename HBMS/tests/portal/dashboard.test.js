@@ -65,3 +65,20 @@ test('equipment register lists all 20 biomedical assets and ward anchor targets'
   const equipment = fs.readFileSync(path.join(root, 'equipment.html'), 'utf8');
   for (const id of ['icu', 'emergency', 'radiology', 'theatre', 'general', 'workshop']) {
     assert.match(equipment, new RegExp(`id="${id}"`, 'i'), `equipment.html missing anchor #${id}`);
+  }
+  const assetMatches = equipment.match(/ASSET-(VENT|MON|PUMP|XRAY)-\d{3}/g) || [];
+  assert.equal(assetMatches.length, 20, `expected 20 registered assets, found ${assetMatches.length}`);
+});
+
+test('SLA and maintenance pages include 4-hour escalation policy and repair cost ledger', () => {
+  const sla = fs.readFileSync(path.join(root, 'sla.html'), 'utf8');
+  const maintenance = fs.readFileSync(path.join(root, 'maintenance.html'), 'utf8');
+  assert.match(sla, /4-hour/i);
+  assert.match(sla, /BRK-2026-003/i);
+  assert.match(maintenance, /KES 91,125\.00/i);
+  assert.match(maintenance, /BRK-2026-001/i);
+});
+
+test('live HTTP server serves all frontend routes and dashboard.js renders live KPIs and department tables', async () => {
+  const server = http.createServer((req, res) => {
+    const cleanPath = (req.url || '/').split('?')[0].replace(/^\/+/, '') || 'index.html';
