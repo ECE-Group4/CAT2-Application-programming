@@ -28,3 +28,18 @@ if (-not (Test-Path $vbc)) {
 
 Write-Host '[*] Building VB.NET Desktop, CLI, and Test binaries via .NET Framework 4.8 (x86)...' -ForegroundColor Cyan
 
+# 1. Build HBMS.Desktop.exe (WinForms, x86 for Access Jet/ACE OLEDB compatibility)
+$desktopOutDir = Join-Path $DesktopDir 'bin\Release\net48-windows'
+New-Item -ItemType Directory -Path $desktopOutDir -Force | Out-Null
+$desktopOut = Join-Path $desktopOutDir 'HBMS.Desktop.exe'
+$desktopSources = @(
+  (Join-Path $DesktopDir 'Program.vb'),
+  (Join-Path $DesktopDir 'Data\Db.vb'),
+  (Join-Path $DesktopDir 'Domain\Models.vb'),
+  (Join-Path $DesktopDir 'Services\PasswordHasher.vb'),
+  (Join-Path $DesktopDir 'Services\PriorityQueueService.vb'),
+  (Join-Path $DesktopDir 'Services\HbmsService.vb'),
+  (Join-Path $DesktopDir 'Services\AlertInboxImporter.vb'),
+  (Join-Path $DesktopDir 'Forms\ConfirmDialog.vb'),
+  (Join-Path $DesktopDir 'Forms\LoginForm.vb'),
+  (Join-Path $DesktopDir 'Forms\BreakdownForm.vb'),
