@@ -34,3 +34,21 @@ run_step() {
 }
 
 # 1. Web Portal Verification
+run_step "Web Portal HTML/CSS/JS Lint & Uptime Data Syntax" \
+    "bash '${HBMS_ROOT}/scripts/verify-portal.sh'"
+
+# 2. Web Portal Dashboard Unit Tests
+run_step "Web Portal Client Dashboard Node.js Unit Tests" \
+    "bash '${HBMS_ROOT}/tests/run-portal-tests.sh'"
+
+# 3. Java 17+ Socket Alert Smoke Tests
+run_step "Pure Java Socket Alerts Network Smoke Test" \
+    "bash '${HBMS_ROOT}/tests/run-java-smoke.sh'"
+
+# 4. Database Schema, Integrity & Analytical Queries
+run_step "Database Relational Schema & 6/6 Analytical QA Checks" \
+    "python3 '${REPO_ROOT}/database/verify_database.py'"
+
+# 5. VB.NET Desktop Unit Test Suite
+run_step "Visual Basic .NET Desktop Automated Unit Tests (PriorityQueue & Domain)" \
+    "bash '${HBMS_ROOT}/tests/run-desktop-tests.sh'"
