@@ -46,3 +46,19 @@ Module IntegrationVerify
             HbmsService.AdvanceMaintenance(bid, "Verified", "Passed safety check", uid)
             HbmsService.AdvanceMaintenance(bid, "Closed", "Closed after verification", uid)
             Dim msgId = Guid.NewGuid().ToString()
+            File.WriteAllText(tmpInbox, "{""messageId"":""" & msgId & """,""assetCode"":""ASSET-VENT-001"",""ward"":""ICU"",""severity"":""CRITICAL"",""reportedAt"":""2026-12-11T16:00:00+03:00"",""description"":""TCP ward test alert""}" & Environment.NewLine)
+            If AlertInboxImporter.ImportPending(tmpInbox, uid) <> 1 Then Throw New Exception("Expected 1 imported alert")
+            If AlertInboxImporter.ImportPending(tmpInbox, uid) <> 0 Then Throw New Exception("Expected duplicate alert skipped")
+            Console.WriteLine("Access DB + HBMS Service end-to-end integration checks passed (Auth, Escalation, PriorityQueue, Parts, Cost, Lifecycle, AlertImport).")
+        Finally
+            If File.Exists(tmpDb) Then File.Delete(tmpDb)
+            If File.Exists(tmpInbox) Then File.Delete(tmpInbox)
+        End Try
+    End Sub
+End Module
+"@
+
+$vbPath = Join-Path $env:TEMP ("hbms_int_" + [Guid]::NewGuid().ToString('N') + ".vb")
+$exePath = Join-Path $env:TEMP ("hbms_int_" + [Guid]::NewGuid().ToString('N') + ".exe")
+Set-Content -Path $vbPath -Value $src -Encoding UTF8
+try {
