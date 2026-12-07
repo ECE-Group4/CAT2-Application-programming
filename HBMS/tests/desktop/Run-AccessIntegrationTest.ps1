@@ -62,3 +62,19 @@ $vbPath = Join-Path $env:TEMP ("hbms_int_" + [Guid]::NewGuid().ToString('N') + "
 $exePath = Join-Path $env:TEMP ("hbms_int_" + [Guid]::NewGuid().ToString('N') + ".exe")
 Set-Content -Path $vbPath -Value $src -Encoding UTF8
 try {
+  $vbc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\vbc.exe'
+  & $vbc /nologo /target:exe /platform:x86 /optionstrict+ /optionexplicit+ /optioninfer+ /define:NETFRAMEWORK=True /out:$exePath `
+    /r:System.dll,System.Core.dll,System.Data.dll,System.Web.Extensions.dll `
+    (Join-Path $DesktopDir 'Data\Db.vb') `
+    (Join-Path $DesktopDir 'Domain\Models.vb') `
+    (Join-Path $DesktopDir 'Services\PasswordHasher.vb') `
+    (Join-Path $DesktopDir 'Services\PriorityQueueService.vb') `
+    (Join-Path $DesktopDir 'Services\HbmsService.vb') `
+    (Join-Path $DesktopDir 'Services\AlertInboxImporter.vb') `
+    $vbPath
+  if ($LASTEXITCODE -ne 0) { throw "Failed compiling integration test" }
+  & $exePath $SrcDb
+  if ($LASTEXITCODE -ne 0) { throw "Access integration test failed" }
+} finally {
+  Remove-Item $vbPath, $exePath -Force -ErrorAction SilentlyContinue
+}
