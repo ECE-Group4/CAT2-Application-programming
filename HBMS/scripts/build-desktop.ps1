@@ -58,3 +58,18 @@ Write-Host "[OK] Built $desktopOut" -ForegroundColor Green
 
 # 2. Build HBMS.Cli.exe
 $cliOutDir = Join-Path $CliDir 'bin\Release\net48'
+New-Item -ItemType Directory -Path $cliOutDir -Force | Out-Null
+$cliOut = Join-Path $cliOutDir 'HBMS.Cli.exe'
+$cliSources = @(
+  (Join-Path $DesktopDir 'Domain\Models.vb'),
+  (Join-Path $DesktopDir 'Services\PriorityQueueService.vb'),
+  (Join-Path $DesktopDir 'Services\PasswordHasher.vb'),
+  (Join-Path $CliDir 'Program.vb')
+)
+& $vbc /nologo /target:exe /platform:x86 /optionstrict+ /optionexplicit+ /optioninfer+ `
+  /define:NETFRAMEWORK=True /main:HBMS.Cli.Program /out:"$cliOut" `
+  /r:System.dll,System.Core.dll,System.Web.Extensions.dll `
+  @cliSources
+if ($LASTEXITCODE -ne 0) { throw "Failed to compile HBMS.Cli.exe (exit $LASTEXITCODE)" }
+Write-Host "[OK] Built $cliOut" -ForegroundColor Green
+
