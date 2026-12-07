@@ -117,3 +117,9 @@ erDiagram
 4. Response timestamp and repair completion timestamp are independent.
 5. Queue ordering is severity descending, then report timestamp ascending.
 6. A stock issue is rejected if requested quantity exceeds available stock.
+7. Part usage and stock decrement occur in one transaction.
+8. A breakdown cannot be closed without verification notes.
+9. Escalation uniqueness is per breakdown and escalation level.
+10. A received TCP alert is not considered a database breakdown until imported successfully.
+11. Imported alert message IDs are unique.
+12. Portal data is an aggregate snapshot; it is not a transactional interface.
