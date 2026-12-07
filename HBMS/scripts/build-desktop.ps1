@@ -43,3 +43,18 @@ $desktopSources = @(
   (Join-Path $DesktopDir 'Forms\ConfirmDialog.vb'),
   (Join-Path $DesktopDir 'Forms\LoginForm.vb'),
   (Join-Path $DesktopDir 'Forms\BreakdownForm.vb'),
+  (Join-Path $DesktopDir 'Forms\MaintenanceUpdateForm.vb'),
+  (Join-Path $DesktopDir 'Forms\ReferenceDataForm.vb'),
+  (Join-Path $DesktopDir 'Forms\RepairCostForm.vb'),
+  (Join-Path $DesktopDir 'Forms\SparePartUsageForm.vb'),
+  (Join-Path $DesktopDir 'Forms\MainForm.vb')
+)
+& $vbc /nologo /target:winexe /platform:x86 /optionstrict+ /optionexplicit+ /optioninfer+ `
+  /define:NETFRAMEWORK=True /main:HBMS.Desktop.Program /out:"$desktopOut" `
+  /r:System.dll,System.Core.dll,System.Data.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Web.Extensions.dll,System.Xml.dll `
+  @desktopSources
+if ($LASTEXITCODE -ne 0) { throw "Failed to compile HBMS.Desktop.exe (exit $LASTEXITCODE)" }
+Write-Host "[OK] Built $desktopOut" -ForegroundColor Green
+
+# 2. Build HBMS.Cli.exe
+$cliOutDir = Join-Path $CliDir 'bin\Release\net48'
