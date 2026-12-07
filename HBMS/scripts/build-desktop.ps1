@@ -73,3 +73,19 @@ $cliSources = @(
 if ($LASTEXITCODE -ne 0) { throw "Failed to compile HBMS.Cli.exe (exit $LASTEXITCODE)" }
 Write-Host "[OK] Built $cliOut" -ForegroundColor Green
 
+# 3. Build HBMS.Tests.exe
+$testsOutDir = Join-Path $TestsDir 'bin\Release\net48'
+New-Item -ItemType Directory -Path $testsOutDir -Force | Out-Null
+$testsOut = Join-Path $testsOutDir 'HBMS.Tests.exe'
+$testsSources = @(
+  (Join-Path $DesktopDir 'Domain\Models.vb'),
+  (Join-Path $DesktopDir 'Services\PriorityQueueService.vb'),
+  (Join-Path $DesktopDir 'Services\PasswordHasher.vb'),
+  (Join-Path $TestsDir 'TestRunner.vb')
+)
+& $vbc /nologo /target:exe /platform:x86 /optionstrict+ /optionexplicit+ /optioninfer+ `
+  /define:NETFRAMEWORK=True /main:HBMS.Tests.TestRunner /out:"$testsOut" `
+  /r:System.dll,System.Core.dll `
+  @testsSources
+if ($LASTEXITCODE -ne 0) { throw "Failed to compile HBMS.Tests.exe (exit $LASTEXITCODE)" }
+Write-Host "[OK] Built $testsOut" -ForegroundColor Green
