@@ -13,3 +13,18 @@ if (Get-Command dotnet -ErrorAction SilentlyContinue) {
 }
 
 if ($hasNet8Sdk) {
+  Write-Host '[*] .NET 8 SDK detected; building all VB.NET projects with dotnet...' -ForegroundColor Cyan
+  & dotnet restore (Join-Path $DesktopDir 'HBMS.Desktop.vbproj')
+  & dotnet build (Join-Path $DesktopDir 'HBMS.Desktop.vbproj') -c Release
+  & dotnet build (Join-Path $CliDir 'HBMS.Cli.vbproj') -c Release
+  & dotnet build (Join-Path $TestsDir 'HBMS.Tests.vbproj') -c Release
+  exit 0
+}
+
+$vbc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\vbc.exe'
+if (-not (Test-Path $vbc)) {
+  throw 'Neither .NET 8 SDK nor .NET Framework 4.x vbc.exe compiler was found.'
+}
+
+Write-Host '[*] Building VB.NET Desktop, CLI, and Test binaries via .NET Framework 4.8 (x86)...' -ForegroundColor Cyan
+
