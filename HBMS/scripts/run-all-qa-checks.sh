@@ -16,3 +16,21 @@ echo "  Timestamp: $(date -u +"%Y-%m-%d %H:%M:%SZ")"
 echo "================================================================================"
 
 PASSED_COUNT=0
+FAILED_COUNT=0
+
+run_step() {
+    local step_title="$1"
+    local command_str="$2"
+
+    echo ""
+    echo ">>> Running QA Step: ${step_title}..."
+    if eval "${command_str}"; then
+        echo ">>> [PASS] ${step_title}"
+        PASSED_COUNT=$((PASSED_COUNT + 1))
+    else
+        echo ">>> [FAIL] ${step_title}"
+        FAILED_COUNT=$((FAILED_COUNT + 1))
+    fi
+}
+
+# 1. Web Portal Verification
