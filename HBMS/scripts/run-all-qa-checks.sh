@@ -52,3 +52,21 @@ run_step "Database Relational Schema & 6/6 Analytical QA Checks" \
 # 5. VB.NET Desktop Unit Test Suite
 run_step "Visual Basic .NET Desktop Automated Unit Tests (PriorityQueue & Domain)" \
     "bash '${HBMS_ROOT}/tests/run-desktop-tests.sh'"
+
+# 6. VB.NET Cross-Platform Simulation
+run_step "Visual Basic .NET Cross-Platform CLI End-to-End Simulation" \
+    "bash '${HBMS_ROOT}/scripts/run-desktop-simulation.sh'"
+
+echo ""
+echo "================================================================================"
+echo "  HBMS FULL QA SUITE COMPLETED"
+echo "  Summary: ${PASSED_COUNT} Passed | ${FAILED_COUNT} Failed"
+echo "================================================================================"
+
+if [ "${FAILED_COUNT}" -eq 0 ]; then
+    echo ">>> ALL QA CHECKS PASSED SUCCESSFULLY (6/6 SUITES GREEN)"
+    exit 0
+else
+    echo ">>> WARNING: ONE OR MORE QA SUITES FAILED"
+    exit 1
+fi
