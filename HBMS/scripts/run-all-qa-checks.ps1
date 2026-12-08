@@ -152,3 +152,21 @@ Run-Step "Visual Basic .NET Desktop Automated Unit Tests (PriorityQueue & Domain
     } else {
         $testsExe = "$HbmsRoot\tests\desktop\HBMS.Tests\bin\Release\net48\HBMS.Tests.exe"
         if (-not (Test-Path $testsExe)) {
+            & "$HbmsRoot\scripts\build-desktop.ps1"
+        }
+        & $testsExe
+    }
+}
+
+# 6. VB.NET Cross-Platform Simulation
+Run-Step "Visual Basic .NET End-to-End CLI Simulation" {
+    if ($HasNet8Sdk) {
+        & dotnet run --project "$HbmsRoot\desktop\HBMS.Cli\HBMS.Cli.vbproj"
+    } else {
+        $cliExe = "$HbmsRoot\desktop\HBMS.Cli\bin\Release\net48\HBMS.Cli.exe"
+        if (-not (Test-Path $cliExe)) {
+            & "$HbmsRoot\scripts\build-desktop.ps1"
+        }
+        & $cliExe
+    }
+}
