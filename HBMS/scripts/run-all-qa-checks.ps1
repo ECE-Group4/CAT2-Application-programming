@@ -170,3 +170,21 @@ Run-Step "Visual Basic .NET End-to-End CLI Simulation" {
         & $cliExe
     }
 }
+
+# 7. Access Database + Desktop Service Integration Test
+Run-Step "Access Database & VB.NET Service End-to-End Integration" {
+    & "$HbmsRoot\tests\desktop\Run-AccessIntegrationTest.ps1"
+}
+
+Write-Host "`n================================================================================" -ForegroundColor Cyan
+Write-Host "  HBMS FULL QA SUITE COMPLETED" -ForegroundColor Cyan
+Write-Host "  Summary: $PassedCount Passed | $FailedCount Failed" -ForegroundColor Cyan
+Write-Host "================================================================================" -ForegroundColor Cyan
+
+if ($FailedCount -eq 0) {
+    Write-Host ">>> ALL QA CHECKS PASSED SUCCESSFULLY ($PassedCount/$($PassedCount + $FailedCount) SUITES GREEN)" -ForegroundColor Green
+    exit 0
+} else {
+    Write-Host ">>> WARNING: ONE OR MORE QA SUITES FAILED" -ForegroundColor Red
+    exit 1
+}
