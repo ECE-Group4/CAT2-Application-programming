@@ -13,3 +13,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 
 1. **Launch Full System:** Double-click [`Launch-HBMS.bat`](../Launch-HBMS.bat) in the repository root folder.
    - Automatically initializes the Microsoft Access database (`HBMS.accdb` or `HBMS.mdb`) if running for the first time.
+   - Automatically builds and launches the Visual Basic .NET Desktop Application (`HBMS.Desktop.exe`).
+   - Opens the Executive Management Portal (`index.html`) side-by-side in your default web browser (Edge/Chrome).
+2. **Simulate Ward Emergency Alert:** Double-click [`Simulate-Ward-Alert.bat`](../Simulate-Ward-Alert.bat).
+   - Generates an immediate simulated ICU emergency network alert for a mechanical ventilator.
+3. **Run Automated Test Suite:** Double-click [`Run-All-Tests.bat`](../Run-All-Tests.bat).
+   - Executes all 6 validation test suites and displays a formatted test summary.
+
+---
+
+## 2. Default Access Credentials
+
+| Field | Value | Notes |
+| :--- | :--- | :--- |
+| **Username** | `admin` | System Administrator & Chief Biomedical Engineer profile |
+| **Password** | `ChangeMe123!` | Protected with PBKDF2/SHA-256 (150,000 iterations) |
+| **Role** | `ADMIN` / `SUPERVISOR` | Full access to breakdown triage, work orders, costs, and master registers |
