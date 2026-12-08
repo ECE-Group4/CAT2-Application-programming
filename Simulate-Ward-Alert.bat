@@ -26,3 +26,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "  if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null };" ^
   "  $guid = [System.Guid]::NewGuid().ToString();" ^
   "  $now = [DateTime]::UtcNow.ToString('o');" ^
+  "  $msg = @{ messageId = $guid; assetCode = 'ASSET-VENT-001'; ward = 'ICU'; severity = 'CRITICAL'; reportedAt = $now; description = 'Ventilator high airway pressure and oxygen blender failure' };" ^
+  "  $json = $msg | ConvertTo-Json -Compress;" ^
+  "  [System.IO.File]::AppendAllLines($inbox, @($json));" ^
+  "  Write-Host '[OK] Ward alert appended to durable inbox: ' $guid -ForegroundColor Green;" ^
+  "}"
+
+echo.
+echo ================================================================================
+echo   Next Step in Desktop Application:
+echo   1. In the HBMS Desktop Operations Console, click 'Import ward alerts'.
+echo   2. Watch the alert automatically convert into a Critical Care breakdown!
+echo ================================================================================
+echo.
+pause
