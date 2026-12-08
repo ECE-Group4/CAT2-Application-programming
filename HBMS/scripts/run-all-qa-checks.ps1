@@ -32,3 +32,20 @@ if (Get-Command dotnet -ErrorAction SilentlyContinue) {
     try {
         $sdks = & dotnet --list-sdks 2>$null
         if ($sdks -match '^8\.') { $HasNet8Sdk = $true }
+    } catch {}
+}
+
+Write-Host "================================================================================" -ForegroundColor Cyan
+Write-Host "  STARTING FULL HBMS MULTI-TIER QA AND INTEGRITY VERIFICATION SUITE (WINDOWS)" -ForegroundColor Cyan
+Write-Host "  Timestamp: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss K')" -ForegroundColor Cyan
+Write-Host "================================================================================" -ForegroundColor Cyan
+
+$PassedCount = 0
+$FailedCount = 0
+
+function Run-Step([string]$Title, [scriptblock]$Action) {
+    Write-Host "`n>>> Running QA Step: $Title..." -ForegroundColor Yellow
+    $global:LASTEXITCODE = 0
+    try {
+        & $Action
+        if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) {
