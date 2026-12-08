@@ -50,3 +50,21 @@ start "" "%~dp0HBMS\portal\index.html"
 :: 4. Launch Desktop Windows Forms Application
 echo [*] Launching HBMS Desktop Operations Console...
 echo.
+echo ================================================================================
+echo   DEFAULT INITIAL LOGIN CREDENTIALS:
+echo     Username: admin
+echo     Password: ChangeMe123!
+echo ================================================================================
+echo.
+
+if exist "%EXE_PATH%" (
+    start "" "%EXE_PATH%"
+    echo [OK] Application launched successfully: %EXE_PATH%
+) else (
+    echo [!] Desktop executable was not built. Check HBMS\scripts\build-desktop.ps1 output.
+    pause
+    exit /b 1
+)
+
+timeout /t 3 >nul
+exit /b 0
