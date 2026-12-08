@@ -100,3 +100,20 @@ Run-Step "Web Portal Client Dashboard Validation Tests" {
         }
         if (-not $uptime.departments -or $uptime.departments.Count -lt 5) {
             throw "uptime.json departments missing"
+        }
+        Write-Host "Portal structure, frameset, image map, and department uptime assertions passed (3/3)."
+    }
+}
+
+# 3. Java 17+ Socket Alert Smoke Tests
+Run-Step "Pure Java Socket Alerts Network Smoke Test" {
+    if (Get-Command java -ErrorAction SilentlyContinue) {
+        $javaDir = Join-Path $HbmsRoot 'java\src\main\java'
+        $smoke = Join-Path $HbmsRoot 'tests\java\AlertMessageSmokeTest.java'
+        if (Get-Command javac -ErrorAction SilentlyContinue) {
+            $tmpOut = Join-Path $env:TEMP ("hbms_java_qa_" + [Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpOut -Force | Out-Null
+            try {
+                $javaSources = Get-ChildItem (Join-Path $javaDir 'org\hbms\alerts\*.java') | ForEach-Object { $_.FullName }
+                & javac -d $tmpOut @javaSources $smoke
+                & java -cp $tmpOut org.hbms.alerts.AlertMessageSmokeTest
