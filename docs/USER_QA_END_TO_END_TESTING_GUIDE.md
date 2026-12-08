@@ -61,3 +61,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
    - **SLAs Tab:** Verify the **Critical Care 4-Hour Response SLA** contract policy.
 4. Close the Reference Data window to return to the main operations console.
 
+---
+
+### Phase 3: Reporting an Urgent Breakdown Incident (4-Hour SLA Rule)
+1. In the **Breakdown queue** tab, click **Log breakdown**.
+2. In the **Log Equipment Breakdown** dialog:
+   - **Equipment Asset:** Select `ASSET-VENT-001 - ICU Ventilator 01 (Critical Care)`.
+   - **Severity Level:** Select `CRITICAL`.
+   - **Fault Description:** Enter: `Inspiratory pressure drop and oxygen blender sensor calibration error during clinical ventilation.`
+3. Click **Submit Breakdown**.
+4. **Expected Result:**
+   - The breakdown is created immediately with a unique reference number (e.g., `BRK-20261123-...`).
+   - The system automatically computes the response deadline:
+     $$\text{ResponseDeadline} = \text{ReportedAt} + 4.0\text{ Hours}$$
+   - The item appears at **Rank #1** in the active breakdown grid, sorted to the top by the binary max-heap priority queue because it is a `CRITICAL` life-support fault.
+
+---
