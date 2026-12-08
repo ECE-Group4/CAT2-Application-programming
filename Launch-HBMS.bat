@@ -15,3 +15,21 @@ set "ACCDB_PATH=%~dp0HBMS\database\HBMS.accdb"
 set "MDB_PATH=%~dp0HBMS\database\HBMS.mdb"
 if not exist "%ACCDB_PATH%" if not exist "%MDB_PATH%" (
     echo [*] Microsoft Access database not found. Initializing database and synthetic data...
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0HBMS\database\Create-HBMSDatabase.ps1"
+    if errorlevel 1 (
+        echo [!] Database creation encountered an error.
+        pause
+        exit /b 1
+    )
+)
+if exist "%ACCDB_PATH%" (
+    echo [OK] Access database located at %ACCDB_PATH%
+) else if exist "%MDB_PATH%" (
+    echo [OK] Access database located at %MDB_PATH%
+)
+
+:: 2. Check / Build Visual Basic .NET Desktop Executable
+set "EXE_PATH=%~dp0HBMS\desktop\HBMS.Desktop\bin\Release\net8.0-windows\HBMS.Desktop.exe"
+if not exist "%EXE_PATH%" set "EXE_PATH=%~dp0HBMS\desktop\HBMS.Desktop\bin\Debug\net8.0-windows\HBMS.Desktop.exe"
+if not exist "%EXE_PATH%" set "EXE_PATH=%~dp0HBMS\desktop\HBMS.Desktop\bin\Release\net48-windows\HBMS.Desktop.exe"
+
