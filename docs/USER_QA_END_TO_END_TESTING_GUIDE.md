@@ -45,3 +45,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
      `HOSPITAL BIOMEDICAL MAINTENANCE | HBMS Administrator | ADMIN`.
    - Four primary navigation tabs are visible: **Breakdown queue**, **Equipment assets**, **Spare parts**, and **Department uptime**.
 
+---
+
+### Phase 2: Master Biomedical Asset Register Inspection
+1. On the top toolbar of the **Breakdown queue** tab, click **Manage registers**.
+2. The **Reference Data Management** window opens.
+3. Switch between the register tabs:
+   - **Assets Tab:** Verify that all 20 biomedical assets across the 4 required categories are listed:
+     - Mechanical Life-Support Ventilators (e.g., `ASSET-VENT-001`, Hamilton-C6, Draeger Evita).
+     - Multi-Parameter Patient Monitors (e.g., `ASSET-MON-001`, Mindray ePM 12M, Philips IntelliVue).
+     - Volumetric Infusion Pumps (e.g., Alaris GH Plus, B. Braun Infusomat).
+     - Diagnostic X-Ray Units (e.g., `ASSET-XRAY-001`, GE Optima, Shimadzu).
+   - **Wards Tab:** Verify the 5 clinical departments: Intensive Care Unit (ICU), Operating Theatre, Emergency Department, Radiology & Imaging, and General Inpatient Ward.
+   - **Vendors Tab:** Verify contracted vendor profiles (Draeger Medical, Mindray Healthcare, Philips Medical, B. Braun, GE Healthcare).
+   - **SLAs Tab:** Verify the **Critical Care 4-Hour Response SLA** contract policy.
+4. Close the Reference Data window to return to the main operations console.
+
