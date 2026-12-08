@@ -83,3 +83,20 @@ Run-Step "Web Portal HTML/CSS/JS & JSON Snapshot Integrity" {
         Write-Host "Portal JSON and HTML resources validated."
     }
 }
+
+# 2. Web Portal Dashboard Tests
+Run-Step "Web Portal Client Dashboard Validation Tests" {
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        node "$HbmsRoot\tests\portal\dashboard.test.js"
+    } else {
+        $indexHtml = Get-Content "$HbmsRoot\portal\index.html" -Raw
+        $wardsHtml = Get-Content "$HbmsRoot\portal\wards.html" -Raw
+        $uptime = Get-Content "$HbmsRoot\portal\data\uptime.json" -Raw | ConvertFrom-Json
+        if ($indexHtml -notmatch 'frameset' -or $indexHtml -notmatch 'header\.html' -or $indexHtml -notmatch 'navigation\.html') {
+            throw "index.html frameset structure invalid"
+        }
+        if ($wardsHtml -notmatch '<map' -or $wardsHtml -notmatch '<area') {
+            throw "wards.html image map missing"
+        }
+        if (-not $uptime.departments -or $uptime.departments.Count -lt 5) {
+            throw "uptime.json departments missing"
