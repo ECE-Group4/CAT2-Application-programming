@@ -15,3 +15,20 @@ function Resolve-PythonExe {
     if ($localPy) { $candidates += $localPy.FullName }
     foreach ($cmdName in @('py', 'python', 'python3')) {
         $cmd = Get-Command $cmdName -ErrorAction SilentlyContinue
+        if ($cmd -and $cmd.Source -notmatch 'WindowsApps') { $candidates += $cmd.Source }
+    }
+    foreach ($cand in $candidates) {
+        try {
+            & $cand --version *> $null
+            if ($LASTEXITCODE -eq 0) { return $cand }
+        } catch {}
+    }
+    return $null
+}
+
+$PythonExe = Resolve-PythonExe
+$HasNet8Sdk = $false
+if (Get-Command dotnet -ErrorAction SilentlyContinue) {
+    try {
+        $sdks = & dotnet --list-sdks 2>$null
+        if ($sdks -match '^8\.') { $HasNet8Sdk = $true }
