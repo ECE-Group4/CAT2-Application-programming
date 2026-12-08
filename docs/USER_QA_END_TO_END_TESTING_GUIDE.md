@@ -93,3 +93,21 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 ---
 
 ### Phase 5: Technical Work Order Progression
+1. Select the assigned incident in the grid and click **Update maintenance**.
+2. The **Maintenance Work Order** dialog displays the equipment details and job status.
+3. Change the **Job Status** dropdown to `In Progress`.
+4. In the **Diagnosis** field, enter: `Diaphragm seal fatigue and expiratory valve volume drift.`
+5. In the **Work Performed** field, enter: `Disassembled expiratory block, installed new valve assembly, recalibrated flow sensors.`
+6. Click **Save Changes**.
+7. Select the incident again, click **Update maintenance**, set the status to `Completed`, and enter verification notes: `Electrical safety analyzer leakage < 10uA; tidal volume error < 1.5%. Passed 100% calibration.`
+8. Click **Save Changes**.
+9. **Expected Result:** The breakdown status updates to `Repaired` / `Completed`.
+
+---
+
+### Phase 6: Spare Part Consumption & Inventory Deduction
+1. Click on the **Spare parts** tab.
+2. Note the available quantity of `PART-FUSE-01` (e.g., 25 units) or `PART-CABLE-01` (8 units).
+3. On the top toolbar, click **Record part usage**.
+4. In the dialog:
+   - Select the active maintenance job.
