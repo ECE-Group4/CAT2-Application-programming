@@ -66,3 +66,20 @@ Run-Step "Web Portal HTML/CSS/JS & JSON Snapshot Integrity" {
         'index.html', 'header.html', 'navigation.html', 'overview.html', 'equipment.html',
         'wards.html', 'maintenance.html', 'sla.html', 'uptime.html',
         'css\portal.css', 'js\dashboard.js', 'data\uptime.json', 'data\uptime.js',
+        'live-snapshot.json', 'images\ward-map.svg'
+    )
+    foreach ($item in $required) {
+        $full = Join-Path "$HbmsRoot\portal" $item
+        if (-not (Test-Path $full)) { throw "Missing portal resource: $item" }
+    }
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        node -c "$HbmsRoot\portal\js\dashboard.js"
+    }
+    if ($PythonExe) {
+        & $PythonExe -c "import json; json.load(open(r'$HbmsRoot\portal\data\uptime.json', encoding='utf-8')); json.load(open(r'$HbmsRoot\portal\live-snapshot.json', encoding='utf-8')); print('Portal JSON and HTML resources validated.')"
+    } else {
+        Get-Content "$HbmsRoot\portal\data\uptime.json" -Raw | ConvertFrom-Json | Out-Null
+        Get-Content "$HbmsRoot\portal\live-snapshot.json" -Raw | ConvertFrom-Json | Out-Null
+        Write-Host "Portal JSON and HTML resources validated."
+    }
+}
