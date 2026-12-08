@@ -134,3 +134,21 @@ Run-Step "Pure Java Socket Alerts Network Smoke Test" {
             }
         }
     } else {
+        throw "Java 17+ runtime not installed in PATH. Install JDK 17+ to execute Java socket tests."
+    }
+}
+
+# 4. Database Schema, Integrity & Analytical Queries
+Run-Step "Database Relational Schema & 6/6 Analytical QA Checks" {
+    if (-not $PythonExe) { throw "Python 3 not found." }
+    & $PythonExe "$RepoRoot\database\Create-HBMSSqlite.py"
+    & $PythonExe "$RepoRoot\database\verify_database.py"
+}
+
+# 5. VB.NET Desktop Unit Test Suite
+Run-Step "Visual Basic .NET Desktop Automated Unit Tests (PriorityQueue & Domain)" {
+    if ($HasNet8Sdk) {
+        & dotnet run --project "$HbmsRoot\tests\desktop\HBMS.Tests\HBMS.Tests.vbproj"
+    } else {
+        $testsExe = "$HbmsRoot\tests\desktop\HBMS.Tests\bin\Release\net48\HBMS.Tests.exe"
+        if (-not (Test-Path $testsExe)) {
