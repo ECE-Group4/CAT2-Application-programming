@@ -49,3 +49,20 @@ function Run-Step([string]$Title, [scriptblock]$Action) {
     try {
         & $Action
         if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) {
+            throw "Command exited with code $LASTEXITCODE"
+        }
+        Write-Host ">>> [PASS] $Title" -ForegroundColor Green
+        $script:PassedCount++
+    }
+    catch {
+        Write-Host ">>> [FAIL] $Title - Error: $_" -ForegroundColor Red
+        $script:FailedCount++
+    }
+}
+
+# 1. Web Portal Verification
+Run-Step "Web Portal HTML/CSS/JS & JSON Snapshot Integrity" {
+    $required = @(
+        'index.html', 'header.html', 'navigation.html', 'overview.html', 'equipment.html',
+        'wards.html', 'maintenance.html', 'sla.html', 'uptime.html',
+        'css\portal.css', 'js\dashboard.js', 'data\uptime.json', 'data\uptime.js',
