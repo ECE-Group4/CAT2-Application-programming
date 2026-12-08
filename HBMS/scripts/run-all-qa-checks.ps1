@@ -117,3 +117,20 @@ Run-Step "Pure Java Socket Alerts Network Smoke Test" {
                 $javaSources = Get-ChildItem (Join-Path $javaDir 'org\hbms\alerts\*.java') | ForEach-Object { $_.FullName }
                 & javac -d $tmpOut @javaSources $smoke
                 & java -cp $tmpOut org.hbms.alerts.AlertMessageSmokeTest
+            } finally {
+                Remove-Item $tmpOut -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        } else {
+            $tmpWork = Join-Path $env:TEMP ("hbms_java_src_" + [Guid]::NewGuid().ToString('N'))
+            $pkgDir = Join-Path $tmpWork 'org\hbms\alerts'
+            New-Item -ItemType Directory -Path $pkgDir -Force | Out-Null
+            try {
+                Copy-Item (Join-Path $javaDir 'org\hbms\alerts\*.java') $pkgDir
+                Copy-Item $smoke $pkgDir
+                Push-Location $tmpWork
+                try { & java org/hbms/alerts/AlertMessageSmokeTest.java } finally { Pop-Location }
+            } finally {
+                Remove-Item $tmpWork -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } else {
