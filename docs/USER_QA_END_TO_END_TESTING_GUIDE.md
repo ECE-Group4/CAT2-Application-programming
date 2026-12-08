@@ -77,3 +77,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
    - The item appears at **Rank #1** in the active breakdown grid, sorted to the top by the binary max-heap priority queue because it is a `CRITICAL` life-support fault.
 
 ---
+
+### Phase 4: Engineering Response Acknowledgment & Dispatch
+1. In the breakdown grid, click on the newly reported critical ventilator incident.
+2. Click **Record response**.
+3. A confirmation prompt asks: *"Record that the engineering team has responded to this breakdown?"*
+4. Click **Yes**.
+5. **Expected Result:**
+   - The incident's status updates from `Reported` to `Responded`.
+   - The acknowledgment timestamp (`ResponseAt`) is permanently locked in the database, legally satisfying the 4-hour initial response SLA window before any breach can occur.
+6. With the incident still selected, click **Assign engineer**.
+7. In the dropdown, select the lead biomedical engineer (e.g., `Eng. David Kiprono` or `HBMS Administrator`) and click **Assign**.
+8. **Expected Result:** The status transitions to `Assigned`, and a work order is generated in `MaintenanceJobs`.
+
+---
+
+### Phase 5: Technical Work Order Progression
