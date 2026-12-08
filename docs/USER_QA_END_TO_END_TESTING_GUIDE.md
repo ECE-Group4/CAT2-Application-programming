@@ -29,3 +29,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 | **Username** | `admin` | System Administrator & Chief Biomedical Engineer profile |
 | **Password** | `ChangeMe123!` | Protected with PBKDF2/SHA-256 (150,000 iterations) |
 | **Role** | `ADMIN` / `SUPERVISOR` | Full access to breakdown triage, work orders, costs, and master registers |
+
+---
+
+## 3. Step-by-Step End-to-End User QA Walkthrough
+
+### Phase 1: Authentication & User Interface Bootstrapping
+1. Double-click `Launch-HBMS.bat`.
+2. The **HBMS | Sign in** dialog appears on screen.
+3. Enter `admin` in the Username box and `ChangeMe123!` in the Password box.
+4. Click **Sign in** (or press `<Enter>`).
+5. **Expected Result:**
+   - The login window closes.
+   - The maximized **HBMS | Operations Console** window appears with a deep blue header displaying:
+     `HOSPITAL BIOMEDICAL MAINTENANCE | HBMS Administrator | ADMIN`.
+   - Four primary navigation tabs are visible: **Breakdown queue**, **Equipment assets**, **Spare parts**, and **Department uptime**.
+
