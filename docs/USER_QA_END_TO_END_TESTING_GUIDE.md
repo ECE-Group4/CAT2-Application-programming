@@ -129,3 +129,21 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
    - **Description:** Enter `3.5 Hours Specialist Biomedical Calibration`.
    - **Amount (KES):** Enter `5250.00` (computed as $3.5\text{ hrs} \times \text{KES } 1,500/\text{hr}$).
 3. Click **Save Cost Item**.
+4. Repeat for an external calibration fee (e.g., `KES 15000.00` for vendor on-site certification).
+5. **Expected Result:**
+   - Composite repair cost is saved in `RepairCosts`.
+   - Total Job Cost satisfies the standard formula:
+     $$\text{Total Cost} = \text{Internal Labor} + \text{Spare Parts} + \text{External Vendor Fees}$$
+
+---
+
+### Phase 8: Clinical Ward Network Alert Ingestion
+1. Without closing the desktop application, double-click [`Simulate-Ward-Alert.bat`](../Simulate-Ward-Alert.bat).
+2. A console window confirms that an urgent JSON network alert has been appended to `HBMS\integration\inbox\alerts.jsonl`.
+3. In the desktop application, switch to the **Breakdown queue** tab and click **Import ward alerts**.
+4. A notification appears: `1 new ward alert(s) imported.`
+5. **Expected Result:**
+   - The alert from the clinical ward is ingested automatically.
+   - A new breakdown incident appears in the grid with prefix `[WARD NETWORK ALERT]` without requiring manual typing or error-prone phone calls.
+
+---
