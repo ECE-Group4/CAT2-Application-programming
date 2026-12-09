@@ -111,3 +111,21 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 3. On the top toolbar, click **Record part usage**.
 4. In the dialog:
    - Select the active maintenance job.
+   - Select `PART-FUSE-01 - Medical-grade fuse`.
+   - Enter **Quantity Used:** `2`.
+5. Click **Record Usage**.
+6. **Expected Result:**
+   - The grid refreshes automatically.
+   - The available stock for `PART-FUSE-01` decreases by 2 units.
+   - The transaction is recorded in `JobSpareParts` with historical unit price locking.
+
+---
+
+### Phase 7: Repair Cost Accounting & Financial Rollup
+1. In the **Spare parts** tab, click **Record repair cost**.
+2. In the **Record Maintenance Expenditure** dialog:
+   - Select the maintenance job.
+   - **Cost Type:** Select `Internal Labor`.
+   - **Description:** Enter `3.5 Hours Specialist Biomedical Calibration`.
+   - **Amount (KES):** Enter `5250.00` (computed as $3.5\text{ hrs} \times \text{KES } 1,500/\text{hr}$).
+3. Click **Save Cost Item**.
