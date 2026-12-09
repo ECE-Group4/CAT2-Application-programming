@@ -136,3 +136,21 @@ Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.
 ## 4. Task 4: HTML Executive Dashboard & Java Notification Client (30 Marks)
 
 ### 4.1 HTML Multi-Frame Executive Portal (`HBMS/portal/`)
+- **Frameset Entry (`index.html`):** Classic HTML `<frameset>` layout dividing `header.html` (top banner), `navigation.html` (left menu), and `overview.html` (main content frame).
+- **Interactive Ward Map (`wards.html`, `images/ward-map.svg`):** Client-side `<map name="hospital-map">` with responsive `<area>` hotspots linking ICU, Emergency, Radiology, Operating Theatre, General Ward, and Biomedical Workshop directly to their sections in `equipment.html`.
+- **Structured Data Pages (`overview.html`, `uptime.html`, `equipment.html`, `sla.html`, `maintenance.html`):** Styled typography (`css/portal.css`), departmental availability bars & tables (`js/dashboard.js` + `data/uptime.json` / `data/uptime.js`), 20-unit biomedical asset table, vendor SLA compliance table, and repair cost ledger.
+
+### 4.2 Java TCP Client-Server Prototype (`HBMS/java/src/main/java/org/hbms/alerts/`)
+- **`AlertReceiver.java`:** Multi-threaded `java.net.ServerSocket` on port `5055` backed by a concurrent `ExecutorService` thread pool. Reads bounded newline-delimited JSON frames (max `8192` bytes), validates via `AlertMessage.validate()`, durably appends to `integration/inbox/alerts.jsonl` using `FileChannel.force(true)`, broadcasts urgent alerts in real time to all connected workshop monitor clients (`SUBSCRIBE` / `--listen`), and replies with `{"messageId":"...","status":"RECEIVED"}` (or `REJECTED` on invalid packets).
+- **`AlertSender.java` & `AlertApplication.java`:** Ward terminal TCP client transmitting urgent equipment breakdown JSON packets (`--send --host ... --port 5055 --asset ... --ward ... --severity ... --description ...`).
+- **`AlertInboxImporter.vb`:** Desktop bridge importing pending alerts from `alerts.jsonl` into the Access database idempotently via `ImportedAlerts`.
+
+---
+
+## 5. End-to-End Integration, Testing & Prototype Screenshots
+
+### 5.1 Automated Verification Summary
+- **Web Portal Verification (`HBMS/tests/portal/dashboard.test.js` & `verify-portal.sh`):** 7/7 automated checks passed (all 15 resources present, 20 assets / 17 operational across 5 departments, `<frameset>` layout, 6 navigation links, `<map>`/`<area>` interactive ward map hotspots, 20 registered assets + ward anchors, 4-hour SLA matrix, and KES 91,125.00 repair cost ledger).
+- **Java Socket & Broadcast Verification (`HBMS/tests/java/AlertMessageSmokeTest.java`):** 13/13 checks passed (schema validation, JSON round-trip, live TCP `ServerSocket` bind, live workshop `SUBSCRIBE` broadcast reception, Ward PC `AlertSender` transmission & `RECEIVED` ACK, durable `alerts.jsonl` persistence, and malformed packet `REJECTED` response).
+- **VB.NET Unit Tests (`HBMS.Tests`):** 10/10 passed (PriorityQueue max-heap ordering, FIFO tie-breaking, non-destructive snapshot, empty queue guard, PBKDF2 hashing & constant-time rejection, overdue SLA evaluation across open/closed/cancelled states, domain structures, 4-hour critical-care SLA cap, and composite repair cost accounting).
+- **VB.NET CLI Simulation (`HBMS.Cli`):** 6/6 workflow steps passed (authentication, asset ingestion, priority queue triage, 4-hour SLA breach detection, repair cost rollup `KES 91,125.00`, live portal snapshot export).
