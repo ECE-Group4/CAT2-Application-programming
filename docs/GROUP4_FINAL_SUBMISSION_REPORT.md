@@ -32,3 +32,20 @@
 *(Note: Replace the bracketed entries above with the verified full names and registration numbers of all participating Group 4 members before exporting to PDF and submitting to `swanjau@kyu.ac.ke`.)*
 
 ---
+
+## TABLE OF CONTENTS
+
+1. [Task 1: Systems Analysis & Client-Server Modeling (20 Marks)](#1-task-1-systems-analysis--client-server-modeling-20-marks)
+2. [Task 2: Access/VB Database & Automated Escalation Macros (25 Marks)](#2-task-2-accessvb-database--automated-escalation-macros-25-marks)
+3. [Task 3: Visual Basic Biomedical Engineer Dashboard (25 Marks)](#3-task-3-visual-basic-biomedical-engineer-dashboard-25-marks)
+4. [Task 4: HTML Executive Dashboard & Java Notification Client (30 Marks)](#4-task-4-html-executive-dashboard--java-notification-client-30-marks)
+5. [End-to-End Integration, Testing & Prototype Screenshots](#5-end-to-end-integration-testing--prototype-screenshots)
+6. [Source Code & Project File Index](#6-source-code--project-file-index)
+
+---
+
+## 1. Task 1: Systems Analysis & Client-Server Modeling (20 Marks)
+
+Full detailed deliverables reside in:
+- [`docs/analysis/SRS.md`](./analysis/SRS.md)
+- [`docs/analysis/CONTEXT_DIAGRAM.md`](./analysis/CONTEXT_DIAGRAM.md)
