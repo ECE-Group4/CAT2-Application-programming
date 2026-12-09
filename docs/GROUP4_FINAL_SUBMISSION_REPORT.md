@@ -49,3 +49,20 @@
 Full detailed deliverables reside in:
 - [`docs/analysis/SRS.md`](./analysis/SRS.md)
 - [`docs/analysis/CONTEXT_DIAGRAM.md`](./analysis/CONTEXT_DIAGRAM.md)
+- [`docs/analysis/DFD_LEVEL_1.md`](./analysis/DFD_LEVEL_1.md)
+- [`docs/analysis/ARCHITECTURE_3TIER.md`](./analysis/ARCHITECTURE_3TIER.md)
+
+### 1.1 Software Requirements Summary
+- **Functional Requirements (FR-01 to FR-13):** Asset registration across four core categories (Ventilators, Patient Monitors, Infusion Pumps, X-Ray Units), ward location mapping, vendor and SLA registration, fault intake and clinical priority queuing, automated 4-hour critical-care escalation, work order lifecycle (`Reported -> Responded -> Assigned -> InProgress -> Repaired -> Verified -> Closed`), spare-part inventory deduction, composite repair cost accounting, executive uptime portal, and Java TCP socket ward alert transmission.
+- **Non-Functional Requirements:** Role-based authentication with PBKDF2-SHA256 (150,000 iterations), parameterized SQL via OleDb to prevent SQL injection, transactional stock updates, non-duplicate escalation records, and durable JSONL alert queuing.
+
+### 1.2 Context Diagram (Level-0 DFD)
+External actors interacting with the central **HBMS Platform (Process 0.0)**:
+- **Ward Personnel:** Submit equipment breakdown reports, fault symptoms, and urgent TCP alert packets; receive incident reference codes (`BRK-...`), repair status updates, and TCP `RECEIVED` acknowledgements.
+- **Biomedical Engineers:** Receive prioritized work orders, 4-hour escalation warnings, and spare-part stock alerts; submit diagnoses, labor hours, part requisitions, and post-repair verification notes.
+- **Hospital Administration:** Define SLA policies and query departmental uptime, vendor SLA compliance, and maintenance expenditure logs.
+- **External Vendors:** Receive critical work order dispatches and 4-hour SLA breach notices; provide response timestamps and external calibration invoices.
+
+### 1.3 Data Flow Diagram (DFD Level-1)
+Decomposes HBMS into six cohesive processes:
+1. **1.0 Asset & Ward Management** $\leftrightarrow$ `D1: Assets & Wards`
