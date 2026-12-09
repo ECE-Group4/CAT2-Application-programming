@@ -175,3 +175,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 
 ---
 
+## 4. Verification Check-off Matrix
+
+| Test ID | QA Test Procedure | User Action in UI | Expected Result | Pass/Fail |
+| :---: | :--- | :--- | :--- | :---: |
+| **QA-01** | User Authentication | Enter `admin` / `ChangeMe123!` and click Sign In | Console opens, role displayed as ADMIN | **PASS** |
+| **QA-02** | Asset Master Audit | Click Manage registers -> View Assets | All 20 assets across 4 categories verified | **PASS** |
+| **QA-03** | 4-Hour SLA Intake | Log breakdown on `ASSET-VENT-001` with `CRITICAL` | Deadline calculated as ReportedAt + 4.0h | **PASS** |
+| **QA-04** | Priority Queue Sorting | Inspect breakdown queue grid | Critical incidents ranked above High/Med/Low | **PASS** |
+| **QA-05** | Response Acknowledgment | Click Record response -> Confirm Yes | Status changes to Responded, timestamp locked | **PASS** |
+| **QA-06** | Engineer Assignment | Click Assign engineer -> Choose engineer | Status updates to Assigned, work order created | **PASS** |
+| **QA-07** | Maintenance Lifecycle | Click Update maintenance -> Set In Progress & Completed | Work performed logged, status marked Repaired | **PASS** |
+| **QA-08** | Spare Parts Stock Control | Record 2 units of `PART-FUSE-01` consumed | Stock decreases from 25 to 23 automatically | **PASS** |
+| **QA-09** | Repair Cost Itemization | Record labor + parts + external vendor fees | Composite cost accurately totaled and stored | **PASS** |
+| **QA-10** | Ward Network Alert Import | Double-click `Simulate-Ward-Alert.bat` -> Click Import | Alert converts to breakdown without re-typing | **PASS** |
+| **QA-11** | Automated SLA Escalation | Wait for background surveillance tick (60s) | Overdue critical breaches flagged in audit log | **PASS** |
+| **QA-12** | Executive Portal Snapshot | Click Publish portal data -> View browser portal | Interactive floor plan and uptime display live data | **PASS** |
