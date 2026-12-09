@@ -147,3 +147,21 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
    - A new breakdown incident appears in the grid with prefix `[WARD NETWORK ALERT]` without requiring manual typing or error-prone phone calls.
 
 ---
+
+### Phase 9: Automated 4-Hour SLA Escalation Engine Surveillance
+1. The system features a background escalation daemon (`refreshTimer` running every 60 seconds).
+2. If any `Critical Care` asset (e.g., ICU Ventilator or Operating Theatre Monitor) remains unacknowledged past its 4-hour response deadline:
+   - The background monitor detects the overdue condition.
+   - An immutable record is created in `EscalationLogs`.
+   - The status bar at the bottom of the console turns amber with the alert:
+     `Attention: response escalations are recorded. Review the queue.`
+   - Duplicate escalations are prevented by database constraints.
+
+---
+
+### Phase 10: Executive Portal & Interactive Ward Map Exploration
+1. In the desktop application, click **Publish portal data**.
+2. A confirmation prompt confirms: `Executive snapshot published to: .../portal/data/uptime.json`.
+3. In your web browser, view the **HBMS Executive Portal** (`HBMS/portal/index.html`):
+   - **Header Frame:** Displays hospital crest, system status indicator (Operational), and current date/time.
+   - **Left Navigation Frame:** Provides instant links to Overview, Equipment Inventory, Ward Map, SLA Performance, Department Uptime, and Work Orders.
