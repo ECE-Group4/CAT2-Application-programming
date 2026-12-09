@@ -1,0 +1,15 @@
+./config/appsettings.example.json
+./database/Create-HBMSDatabase.ps1
+./database/HBMS.mdb
+./database/macros/ACCESS_MACROS_GUIDE.md
+./database/macros/modSLAEscalation.bas
+./database/schema.sql
+./desktop/HBMS.Cli/HBMS.Cli.vbproj
+./desktop/HBMS.Cli/Program.vb
+./desktop/HBMS.Desktop/Data/Db.vb
+./desktop/HBMS.Desktop/Domain/Models.vb
+./desktop/HBMS.Desktop/Forms/BreakdownForm.vb
+./desktop/HBMS.Desktop/Forms/ConfirmDialog.vb
+./desktop/HBMS.Desktop/Forms/LoginForm.vb
+./desktop/HBMS.Desktop/Forms/MainForm.vb
+./desktop/HBMS.Desktop/Forms/MaintenanceUpdateForm.vb
