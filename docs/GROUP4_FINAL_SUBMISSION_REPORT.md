@@ -100,3 +100,21 @@ Starting from an unnormalized paper maintenance log containing repeating spare-p
 5. `Assets` (`AssetID` PK, `AssetCode` UK, `EquipmentName`, `EquipmentCategory`, `WardID` FK, `Criticality`, `AssetStatus`, `VendorID` FK)
 6. `Breakdowns` (`BreakdownID` PK, `BreakdownRef` UK, `AssetID` FK, `ReportedByUserID` FK, `SLAID` FK, `ReportedAt`, `Severity`, `ResponseDeadline`, `ResponseAt`, `Status`)
 7. `MaintenanceJobs` (`JobID` PK, `BreakdownID` FK, `EngineerUserID` FK, `AssignedAt`, `StartedAt`, `CompletedAt`, `Diagnosis`, `WorkPerformed`, `VerificationNotes`, `JobStatus`)
+8. `SpareParts` (`PartID` PK, `PartCode` UK, `PartName`, `QuantityAvailable`, `ReorderLevel`, `UnitCost`, `IsActive`)
+9. `JobSpareParts` (`JobPartID` PK, `JobID` FK, `PartID` FK, `QuantityUsed`, `UnitCostAtUse`, `UsedAt`)
+10. `RepairCosts` (`CostID` PK, `JobID` FK, `CostType`, `Description`, `Amount`, `RecordedAt`, `RecordedByUserID` FK)
+11. `EscalationLogs` (`EscalationID` PK, `BreakdownID` FK, `EscalatedAt`, `EscalationLevel`, `Reason`, `NotifiedTo`, `NotificationStatus`)
+*(Plus `AuditLogs`, `ImportedAlerts`, and `NotificationLogs` supporting operational auditing and idempotent Java alert ingestion.)*
+
+### 2.2 Automated 4-Hour Critical Care SLA Escalation Rule
+When a breakdown is logged for `CRITICAL_CARE` equipment (e.g., Ventilators, ICU Monitors):
+$$\text{ResponseDeadline} = \text{ReportedAt} + \min(\text{VendorSLA.ResponseHours},\ 4.0\text{ Hours})$$
+A 60-second background monitor (`refreshTimer` in `MainForm.vb` + `HbmsService.RunEscalations()`) checks:
+- `Assets.Criticality = 'CRITICAL_CARE'`
+- `Breakdowns.ResponseAt IS NULL`
+- `Breakdowns.ResponseDeadline < Now()`
+- `Breakdowns.Status NOT IN ('Closed', 'Cancelled')`
+- `NOT EXISTS` matching record in `EscalationLogs` for `(BreakdownID, 'FOUR_HOUR_RESPONSE')`
+
+Overdue incidents are automatically inserted into `EscalationLogs`, surfaced in the console status bar, and flagged via a custom modal dialog (`ConfirmDialog`).
+
