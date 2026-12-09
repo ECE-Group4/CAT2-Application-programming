@@ -118,3 +118,21 @@ A 60-second background monitor (`refreshTimer` in `MainForm.vb` + `HbmsService.R
 
 Overdue incidents are automatically inserted into `EscalationLogs`, surfaced in the console status bar, and flagged via a custom modal dialog (`ConfirmDialog`).
 
+---
+
+## 3. Task 3: Visual Basic Biomedical Engineer Dashboard (25 Marks)
+
+Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.Desktop/):
+- **Authentication (`Forms/LoginForm.vb`, `Services/PasswordHasher.vb`):** PBKDF2-SHA256 verification (150,000 iterations) with role-based session launch.
+- **Operations Console (`Forms/MainForm.vb`):** Six-tabbed command center (`Breakdown queue`, `Equipment assets`, `Spare parts`, `Repair costs`, `SLA escalations`, `Department uptime`), 60-second SLA surveillance timer, on-demand 4-hour escalation check, and action toolbar.
+- **Logical Data Structures (`Domain/Models.vb`, `Services/PriorityQueueService.vb`):**
+  - User-defined structured records `EquipmentRecord` and `BreakdownQueueRecord`, plus `Severity` and `BreakdownStatus` enums.
+  - Binary max-heap `PriorityQueueService` ordering active breakdowns by clinical urgency (`Critical > High > Medium > Low`) with FIFO tie-breaking on `ReportedAt`.
+- **Custom Modal Dialogs (`Forms/ConfirmDialog.vb`):** Custom confirmation and critical-care escalation warning dialogs alongside defensive input validation across `BreakdownForm.vb`, `MaintenanceUpdateForm.vb`, `ReferenceDataForm.vb`, `SparePartUsageForm.vb`, and `RepairCostForm.vb`.
+- **Spare Parts & Repair Cost Accounting (`Services/HbmsService.vb`):** Transactional stock deduction preventing negative inventory and itemized repair cost capture (`Internal Labor + Spare Parts + External Vendor Fee`).
+
+---
+
+## 4. Task 4: HTML Executive Dashboard & Java Notification Client (30 Marks)
+
+### 4.1 HTML Multi-Frame Executive Portal (`HBMS/portal/`)
