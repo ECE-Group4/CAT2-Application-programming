@@ -66,3 +66,20 @@ External actors interacting with the central **HBMS Platform (Process 0.0)**:
 ### 1.3 Data Flow Diagram (DFD Level-1)
 Decomposes HBMS into six cohesive processes:
 1. **1.0 Asset & Ward Management** $\leftrightarrow$ `D1: Assets & Wards`
+2. **2.0 Breakdown Reporting & Fault Triage** $\leftrightarrow$ `D1`, `D3: Breakdowns`
+3. **3.0 Priority Queuing & SLA Tracking** $\leftrightarrow$ `D2: Vendors & SLAs`, `D3`
+4. **4.0 Maintenance Work Order Execution** $\leftrightarrow$ `D1`, `D3`, `D4: Jobs, Parts & Costs`
+5. **5.0 Notification & 4-Hour Automated Escalation** $\leftrightarrow$ `D3`, `D5: Escalation Logs`
+6. **6.0 Executive Reporting & Uptime Analytics** $\leftrightarrow$ `D1..D5`
+
+### 1.4 3-Tier Client/Server Deployment Model
+- **Tier 1 (Presentation):** VB.NET Windows Forms Desktop Client (`HBMS.Desktop.exe`) at the Biomedical Workshop, Java Ward Alert Client (`AlertSender.java`) on Ward PCs, and HTML Multi-Frame Executive Portal (`HBMS/portal/index.html`) for Hospital Administration.
+- **Tier 2 (Application & Business Logic):** `HbmsService.vb` (priority queue sorting, 4-hour SLA escalation engine, transactional stock & repair cost accounting), `AlertInboxImporter.vb`, and `AlertReceiver.java` multi-threaded TCP server on port `5055`.
+- **Tier 3 (Data Persistence):** Microsoft Access relational database (`HBMS.accdb` / `HBMS.mdb` via ACE/Jet OLEDB) enforcing primary/foreign key integrity.
+
+---
+
+## 2. Task 2: Access/VB Database & Automated Escalation Macros (25 Marks)
+
+Full detailed deliverables reside in:
+- [`database/normalization_analysis.md`](../database/normalization_analysis.md)
