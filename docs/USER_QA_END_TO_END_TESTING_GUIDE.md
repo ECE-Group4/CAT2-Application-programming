@@ -165,3 +165,13 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 3. In your web browser, view the **HBMS Executive Portal** (`HBMS/portal/index.html`):
    - **Header Frame:** Displays hospital crest, system status indicator (Operational), and current date/time.
    - **Left Navigation Frame:** Provides instant links to Overview, Equipment Inventory, Ward Map, SLA Performance, Department Uptime, and Work Orders.
+   - **Interactive Ward Map (`wards.html`):** Click on the interactive SVG floor plan:
+     - Click **ICU (North Wing):** Displays life-support ventilator density and zero-tolerance SLA status.
+     - Click **Operating Theatre (Suite 3):** Displays surgical anaesthesia units and C-Arm fluoroscopy status.
+     - Click **Emergency (East Wing):** Displays trauma monitors and resuscitation pumps.
+   - **Department Uptime Page (`uptime.html`):** Displays real-time clinical availability:
+     $$\text{Department Availability (\%)} = \left[ \frac{\text{Operational Units}}{\text{Total Assigned Assets}} \right] \times 100$$
+     Shows green badges for departments operating above 90% target availability.
+
+---
+
