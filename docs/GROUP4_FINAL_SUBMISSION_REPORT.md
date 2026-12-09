@@ -83,3 +83,20 @@ Decomposes HBMS into six cohesive processes:
 
 Full detailed deliverables reside in:
 - [`database/normalization_analysis.md`](../database/normalization_analysis.md)
+- [`database/erd.md`](../database/erd.md)
+- [`database/data_dictionary.md`](../database/data_dictionary.md)
+- [`database/schema.sql`](../database/schema.sql) and [`HBMS/database/schema.sql`](../HBMS/database/schema.sql)
+- [`database/queries.sql`](../database/queries.sql)
+- [`HBMS/database/Create-HBMSDatabase.ps1`](../HBMS/database/Create-HBMSDatabase.ps1) (creates all 14 tables, foreign keys, synthetic seed records, and 6 stored Access SQL queries/views)
+- [`HBMS/database/macros/modSLAEscalation.bas`](../HBMS/database/macros/modSLAEscalation.bas) & [`database/macros/modSLAEscalation.bas`](../database/macros/modSLAEscalation.bas) (MS Access VBA automated 4-hour escalation, low-stock reorder alert, and job cost macros)
+- [`HBMS/database/macros/ACCESS_MACROS_GUIDE.md`](../HBMS/database/macros/ACCESS_MACROS_GUIDE.md)
+
+### 2.1 Normalization (1NF to 3NF) & Relational Entities
+Starting from an unnormalized paper maintenance log containing repeating spare-part groups and transitive ward/vendor attributes, the database is decomposed into **Third Normal Form (3NF)**:
+1. `Wards` (`WardID` PK, `WardCode` UK, `WardName`, `DepartmentName`, `LocationDescription`, `IsActive`)
+2. `Users` (`UserID` PK, `FullName`, `Username` UK, `PasswordHash`, `RoleName`, `IsActive`, `CreatedAt`)
+3. `Vendors` (`VendorID` PK, `VendorCode` UK, `VendorName`, `ContactPerson`, `Phone`, `Email`, `IsActive`)
+4. `VendorSLAs` (`SLAID` PK, `VendorID` FK, `SLAName`, `ResponseHours`, `ResolutionHours`, `EffectiveFrom`, `EffectiveTo`, `IsActive`)
+5. `Assets` (`AssetID` PK, `AssetCode` UK, `EquipmentName`, `EquipmentCategory`, `WardID` FK, `Criticality`, `AssetStatus`, `VendorID` FK)
+6. `Breakdowns` (`BreakdownID` PK, `BreakdownRef` UK, `AssetID` FK, `ReportedByUserID` FK, `SLAID` FK, `ReportedAt`, `Severity`, `ResponseDeadline`, `ResponseAt`, `Status`)
+7. `MaintenanceJobs` (`JobID` PK, `BreakdownID` FK, `EngineerUserID` FK, `AssignedAt`, `StartedAt`, `CompletedAt`, `Diagnosis`, `WorkPerformed`, `VerificationNotes`, `JobStatus`)
