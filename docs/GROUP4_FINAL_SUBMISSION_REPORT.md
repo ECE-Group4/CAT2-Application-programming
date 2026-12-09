@@ -154,3 +154,21 @@ Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.
 - **Java Socket & Broadcast Verification (`HBMS/tests/java/AlertMessageSmokeTest.java`):** 13/13 checks passed (schema validation, JSON round-trip, live TCP `ServerSocket` bind, live workshop `SUBSCRIBE` broadcast reception, Ward PC `AlertSender` transmission & `RECEIVED` ACK, durable `alerts.jsonl` persistence, and malformed packet `REJECTED` response).
 - **VB.NET Unit Tests (`HBMS.Tests`):** 10/10 passed (PriorityQueue max-heap ordering, FIFO tie-breaking, non-destructive snapshot, empty queue guard, PBKDF2 hashing & constant-time rejection, overdue SLA evaluation across open/closed/cancelled states, domain structures, 4-hour critical-care SLA cap, and composite repair cost accounting).
 - **VB.NET CLI Simulation (`HBMS.Cli`):** 6/6 workflow steps passed (authentication, asset ingestion, priority queue triage, 4-hour SLA breach detection, repair cost rollup `KES 91,125.00`, live portal snapshot export).
+- **Database QA (`database/verify_database.py`):** 6/6 analytical checks passed with 0 foreign-key violations across 20 assets, 5 wards, 5 vendors, 5 SLAs, 5 breakdowns, 3 jobs, 10 spare parts, and 5 repair costs.
+- **Access DB + VB.NET Service Integration (`Run-AccessIntegrationTest.ps1`):** End-to-end live OleDb verification against `HBMS.mdb` ready for Windows execution (authentication, 20 assets, non-duplicate 4-hour escalation, priority queue ranking, full repair/verify/close lifecycle, idempotent ward alert import).
+
+### 5.2 Working Prototype Screenshots
+Captured local portal screenshots in `Pics/`:
+- `Pics/Screenshot 2026-12-11 154641.png` — HBMS Executive Portal Overview (20 Registered Assets, 17 Operational, 85.0% Uptime, 3 Open Breakdowns)
+- `Pics/Screenshot 2026-12-11 154657.png` — Vendor SLA Management View (Response Time, Resolution Time, Critical-Care Escalation)
+- `Pics/Screenshot 2026-12-11 154709.png` — Department Equipment Availability Table
+
+---
+
+## 6. Source Code & Project File Index
+
+| Component | Key Files |
+|---|---|
+| **Launchers & QA Runners** | `Launch-HBMS.bat`, `Simulate-Ward-Alert.bat`, `Start-Alert-Server.bat`, `Run-All-Tests.bat`, `run-all-qa-checks.ps1`, `run-all-qa-checks.sh` |
+| **Systems Analysis Docs** | `docs/analysis/SRS.md`, `CONTEXT_DIAGRAM.md`, `DFD_LEVEL_1.md`, `ARCHITECTURE_3TIER.md`, `docs/GROUP4_HBMS_TEAM_DESIGN_BLUEPRINT.md` |
+| **Database & Macros** | `HBMS/database/Create-HBMSDatabase.ps1`, `HBMS/database/schema.sql`, `HBMS/database/HBMS.mdb`, `HBMS/database/macros/modSLAEscalation.bas`, `HBMS/database/macros/ACCESS_MACROS_GUIDE.md`, `database/schema.sql`, `queries.sql`, `synthetic_dataset.sql`, `database/macros/modSLAEscalation.bas`, `verify_database.py`, `HBMS.sqlite` |
