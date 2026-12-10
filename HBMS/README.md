@@ -116,3 +116,21 @@ python3 ../database/verify_database.py
 ```
 
 Full Java unit tests and shaded executable build:
+
+```bash
+cd java && mvn clean test package
+```
+
+Windows desktop build:
+
+```powershell
+.\scripts\build-desktop.ps1
+```
+
+Cross-platform verification is fully supported:
+- Visual Basic .NET Desktop (`HBMS.Desktop.vbproj`) compiles natively across platforms via .NET 8 SDK (`EnableWindowsTargeting=true`).
+- Automated VB.NET test suite (`HBMS.Tests.vbproj`) executes on both Linux and Windows.
+- Cross-platform CLI runner (`HBMS.Cli.vbproj`) simulates complete authentication, triage, priority queue, 4-hour SLA escalation, and portal snapshot export on headless servers and non-Windows developer machines.
+- Cross-platform SQLite generator (`database/Create-HBMSSqlite.py`) and validator (`database/verify_database.py`) provide complete offline database validation on any environment.
+
+## Operational semantics
