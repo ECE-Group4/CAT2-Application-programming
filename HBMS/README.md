@@ -80,3 +80,21 @@ java -jar target/hbms-alerts-1.0.0.jar --send --host WORKSHOP_SERVER --port 5055
 ### Portal
 
 Open `portal/index.html` in a browser, or start the bundled local HTTP server:
+
+```bash
+bash scripts/run-portal-server.sh 8080
+```
+
+Then open `http://127.0.0.1:8080/index.html` in any web browser.
+
+### Java alert broadcast monitor
+
+To watch live ward breakdown alerts broadcasted by the workshop server in real time:
+
+```bash
+cd java/src/main/java
+java org/hbms/alerts/AlertApplication.java --listen --host 127.0.0.1 --port 5055
+```
+
+## Automated checks
+
