@@ -123,3 +123,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
    - Double-click **[`Start-Alert-Server.bat`](./Start-Alert-Server.bat)** to launch the workshop TCP server on port `5055`.
    - *(Optional)* Open PowerShell to watch live workshop broadcasts:
      ```powershell
+     cd HBMS\java\src\main\java
+     java org/hbms/alerts/AlertApplication.java --listen --host 127.0.0.1 --port 5055
+     ```
+   - Double-click **[`Simulate-Ward-Alert.bat`](./Simulate-Ward-Alert.bat)** to transmit a live `CRITICAL` ICU Ventilator alert (`ASSET-VENT-001`).
+   - In **`HBMS.Desktop.exe`**, click **Import ward alerts** to pull the alert into the Breakdown Queue, then click **Publish portal data** and refresh your browser.
+
+4. **Run All 7 Automated Windows QA & Access Integration Tests:**
+   - Double-click **[`Run-All-Tests.bat`](./Run-All-Tests.bat)** (or run `.\run-all-qa-checks.ps1`).
+   - See [`docs/USER_QA_END_TO_END_TESTING_GUIDE.md`](./docs/USER_QA_END_TO_END_TESTING_GUIDE.md) for the complete UI QA walkthrough.
+
+---
+
+### 4.2 Running Everything on Linux / macOS
+
+1. **Run All 6 Automated QA Suites in One Command:**
+   ```bash
+   ./run-all-qa-checks.sh
+   ```
