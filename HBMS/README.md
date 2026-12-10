@@ -134,3 +134,11 @@ Cross-platform verification is fully supported:
 - Cross-platform SQLite generator (`database/Create-HBMSSqlite.py`) and validator (`database/verify_database.py`) provide complete offline database validation on any environment.
 
 ## Operational semantics
+
+- Critical-care SLA response deadline: reported time + four hours unless an applicable asset/vendor SLA overrides the default according to the configured rule.
+- Response/acknowledgement is not repair completion. Both timestamps are retained separately.
+- Duplicate escalation records are prevented by checking existing escalation events for the same breakdown and level.
+- Priority order is severity first (CRITICAL, HIGH, MEDIUM, LOW), then oldest report first within a severity.
+- The Java receiver and Access application have separate persistence boundaries. The inbox importer is the explicit bridge; the TCP ACK is not an Access transaction acknowledgement.
+- Uptime in the portal is an asset availability snapshot unless outage intervals are explicitly captured for a time-weighted period. Do not label a current snapshot as historical uptime.
+- All supplied data is synthetic. Do not enter patient-identifiable data or rely on this prototype for clinical safety decisions.
