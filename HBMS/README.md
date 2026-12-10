@@ -62,3 +62,21 @@ Classic HTML frameset layout with navigation, executive overview, equipment list
 4. Run the executable from `desktop\HBMS.Desktop\bin\Release\net8.0-windows\`.
 5. Seeded local account: `admin` / `ChangeMe123!`. Change the password before shared use.
 
+### Java alert service
+
+```bash
+cd java && mvn clean test package
+java -jar target/hbms-alerts-1.0.0.jar --server --host 0.0.0.0 --port 5055 --inbox ../integration/inbox/alerts.jsonl
+```
+
+From another ward workstation:
+
+```bash
+java -jar target/hbms-alerts-1.0.0.jar --send --host WORKSHOP_SERVER --port 5055 \
+  --asset ASSET-VENT-001 --ward ICU --severity CRITICAL \
+  --description "Ventilator failed power-on self-test"
+```
+
+### Portal
+
+Open `portal/index.html` in a browser, or start the bundled local HTTP server:
