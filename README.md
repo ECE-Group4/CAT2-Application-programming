@@ -159,3 +159,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
    ```bash
    # Terminal 1: Start Workshop TCP Server on port 5055
    bash HBMS/scripts/run-java-server.sh
+
+   # Terminal 2: Connect Workshop Broadcast Monitor
+   cd HBMS/java/src/main/java
+   java org/hbms/alerts/AlertApplication.java --listen --host 127.0.0.1 --port 5055
+
+   # Terminal 3: Send Urgent Ward PC Breakdown Alert
+   bash HBMS/scripts/run-java-sample-alert.sh
+
+   # Inspect durable inbox
+   cat HBMS/integration/inbox/alerts.jsonl
+   ```
+
+4. **Run Individual Subsystems Directly:**
+   ```bash
+   # Rebuild and verify cross-platform SQLite database
+   python3 database/Create-HBMSSqlite.py && python3 database/verify_database.py
+
+   # Run VB.NET automated unit tests & 6-step CLI simulation
