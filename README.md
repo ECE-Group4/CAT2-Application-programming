@@ -72,3 +72,36 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 - **Cross-Platform SQLite Mirror (`database/Create-HBMSSqlite.py` & `database/verify_database.py`):** Enables full schema, FK, and 6/6 analytical query verification on Linux, macOS, and Windows.
 
 ### 3.3 Visual Basic .NET Biomedical Engineer Dashboard (`HBMS/desktop/`)
+- **Authentication (`LoginForm.vb`, `PasswordHasher.vb`):** PBKDF2-SHA256 verification (150,000 iterations) with role-based access control.
+- **6-Tab Operations Console (`MainForm.vb`):**
+  1. **Breakdown queue** — Binary max-heap priority queue (`Critical > High > Medium > Low`, FIFO tie-break), intake, response locking, engineer dispatch, maintenance lifecycle, Java alert import, and live portal publishing.
+  2. **Equipment assets** — Live 20-unit biomedical asset register.
+  3. **Spare parts** — Stock catalog with transactional consumption (`SparePartUsageForm.vb`).
+  4. **Repair costs** — Itemized maintenance cost ledger (`RepairCostForm.vb`) with live `KES` expenditure summary.
+  5. **SLA escalations** — `EscalationLogs` audit grid with 60-second timer surveillance and on-demand **Run 4-hour escalation check** trigger.
+  6. **Department uptime** — Live departmental availability table.
+- **Custom Modal Dialogs & Reference Management:** `ConfirmDialog.vb`, `BreakdownForm.vb`, `MaintenanceUpdateForm.vb`, and 6-tab `ReferenceDataForm.vb`.
+- **Cross-Platform CLI & Automated Unit Tests:** `HBMS.Cli` (6-step workflow simulation) and `HBMS.Tests` (10 automated VB.NET unit tests).
+
+### 3.4 HTML Executive Portal & Java TCP Alert Service (`HBMS/portal/` & `HBMS/java/`)
+- **Multi-Frame HTML Executive Portal (`HBMS/portal/`):** Classic `<frameset>` layout (`index.html`, `header.html`, `navigation.html`) serving 6 styled views:
+  - `overview.html` (KPIs & department availability bars)
+  - `uptime.html` (department equipment availability table)
+  - `wards.html` (interactive `<map>`/`<area>` hospital ward floor plan via `images/ward-map.svg`)
+  - `equipment.html` (20 registered biomedical assets across 4 device categories)
+  - `sla.html` (contracted vendor SLA matrix & 4-hour critical-care escalation tracker)
+  - `maintenance.html` (controlled engineering workflow & `KES 91,125.00` repair cost ledger)
+- **Java 17+ TCP Alert Server, Broadcast Hub & Ward Client (`HBMS/java/`):**
+  - `AlertReceiver.java`: Multi-threaded `ServerSocket` on port `5055` validating bounded JSON alert packets, durably writing to `HBMS/integration/inbox/alerts.jsonl` (`FileChannel.force(true)`), broadcasting urgent alerts in real time to subscribed workshop monitors (`--listen` / `SUBSCRIBE`), and returning `{"messageId":"...","status":"RECEIVED"}` (or `REJECTED`).
+  - `AlertSender.java` & `AlertApplication.java`: Ward PC client (`--send`), Workshop server (`--server`), and Workshop broadcast monitor (`--listen`).
+  - `AlertInboxImporter.vb`: Idempotent bridge importing `alerts.jsonl` directly into the Access database breakdown queue.
+
+---
+
+## 4. Complete Run & Verification Instructions
+
+### 4.1 Running Everything on Windows 10 / 11 (Full GUI + Access + Java + Portal)
+
+> **Prerequisites:** Windows 10/11 (works with **.NET 8 SDK** or built-in **.NET Framework 4.8**, and **ACE OLEDB 12.0** or built-in **Jet OLEDB 4.0**). Install **JDK 17+** (`winget install EclipseAdoptium.Temurin.17.JDK`) for the Java TCP network service and **Python 3** (`winget install Python.Python.3.12`) for SQLite QA checks.
+
+1. **Initialize the Microsoft Access Database (14 Tables, Relationships, Seed Data & 6 Saved Queries):**
