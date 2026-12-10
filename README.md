@@ -141,3 +141,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
    ```bash
    ./run-all-qa-checks.sh
    ```
+   Verifies:
+   - Web Portal HTML/CSS/JS/JSON syntax (`verify-portal.sh`)
+   - Web Portal live HTTP server & DOM rendering tests (`8/8` tests in `dashboard.test.js`)
+   - Java validation & live TCP socket broadcast test (`13/13` checks in `AlertMessageSmokeTest.java`)
+   - Cross-platform SQLite relational database integrity & analytical QA (`6/6` checks in `verify_database.py`)
+   - VB.NET automated unit tests (`10/10` tests in `HBMS.Tests`)
+   - VB.NET cross-platform CLI end-to-end simulation (`6/6` workflow steps in `HBMS.Cli`)
+
+2. **Launch the Executive Web Portal Locally (Browser GUI):**
+   ```bash
+   bash HBMS/scripts/run-portal-server.sh 8080
+   ```
+   Open `http://127.0.0.1:8080/index.html` in any browser to explore all 6 executive portal pages and the interactive hospital ward map.
+
+3. **Run the Live Java TCP Alert Server, Workshop Broadcast Monitor & Ward Client:**
+   ```bash
+   # Terminal 1: Start Workshop TCP Server on port 5055
+   bash HBMS/scripts/run-java-server.sh
