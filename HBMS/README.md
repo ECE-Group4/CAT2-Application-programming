@@ -98,3 +98,21 @@ java org/hbms/alerts/AlertApplication.java --listen --host 127.0.0.1 --port 5055
 
 ## Automated checks
 
+From the project root:
+
+```bash
+# Unified Single-Command QA Suite (Linux / macOS)
+./run-all-qa-checks.sh
+
+# Unified Single-Command QA Suite (Windows PowerShell)
+.\run-all-qa-checks.ps1
+
+# Individual checks:
+./tests/run-desktop-tests.sh
+./scripts/run-desktop-simulation.sh
+./tests/run-portal-tests.sh
+./tests/run-java-smoke.sh
+python3 ../database/verify_database.py
+```
+
+Full Java unit tests and shaded executable build:
