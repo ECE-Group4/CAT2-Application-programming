@@ -177,3 +177,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
    python3 database/Create-HBMSSqlite.py && python3 database/verify_database.py
 
    # Run VB.NET automated unit tests & 6-step CLI simulation
+   bash HBMS/tests/run-desktop-tests.sh
+   bash HBMS/scripts/run-desktop-simulation.sh
+
+   # Run Java validation & live TCP broadcast smoke test
+   bash HBMS/tests/run-java-smoke.sh
+
+   # Run HTML Portal lint & live HTTP/DOM tests
+   bash HBMS/scripts/verify-portal.sh
+   bash HBMS/tests/run-portal-tests.sh
+   ```
+
+---
+
+## 5. Captured Prototype Evidence (`HBMS/evidence/`)
+
+Live screenshots of the running platform are cataloged in [`HBMS/evidence/README.md`](./HBMS/evidence/README.md):
+- `01-portal-overview.png` — Executive Overview KPIs & Department Availability Bars
+- `02-portal-department-uptime.png` — Department Equipment Availability Table
