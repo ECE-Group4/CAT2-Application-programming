@@ -18,3 +18,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 3. **Infusion Pumps:** Volumetric syringe and drip infusion pumps delivering continuous intravenous medication (e.g., Alaris GH Plus, B. Braun Infusomat Space). *Priority: General Care / Medium.*
 4. **X-Ray Units:** Mobile and stationary diagnostic radiography imaging systems (e.g., GE Optima XR220amx, Shimadzu MobileDaRt). *Priority: Diagnostic / Routine.*
 
+---
+
+## 2. Integrated 3-Tier Architecture
+
+```text
+[ Ward Client Terminals ]                [ Executive Management ]
+  (Java AlertSender / Forms)              (HTML Multi-Frame Portal)
+            |                                         ^
+   TCP 5055 | (JSON Alerts & Broadcasts)              | HTTP 8080 / Local
+            v                                         |
++-------------------------------------------------------------------+
+|               HBMS Application & Business Logic Tier              |
+|                                                                   |
+|   • Java TCP Workshop Server & Broadcast Hub (AlertReceiver:5055) |
+|   • In-Memory Binary Max-Heap Priority Queue (PriorityQueueService)|
+|   • Automated 4-Hour Critical-Care SLA Escalation Engine & Macros |
+|   • Maintenance Cost Accounting Engine (Labor + Parts + Vendor)   |
+|   • Durable JSON Lines Ingestion Bridge (alerts.jsonl)            |
