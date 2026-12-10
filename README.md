@@ -36,3 +36,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 |   • Automated 4-Hour Critical-Care SLA Escalation Engine & Macros |
 |   • Maintenance Cost Accounting Engine (Labor + Parts + Vendor)   |
 |   • Durable JSON Lines Ingestion Bridge (alerts.jsonl)            |
++-------------------------------------------------------------------+
+                                |
+           ADO.NET / OleDb      |  (ACE OLEDB 12.0 / Jet OLEDB 4.0)
+                                v
++-------------------------------------------------------------------+
+|                   Relational Persistence Tier                     |
+|                                                                   |
+|   • Microsoft Access Relational Database (HBMS.accdb / HBMS.mdb)  |
+|   • 11 Core Normalized Tables in 3NF (+ Audit/Bridge Tables)      |
+|   • Primary / Foreign Key Referential Integrity                   |
+|   • 6 Pre-Compiled Reporting Queries & VBA Escalation Macros      |
+|   • Cross-Platform SQLite Verification Mirror (database/HBMS.sqlite)|
++-------------------------------------------------------------------+
+                                ^
+                                | Parameterized SQL
+[ Biomedical Engineering Workstations ]
+   (VB.NET 6-Tab Windows Forms Desktop Client — HBMS.Desktop)
+```
