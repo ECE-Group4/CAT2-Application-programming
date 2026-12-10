@@ -30,3 +30,19 @@ HBMS/
 ### 1. VB.NET desktop application
 
 Windows Forms application targeting .NET 8 for Windows. The source includes sign-in, operational dashboard, breakdown logging and queue, equipment/ward/vendor/SLA register management, response recording, engineer assignment, maintenance progression, spare-part usage, repair-cost capture, alert inbox import, priority ordering and executive snapshot publishing. Database access is parameterised through OleDb.
+
+### 2. Microsoft Access database
+
+`database/schema.sql` defines the relational model. `database/Create-HBMSDatabase.ps1` creates the `.accdb` database on Windows using Access Database Engine/ACE and seeds synthetic reference records. The native database is generated locally by the bootstrapper; it is not a binary file fabricated on Linux.
+
+### 3. Java network alert service
+
+Java 17 sender and concurrent TCP receiver. The receiver validates bounded JSON messages, appends each accepted message to a JSON Lines inbox and forces the write before acknowledging. The desktop importer consumes that inbox and creates the corresponding breakdown record. A `RECEIVED` acknowledgement means durable inbox receipt, not completed Access import.
+
+Build with Java 17+ and Maven 3.9+:
+
+```bash
+cd java
+mvn clean test package
+```
+
