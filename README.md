@@ -105,3 +105,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 > **Prerequisites:** Windows 10/11 (works with **.NET 8 SDK** or built-in **.NET Framework 4.8**, and **ACE OLEDB 12.0** or built-in **Jet OLEDB 4.0**). Install **JDK 17+** (`winget install EclipseAdoptium.Temurin.17.JDK`) for the Java TCP network service and **Python 3** (`winget install Python.Python.3.12`) for SQLite QA checks.
 
 1. **Initialize the Microsoft Access Database (14 Tables, Relationships, Seed Data & 6 Saved Queries):**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\HBMS\database\Create-HBMSDatabase.ps1 -Force
+   ```
+   - Open `HBMS\database\HBMS.accdb` (or `HBMS.mdb`) in Microsoft Access to view tables, relationships, and the 6 saved SQL queries.
+   - Press `Alt+F11` -> **File -> Import File...** -> `HBMS\database\macros\modSLAEscalation.bas` to run `AutoEscalateCriticalBreakdowns()` directly in Access.
+
+2. **Build & Launch the VB.NET 6-Tab Desktop GUI + Executive Portal:**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\HBMS\scripts\build-desktop.ps1
+   ```
+   Then double-click **[`Launch-HBMS.bat`](./Launch-HBMS.bat)**.
+   - **Default Login:** `admin` / `ChangeMe123!`
+   - Opens `HBMS.Desktop.exe` (6 interactive tabs) alongside the Executive Web Portal in your browser.
+
+3. **Run the Live Java TCP Alert Server & Broadcast Ward Alerts into Desktop:**
+   - Double-click **[`Start-Alert-Server.bat`](./Start-Alert-Server.bat)** to launch the workshop TCP server on port `5055`.
+   - *(Optional)* Open PowerShell to watch live workshop broadcasts:
+     ```powershell
