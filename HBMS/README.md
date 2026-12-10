@@ -46,3 +46,19 @@ cd java
 mvn clean test package
 ```
 
+### 4. HTML executive portal
+
+Classic HTML frameset layout with navigation, executive overview, equipment list, ward map, maintenance view, SLA view and department uptime. The bundled data is synthetic. Use the desktop application's portal publishing function to create an updated snapshot; the portal is a read-only executive view, not a second operational database.
+
+## Build and run
+
+### Windows workstation (desktop + Access)
+
+1. Install .NET 8 SDK and Microsoft Access Database Engine (ACE OLEDB 12.0). Keep application and ACE bitness aligned.
+2. From the project root, run:
+   `powershell -ExecutionPolicy Bypass -File .\database\Create-HBMSDatabase.ps1`
+3. Build:
+   `powershell -ExecutionPolicy Bypass -File .\scripts\build-desktop.ps1`
+4. Run the executable from `desktop\HBMS.Desktop\bin\Release\net8.0-windows\`.
+5. Seeded local account: `admin` / `ChangeMe123!`. Change the password before shared use.
+
