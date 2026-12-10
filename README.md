@@ -54,3 +54,21 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 [ Biomedical Engineering Workstations ]
    (VB.NET 6-Tab Windows Forms Desktop Client — HBMS.Desktop)
 ```
+
+---
+
+## 3. Platform Modules & Component Guide
+
+### 3.1 Systems Analysis & Modeling (`docs/analysis/`)
+- **Software Requirements Specification (`docs/analysis/SRS.md`):** Functional requirements (`FR-01` to `FR-13`), non-functional requirements, use-case diagram, and requirements traceability matrix.
+- **System Context Diagram (`docs/analysis/CONTEXT_DIAGRAM.md`):** Level-0 DFD delineating system boundaries and information flows across Ward Personnel, Biomedical Engineers, Hospital Administration, and External Vendors.
+- **DFD Level-1 (`docs/analysis/DFD_LEVEL_1.md`):** Functional decomposition across Processes `1.0`–`6.0` and persistent stores `D1`–`D5`.
+- **3-Tier Deployment Architecture (`docs/analysis/ARCHITECTURE_3TIER.md`):** Logical layering and physical hospital VLAN topology connecting wards, workshop servers, and administration.
+
+### 3.2 Relational Database & 4-Hour Escalation Macros (`database/` and `HBMS/database/`)
+- **3NF Relational Model:** Normalization study (`database/normalization_analysis.md`), Crow's Foot ERD (`database/erd.md`), Data Dictionary (`database/data_dictionary.md`), and DDL schemas (`database/schema.sql`, `HBMS/database/schema.sql`).
+- **Automated Windows Bootstrapper (`HBMS/database/Create-HBMSDatabase.ps1`):** Creates native `HBMS.accdb` (ACE OLEDB 12.0) or `HBMS.mdb` (Jet OLEDB 4.0), enforces FK constraints, seeds realistic hospital records, and installs **6 saved Access SQL views** (`qry_ActiveBreakdowns`, `qry_OverdueCriticalCareBreakdowns`, `qry_DepartmentUptime`, `qry_JobCostSummary`, `qry_VendorSLACompliance`, `qry_PriorityQueueOrder`).
+- **Native MS Access VBA Escalation Macros (`HBMS/database/macros/modSLAEscalation.bas` & `database/macros/modSLAEscalation.bas`):** Implements `AutoEscalateCriticalBreakdowns()` (4-hour critical-care SLA enforcement with non-duplicate logging to `EscalationLogs` & `AuditLogs`), `CheckLowStockSpareParts()`, and `CalculateJobTotalCost()`. See [`HBMS/database/macros/ACCESS_MACROS_GUIDE.md`](./HBMS/database/macros/ACCESS_MACROS_GUIDE.md).
+- **Cross-Platform SQLite Mirror (`database/Create-HBMSSqlite.py` & `database/verify_database.py`):** Enables full schema, FK, and 6/6 analytical query verification on Linux, macOS, and Windows.
+
+### 3.3 Visual Basic .NET Biomedical Engineer Dashboard (`HBMS/desktop/`)
