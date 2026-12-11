@@ -11,40 +11,26 @@
 
 ---
 
-# GROUP 4 — CASE STUDY PROJECT REPORT
+# GROUP 4 — SYSTEM TECHNICAL OVERVIEW & IMPLEMENTATION REPORT
 
-**EXACT CASE STUDY QUESTION HANDLED:**  
-> **GROUP 4: County Referral Hospital Biomedical Equipment Maintenance & SLA System (100 Marks)**  
+**CASE STUDY HANDLED:**  
+> **County Referral Hospital Biomedical Equipment Maintenance & SLA System (HBMS)**  
 > *Scenario:* A County Referral Hospital relies on critical biomedical devices (patient monitors, infusion pumps, X-ray units, and ventilators). Equipment downtime directly impacts patient care, and external biomedical vendors frequently breach Service Level Agreements (SLAs). Hospital administration needs a digital maintenance management system.
-
----
-
-## PARTICIPATING GROUP 4 MEMBERS
-
-| # | Full Name | Registration Number | Role / Contribution |
-|---|---|---|---|
-| 1 | *[Enter Group Leader Full Name]* | *[Enter Reg. No.]* | Team Lead, Integration & QA |
-| 2 | *[Enter Member 2 Full Name]* | *[Enter Reg. No.]* | Systems Analysis & 3-Tier Modeling |
-| 3 | *[Enter Member 3 Full Name]* | *[Enter Reg. No.]* | Access Relational Database & SLA Macros |
-| 4 | *[Enter Member 4 Full Name]* | *[Enter Reg. No.]* | Visual Basic Desktop Engineer Dashboard |
-| 5 | *[Enter Member 5 Full Name]* | *[Enter Reg. No.]* | HTML Executive Portal & Java TCP Networking |
-
-*(Note: Replace the bracketed entries above with the verified full names and registration numbers of all participating Group 4 members before exporting to PDF and submitting to `swanjau@kyu.ac.ke`.)*
 
 ---
 
 ## TABLE OF CONTENTS
 
-1. [Task 1: Systems Analysis & Client-Server Modeling (20 Marks)](#1-task-1-systems-analysis--client-server-modeling-20-marks)
-2. [Task 2: Access/VB Database & Automated Escalation Macros (25 Marks)](#2-task-2-accessvb-database--automated-escalation-macros-25-marks)
-3. [Task 3: Visual Basic Biomedical Engineer Dashboard (25 Marks)](#3-task-3-visual-basic-biomedical-engineer-dashboard-25-marks)
-4. [Task 4: HTML Executive Dashboard & Java Notification Client (30 Marks)](#4-task-4-html-executive-dashboard--java-notification-client-30-marks)
+1. [Systems Analysis & Client-Server Modeling](#1-systems-analysis--client-server-modeling)
+2. [Access/VB Database & Automated Escalation Macros](#2-accessvb-database--automated-escalation-macros)
+3. [Visual Basic Biomedical Engineer Dashboard](#3-visual-basic-biomedical-engineer-dashboard)
+4. [HTML Executive Dashboard & Java Notification Client](#4-html-executive-dashboard--java-notification-client)
 5. [End-to-End Integration, Testing & Prototype Screenshots](#5-end-to-end-integration-testing--prototype-screenshots)
 6. [Source Code & Project File Index](#6-source-code--project-file-index)
 
 ---
 
-## 1. Task 1: Systems Analysis & Client-Server Modeling (20 Marks)
+## 1. Systems Analysis & Client-Server Modeling
 
 Full detailed deliverables reside in:
 - [`docs/analysis/SRS.md`](./analysis/SRS.md)
@@ -79,7 +65,7 @@ Decomposes HBMS into six cohesive processes:
 
 ---
 
-## 2. Task 2: Access/VB Database & Automated Escalation Macros (25 Marks)
+## 2. Access/VB Database & Automated Escalation Macros
 
 Full detailed deliverables reside in:
 - [`database/normalization_analysis.md`](../database/normalization_analysis.md)
@@ -120,7 +106,7 @@ Overdue incidents are automatically inserted into `EscalationLogs`, surfaced in 
 
 ---
 
-## 3. Task 3: Visual Basic Biomedical Engineer Dashboard (25 Marks)
+## 3. Visual Basic Biomedical Engineer Dashboard
 
 Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.Desktop/):
 - **Authentication (`Forms/LoginForm.vb`, `Services/PasswordHasher.vb`):** PBKDF2-SHA256 verification (150,000 iterations) with role-based session launch.
@@ -133,7 +119,7 @@ Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.
 
 ---
 
-## 4. Task 4: HTML Executive Dashboard & Java Notification Client (30 Marks)
+## 4. HTML Executive Dashboard & Java Notification Client
 
 ### 4.1 HTML Multi-Frame Executive Portal (`HBMS/portal/`)
 - **Frameset Entry (`index.html`):** Classic HTML `<frameset>` layout dividing `header.html` (top banner), `navigation.html` (left menu), and `overview.html` (main content frame).
@@ -158,10 +144,14 @@ Full source code resides in [`HBMS/desktop/HBMS.Desktop/`](../HBMS/desktop/HBMS.
 - **Access DB + VB.NET Service Integration (`Run-AccessIntegrationTest.ps1`):** End-to-end live OleDb verification against `HBMS.mdb` ready for Windows execution (authentication, 20 assets, non-duplicate 4-hour escalation, priority queue ranking, full repair/verify/close lifecycle, idempotent ward alert import).
 
 ### 5.2 Working Prototype Screenshots
-Captured local portal screenshots in `Pics/`:
-- `Pics/Screenshot 2026-12-11 154641.png` — HBMS Executive Portal Overview (20 Registered Assets, 17 Operational, 85.0% Uptime, 3 Open Breakdowns)
-- `Pics/Screenshot 2026-12-11 154657.png` — Vendor SLA Management View (Response Time, Resolution Time, Critical-Care Escalation)
-- `Pics/Screenshot 2026-12-11 154709.png` — Department Equipment Availability Table
+- **Windows 11 Live Desktop GUI & Portal Walkthrough (`Pics/`):**
+  - `Pics/Screenshot 2026-12-11 233042.png` — `HBMS.Desktop.exe` Login Dialog (`LoginForm`)
+  - `Pics/Screenshot 2026-12-11 233134.png` — 6-Tab Operations Console (`MainForm`) with automated **Critical Care 4-Hour SLA Escalation** modal alert
+  - `Pics/Screenshot 2026-12-11 233146.png` – `233403.png` — Interactive breakdown intake, response confirmation modal, engineer assignment, maintenance update, spare parts, repair costs, SLA escalations, and live portal publishing
+  - `Pics/Screenshot 2026-12-11 233516.png` – `233630.png` — Live updated Executive Web Portal views in Microsoft Edge on Windows 11
+- **Linux Executive Portal & Java TCP Broadcast Evidence (`HBMS/evidence/`):**
+  - `HBMS/evidence/01-portal-overview.png` – `06-portal-maintenance-activity.png` — All 6 Executive Web Portal views (Overview, Department Uptime, Interactive Ward Map, 20-Unit Equipment Register, Vendor SLA Matrix, Maintenance Cost Ledger)
+  - `HBMS/evidence/07-java-workshop-broadcast-listener.png` & `08-java-ward-alert-sender-inbox.png` — Live Java Workshop TCP Broadcast Monitor (`--listen`), Ward PC Alert Client (`RECEIVED` ACK), and durable `alerts.jsonl` inbox
 
 ---
 

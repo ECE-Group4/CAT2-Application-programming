@@ -12,7 +12,7 @@
 **Assigned Case Study:** County Referral Hospital Biomedical Equipment Maintenance & SLA System  
 **Document Status:** Working Design Baseline & Team Reference — Version 1.0  
 **CAT Submission Deadline:** Friday, 11 December 2026 (via email to `swanjau@kyu.ac.ke`)  
-**Shared GitHub Repository:** [https://github.com/ECE-Group4/CAT2-](https://github.com/ECE-Group4/CAT2-)  
+**Shared GitHub Repository:** [https://github.com/ECE-Group4/CAT2-Application-programming](https://github.com/ECE-Group4/CAT2-Application-programming)  
 
 ---
 

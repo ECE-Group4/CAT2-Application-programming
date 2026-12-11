@@ -10,7 +10,7 @@
 **Assigned Case Study:** Group 4 — County Referral Hospital Biomedical Equipment Maintenance & SLA System  
 **Database File:** `HBMS.accdb` (Microsoft Access 2016–365 Relational Format)  
 **Document Version:** 1.0  
-**Tracking Issue:** [Issue #5: [TASK-2.1] Microsoft Access Database Schema & Data Dictionary Design](https://github.com/ECE-Group4/CAT2-/issues/5)
+**Tracking Issue:** [Issue #5: [TASK-2.1] Microsoft Access Database Schema & Data Dictionary Design](https://github.com/ECE-Group4/CAT2-Application-programming/issues/5)
 
 ---
 

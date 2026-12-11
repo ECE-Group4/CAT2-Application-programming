@@ -175,19 +175,19 @@ On any Windows 10 or 11 computer, you do not need to open a terminal or type com
 
 ---
 
-## 4. Verification Check-off Matrix
+## 4. Verification Walkthrough Checklist
 
-| Test ID | QA Test Procedure | User Action in UI | Expected Result | Pass/Fail |
-| :---: | :--- | :--- | :--- | :---: |
-| **QA-01** | User Authentication | Enter `admin` / `ChangeMe123!` and click Sign In | Console opens, role displayed as ADMIN | **PASS** |
-| **QA-02** | Asset Master Audit | Click Manage registers -> View Assets | All 20 assets across 4 categories verified | **PASS** |
-| **QA-03** | 4-Hour SLA Intake | Log breakdown on `ASSET-VENT-001` with `CRITICAL` | Deadline calculated as ReportedAt + 4.0h | **PASS** |
-| **QA-04** | Priority Queue Sorting | Inspect breakdown queue grid | Critical incidents ranked above High/Med/Low | **PASS** |
-| **QA-05** | Response Acknowledgment | Click Record response -> Confirm Yes | Status changes to Responded, timestamp locked | **PASS** |
-| **QA-06** | Engineer Assignment | Click Assign engineer -> Choose engineer | Status updates to Assigned, work order created | **PASS** |
-| **QA-07** | Maintenance Lifecycle | Click Update maintenance -> Set In Progress & Completed | Work performed logged, status marked Repaired | **PASS** |
-| **QA-08** | Spare Parts Stock Control | Record 2 units of `PART-FUSE-01` consumed | Stock decreases from 25 to 23 automatically | **PASS** |
-| **QA-09** | Repair Cost Itemization | Record labor + parts + external vendor fees | Composite cost accurately totaled and stored | **PASS** |
-| **QA-10** | Ward Network Alert Import | Double-click `Simulate-Ward-Alert.bat` -> Click Import | Alert converts to breakdown without re-typing | **PASS** |
-| **QA-11** | Automated SLA Escalation | Wait for background surveillance tick (60s) | Overdue critical breaches flagged in audit log | **PASS** |
-| **QA-12** | Executive Portal Snapshot | Click Publish portal data -> View browser portal | Interactive floor plan and uptime display live data | **PASS** |
+| Step ID | Procedure | User Action in UI | Expected Behavior |
+| :---: | :--- | :--- | :--- |
+| **QA-01** | User Authentication | Enter `admin` / `ChangeMe123!` and click **Sign in** | Operations Console opens; header shows role `ADMIN` |
+| **QA-02** | Asset Master Inspection | Click **Manage registers** -> view **Equipment assets** | All 20 assets across 4 biomedical categories are listed |
+| **QA-03** | 4-Hour SLA Intake | Log breakdown on `ASSET-VENT-001` with severity `CRITICAL` | Response deadline automatically set to `ReportedAt + 4.0h` |
+| **QA-04** | Priority Queue Sorting | Inspect **Breakdown queue** grid | Critical incidents rank above High, Medium, and Low (FIFO tie-break) |
+| **QA-05** | Response Acknowledgment | Click **Record response** -> confirm in custom modal | Status changes to `Responded`; `ResponseAt` timestamp locked |
+| **QA-06** | Engineer Assignment | Click **Assign engineer** -> select engineer | Status updates to `Assigned`; work order created in `MaintenanceJobs` |
+| **QA-07** | Maintenance Lifecycle | Click **Update maintenance** -> progress status & notes | Work notes recorded; verified/closed jobs restore asset to `OPERATIONAL` |
+| **QA-08** | Spare Parts Stock Control | Record 2 units of `PART-FUSE-01` consumed | Available stock decreases transactionally and logs in `JobSpareParts` |
+| **QA-09** | Repair Cost Itemization | Record labor, spare parts, and external vendor fees | Composite expenditure saved in `RepairCosts` and totaled on **Repair costs** tab |
+| **QA-10** | Ward Network Alert Import | Run `Simulate-Ward-Alert.bat` -> click **Import ward alerts** | Alert converts idempotently into a critical breakdown without re-typing |
+| **QA-11** | Automated SLA Escalation | Open **SLA escalations** tab or wait 60s background tick | Overdue critical-care breaches logged in `EscalationLogs` with modal alert |
+| **QA-12** | Executive Portal Snapshot | Click **Publish portal data** -> refresh browser portal | Department availability table, KPIs, and interactive ward map show live data |
