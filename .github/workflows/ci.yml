@@ -1,0 +1,49 @@
+name: HBMS Multi-Tier CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Multi-Tier Build & QA Suite (Ubuntu)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore & Build VB.NET Solution (Release)
+        run: |
+          dotnet restore HBMS/desktop/HBMS.Desktop/HBMS.Desktop.sln
+          dotnet build --no-restore -c Release HBMS/desktop/HBMS.Desktop/HBMS.Desktop.sln
+
+      - name: Rebuild Cross-Platform SQLite Database
+        run: python3 database/Create-HBMSSqlite.py
+
+      - name: Run Full Unified HBMS QA Suite (6/6)
+        run: bash ./run-all-qa-checks.sh
