@@ -221,3 +221,21 @@ Live screenshots of the running platform are cataloged in [`HBMS/evidence/README
 │
 ├── docs/                             # Engineering analysis, architecture & testing guides
 │   ├── analysis/
+│   │   ├── SRS.md                    # Software Requirements Specification & Use Cases
+│   │   ├── CONTEXT_DIAGRAM.md        # Level-0 Context Diagram & Information Flows
+│   │   ├── DFD_LEVEL_1.md            # Functional Process Decomposition (1.0 to 6.0)
+│   │   └── ARCHITECTURE_3TIER.md     # 3-Tier Physical & Logical Deployment Architecture
+│   ├── GROUP4_HBMS_TEAM_DESIGN_BLUEPRINT.md
+│   └── USER_QA_END_TO_END_TESTING_GUIDE.md
+│
+├── HBMS/                             # Standalone runnable multi-tier application package
+│   ├── database/                     # Access schema, Create-HBMSDatabase.ps1, HBMS.mdb & VBA macros
+│   ├── desktop/
+│   │   ├── HBMS.Desktop/             # VB.NET 6-tab WinForms application (.sln, .vbproj, Forms, Services)
+│   │   └── HBMS.Cli/                 # Cross-platform VB.NET CLI simulation runner
+│   ├── java/                         # Pure Java 17+ TCP alert server, broadcast hub & ward client
+│   ├── portal/                       # Multi-frame HTML executive portal, CSS, JS, SVG map & snapshots
+│   ├── integration/                  # Alert TCP protocol spec & durable inbox contract
+│   ├── evidence/                     # Live prototype screenshots (01–08)
+│   ├── docs/                         # Technical design, workflows, operations & diagrams
+│   ├── scripts/                      # Build, HTTP/Java server, simulation & QA scripts
