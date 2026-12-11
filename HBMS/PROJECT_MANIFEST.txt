@@ -47,7 +47,6 @@
 ./evidence/README.md
 ./.gitignore
 ./integration/ALERT_PROTOCOL.md
-./integration/inbox/alerts.jsonl
 ./integration/INBOX_CONTRACT.md
 ./java/pom.xml
 ./java/README.md
