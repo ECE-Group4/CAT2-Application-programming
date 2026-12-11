@@ -1,8 +1,10 @@
 # Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)
 
+[![HBMS Multi-Tier CI](https://github.com/ECE-Group4/CAT2-Application-programming/actions/workflows/ci.yml/badge.svg)](https://github.com/ECE-Group4/CAT2-Application-programming/actions/workflows/ci.yml)
+
 A complete, multi-tier maintenance management platform built for a **County Referral Hospital** to track life-critical biomedical devices, prioritize equipment repairs, enforce vendor Service Level Agreements (SLAs), automatically escalate overdue critical-care breakdowns, account for spare parts and repair costs, broadcast urgent ward alerts over TCP/IP, and display live departmental equipment availability to hospital leadership.
 
-**Repository:** [https://github.com/ECE-Group4/CAT2-Application-programming](https://github.com/ECE-Group4/CAT2-Application-programming)
+**Repository:** [https://github.com/ECE-Group4/CAT2-Application-programming](https://github.com/ECE-Group4/CAT2-Application-programming) · **[Changelog](./CHANGELOG.md)**
 
 ---
 
