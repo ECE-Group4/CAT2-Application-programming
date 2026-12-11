@@ -203,3 +203,21 @@ Live screenshots of the running platform are cataloged in [`HBMS/evidence/README
 - `08-java-ward-alert-sender-inbox.png` — Live Java Ward Alert Sender (`RECEIVED` ACK) & `alerts.jsonl` Inbox
 
 ---
+
+## 6. Repository Structure
+
+```text
+├── database/                         # 3NF relational schema, queries, VBA macros & SQLite QA
+│   ├── schema.sql                    # SQL DDL defining all 11 core tables
+│   ├── data_dictionary.md            # Attribute specifications, types, and constraints
+│   ├── normalization_analysis.md     # 1NF to 3NF formal normalization study
+│   ├── erd.md                        # Entity-Relationship Diagram (Crow's Foot notation)
+│   ├── queries.sql                   # Stored Access SQL queries & views
+│   ├── synthetic_dataset.sql         # Synthetic demonstration dataset
+│   ├── macros/modSLAEscalation.bas   # MS Access VBA automated 4-hour escalation macros
+│   ├── Create-HBMSSqlite.py          # Cross-platform SQLite database generator
+│   ├── HBMS.sqlite                   # Pre-compiled cross-platform SQLite database
+│   └── verify_database.py            # Automated 6/6 database QA & query verification runner
+│
+├── docs/                             # Engineering analysis, architecture & testing guides
+│   ├── analysis/
