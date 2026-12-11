@@ -239,3 +239,12 @@ Live screenshots of the running platform are cataloged in [`HBMS/evidence/README
 │   ├── evidence/                     # Live prototype screenshots (01–08)
 │   ├── docs/                         # Technical design, workflows, operations & diagrams
 │   ├── scripts/                      # Build, HTTP/Java server, simulation & QA scripts
+│   └── tests/                        # VB.NET unit tests, Access integration, Java & Portal suites
+│
+├── Launch-HBMS.bat                   # Windows one-click launcher (Access + Desktop GUI + Portal)
+├── Start-Alert-Server.bat            # Windows launcher for Java TCP Workshop Alert Server (Port 5055)
+├── Simulate-Ward-Alert.bat           # Windows launcher to broadcast a live ICU ward alert
+├── Run-All-Tests.bat                 # Windows launcher for all 7 automated QA suites
+├── run-all-qa-checks.sh              # Linux/macOS unified 6/6 QA suite entrypoint
+└── run-all-qa-checks.ps1             # Windows unified 7/7 QA suite entrypoint
+```
