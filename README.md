@@ -195,3 +195,11 @@ The **Hospital Biomedical Equipment Maintenance & SLA Management System (HBMS)**
 Live screenshots of the running platform are cataloged in [`HBMS/evidence/README.md`](./HBMS/evidence/README.md):
 - `01-portal-overview.png` — Executive Overview KPIs & Department Availability Bars
 - `02-portal-department-uptime.png` — Department Equipment Availability Table
+- `03-portal-ward-map.png` — Interactive Hospital Ward Floor Plan (`<map>`/`<area>`)
+- `04-portal-equipment-register.png` — Registered Biomedical Assets (20 Units)
+- `05-portal-sla-performance.png` — Vendor SLA Management & 4-Hour Escalation Matrix
+- `06-portal-maintenance-activity.png` — Maintenance Workflow & Repair Cost Ledger (`KES 91,125.00`)
+- `07-java-workshop-broadcast-listener.png` — Live Java Workshop Broadcast Monitor (`--listen`)
+- `08-java-ward-alert-sender-inbox.png` — Live Java Ward Alert Sender (`RECEIVED` ACK) & `alerts.jsonl` Inbox
+
+---
